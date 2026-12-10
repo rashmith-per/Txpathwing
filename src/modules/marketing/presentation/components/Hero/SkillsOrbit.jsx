@@ -70,7 +70,7 @@ function SkillsOrbit() {
             <img src={logo1} alt="TX Pathwing" className="center-logo" />
           </div>
 
-          <div className="center-brand">TX PATHWAY</div>
+          <div className="center-brand">TX PATHWING</div>
 
           <div className="center-divider" />
         </div>
