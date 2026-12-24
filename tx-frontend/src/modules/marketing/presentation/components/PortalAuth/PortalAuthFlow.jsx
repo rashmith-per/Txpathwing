@@ -5,7 +5,7 @@ import Login from "../Login/Login";
 import CategorySelectionModal from "./CategorySelectionModal";
 import PortalRegistrationModal from "./PortalRegistrationModal";
 import PortalLoginModal from "./PortalLoginModal";
-import { CATEGORY_CONFIGS } from "../../../services/portalAuth/portalStorage";
+import { getDashboardRouteForRole } from "../../../services/authSession";
 
 /**
  * Unified Portal Authentication Coordinator
@@ -60,16 +60,16 @@ export default function PortalAuthFlow({
 
   // Step 10 & 11: After registration, redirect to login page
   const handleRegistrationSuccess = (registeredUser) => {
-    setSelectedCategory(registeredUser.category);
+    setSelectedCategory(registeredUser.category || selectedCategory);
     setPrefilledEmail(registeredUser.email);
     setCurrentView("login");
   };
 
-  // Step 14: After successful login, redirect to dashboard based on category
+  // Step 14: After successful login, redirect to dashboard based on backend role
   const handleLoginSuccess = (user) => {
     if (onClose) onClose();
     const targetRoute =
-      CATEGORY_CONFIGS[user.category]?.dashboardPath || "/institution-dashboard";
+      user?.target_dashboard || getDashboardRouteForRole(user?.role || "institution");
     navigate(targetRoute, { replace: true });
   };
 

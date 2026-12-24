@@ -8,7 +8,7 @@ import {
   Loader2,
 } from "lucide-react";
 import RegistrationFormFields from "./RegistrationFormFields";
-import { registerPortalAccount } from "../../../services/portalAuth/portalAuthService";
+import { useAuth } from "../../../services/authContext";
 import { CATEGORY_CONFIGS } from "../../../services/portalAuth/portalStorage";
 import { evaluatePasswordStrength } from "../../../services/portalAuth/portalValidation";
 import "./PortalRegistrationModal.css";
@@ -21,6 +21,7 @@ export default function PortalRegistrationModal({
   onRegistrationSuccess,
   onSwitchToLogin,
 }) {
+  const { register } = useAuth();
   const config = CATEGORY_CONFIGS[category] || CATEGORY_CONFIGS.institution;
 
   const [form, setForm] = useState({
@@ -52,34 +53,56 @@ export default function PortalRegistrationModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
-    setIsLoading(true);
 
-    const result = await registerPortalAccount({
-      username: form.username,
-      category,
-      entityName: form.entityName,
-      email: form.email,
-      password: form.password,
-      confirmPassword: form.confirmPassword,
-      logo: form.logo,
-    });
-
-    setIsLoading(false);
-
-    if (!result.success) {
-      if (result.errors) {
-        setErrors(result.errors);
-      } else {
-        setErrors({ general: result.error });
-      }
+    const nextErrors = {};
+    if (!form.username || form.username.trim().length < 2) {
+      nextErrors.username = "Username must be at least 2 characters.";
+    }
+    if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      nextErrors.email = "Please enter a valid official email address.";
+    }
+    if (!form.password || form.password.length < 8) {
+      nextErrors.password = "Password must be at least 8 characters long.";
+    }
+    if (form.password !== form.confirmPassword) {
+      nextErrors.confirmPassword = "Passwords do not match.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
       return;
     }
 
-    setSuccessMessage(result.message || "Account Created Successfully! Please Login to Continue.");
+    setIsLoading(true);
+    try {
+      const result = await register({
+        full_name: form.username.trim(),
+        email: form.email.trim().toLowerCase(),
+        phone: "",
+        password: form.password,
+        confirm_password: form.confirmPassword,
+        role: "institution",
+      });
 
-    setTimeout(() => {
-      onRegistrationSuccess(result.user);
-    }, 1200);
+      if (!result.success) {
+        const mapped = { ...(result.fieldErrors || {}) };
+        if (mapped.full_name && !mapped.username) mapped.username = mapped.full_name;
+        if (mapped.confirm_password && !mapped.confirmPassword) mapped.confirmPassword = mapped.confirm_password;
+        setErrors({ ...mapped, general: result.error });
+        return;
+      }
+
+      setSuccessMessage(result.message || "Account Created Successfully! Please Login to Continue.");
+
+      setTimeout(() => {
+        onRegistrationSuccess({ ...result.user, category });
+      }, 1000);
+    } catch {
+      setErrors({
+        general: "Cannot reach the backend server. Make sure Django is running on port 8000.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

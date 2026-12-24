@@ -1,39 +1,49 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { studentStorage } from "../services/studentStorage";
+import { useAuth } from "../../../../services/authContext";
 
 export function useStudentAuth() {
   const navigate = useNavigate();
+  const { user, isAuthenticated, logout } = useAuth();
   const [userProfile, setUserProfile] = useState(() => studentStorage.getSession());
 
-  // Ensure session is initialized so dashboard is always functional
+  const buildProfile = useCallback(() => {
+    if (user) {
+      const name = user.full_name || user.email?.split("@")[0] || "Student Learner";
+      const initials =
+        name
+          .split(" ")
+          .filter(Boolean)
+          .map((w) => w[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase() || "SL";
+      return {
+        isLoggedIn: true,
+        isExplicitlyLoggedIn: true,
+        email: user.email || "",
+        name,
+        phone: user.phone || "",
+        isAdmin: user.role === "admin",
+        initials,
+      };
+    }
+    return studentStorage.getSession();
+  }, [user]);
+
   useEffect(() => {
-    studentStorage.initDemoSession();
-    setUserProfile(studentStorage.getSession());
-  }, []);
+    setUserProfile(buildProfile());
+  }, [buildProfile]);
 
-  // Reactive listener to auth changes across tabs/windows
-  const syncProfile = useCallback(() => {
-    setUserProfile(studentStorage.getSession());
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("authChanged", syncProfile);
-    window.addEventListener("storage", syncProfile);
-    return () => {
-      window.removeEventListener("authChanged", syncProfile);
-      window.removeEventListener("storage", syncProfile);
-    };
-  }, [syncProfile]);
-
-  const handleLogout = useCallback(() => {
-    studentStorage.logout();
-    navigate("/login");
-  }, [navigate]);
+  const handleLogout = useCallback(async () => {
+    await logout();
+    navigate("/login", { replace: true });
+  }, [logout, navigate]);
 
   return {
     userProfile,
-    isLoggedIn: userProfile.isLoggedIn,
+    isLoggedIn: isAuthenticated,
     logout: handleLogout,
   };
 }

@@ -12,7 +12,7 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
-import { loginPortalAccount } from "../../../services/portalAuth/portalAuthService";
+import { useAuth } from "../../../services/authContext";
 import { CATEGORY_CONFIGS } from "../../../services/portalAuth/portalStorage";
 import ForgotPasswordModal from "./ForgotPasswordModal";
 import "./PortalLoginModal.css";
@@ -27,6 +27,7 @@ export default function PortalLoginModal({
   onLoginSuccess,
 }) {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState(initialCategory || "institution");
   const [email, setEmail] = useState(initialEmail || "");
   const [password, setPassword] = useState("");
@@ -55,24 +56,28 @@ export default function PortalLoginModal({
     setError("");
     setIsLoading(true);
 
-    const result = await loginPortalAccount({
-      email,
-      password,
-      rememberMe,
-    });
+    try {
+      const result = await login({
+        email,
+        password,
+        portalRole: "institution",
+      });
 
-    setIsLoading(false);
+      if (!result.success) {
+        setError(result.error || "Authentication failed. Please check your credentials.");
+        return;
+      }
 
-    if (!result.success) {
-      setError(result.error || "Authentication failed. Please check your credentials.");
-      return;
-    }
-
-    if (onLoginSuccess) {
-      onLoginSuccess(result.user);
-    } else {
-      if (onClose) onClose();
-      navigate(result.dashboardRoute || "/institution-dashboard", { replace: true });
+      if (onLoginSuccess) {
+        onLoginSuccess(result.user);
+      } else {
+        if (onClose) onClose();
+        navigate(result.targetDashboard || "/institution-dashboard", { replace: true });
+      }
+    } catch {
+      setError("Cannot reach the backend server. Make sure Django is running on port 8000.");
+    } finally {
+      setIsLoading(false);
     }
   };
 

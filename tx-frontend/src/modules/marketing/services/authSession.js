@@ -1,16 +1,9 @@
 /**
- * Session persistence, role normalizers, and storage helpers
+ * Session display helpers and role/route normalizers.
+ * Note: Authorization is enforced by Django JWT + AuthContext (not localStorage).
+ * Display keys are mirrored to localStorage only so existing dashboard headers show
+ * the authenticated user's name/email cleanly.
  */
-
-export function getCustomUsers() {
-  try {
-    const raw = localStorage.getItem("tx_custom_users");
-    if (!raw) return [];
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
-}
 
 export function normalizeRole(role) {
   if (!role) return "student";
@@ -48,13 +41,15 @@ export function getDashboardRouteForRole(role) {
 
 export function setAuthenticatedSession(user) {
   const normRole = normalizeRole(user.role);
+  const displayName = user.full_name || user.name || "User";
 
   localStorage.setItem("isLoggedIn", "true");
-  localStorage.setItem("userEmail", user.email);
-  localStorage.setItem("userName", user.name || "User");
+  localStorage.setItem("userEmail", user.email || "");
+  localStorage.setItem("userName", displayName);
+  localStorage.setItem("userPhone", user.phone || "");
   localStorage.setItem("userRole", normRole);
 
-  if (normRole === "admin" || user.isPlatformAdmin) {
+  if (normRole === "admin") {
     localStorage.setItem("isAdmin", "true");
     localStorage.setItem("isPlatformAdmin", "true");
   } else {
@@ -62,24 +57,35 @@ export function setAuthenticatedSession(user) {
     localStorage.removeItem("isPlatformAdmin");
   }
 
-  if (normRole === "hackathon_admin") {
-    localStorage.setItem("isAdmin", "true");
+  if (normRole === "institution") {
+    localStorage.setItem("institutionLoggedIn", "true");
+    localStorage.setItem("institutionEmail", user.email || "");
+    localStorage.setItem("institutionName", displayName);
+  } else {
+    localStorage.removeItem("institutionLoggedIn");
+    localStorage.removeItem("institutionEmail");
+    localStorage.removeItem("institutionName");
   }
 
   window.dispatchEvent(new Event("authChanged"));
-  window.dispatchEvent(new Event("storage"));
 }
 
 export function clearAuthenticatedSession() {
-  localStorage.removeItem("isLoggedIn");
-  localStorage.removeItem("userEmail");
-  localStorage.removeItem("userName");
-  localStorage.removeItem("userPhone");
-  localStorage.removeItem("userRole");
-  localStorage.removeItem("isAdmin");
-  localStorage.removeItem("isPlatformAdmin");
-  localStorage.removeItem("isHackathonAdmin");
-
+  const keys = [
+    "isLoggedIn",
+    "userEmail",
+    "userName",
+    "userPhone",
+    "userRole",
+    "isAdmin",
+    "isPlatformAdmin",
+    "isHackathonAdmin",
+    "institutionLoggedIn",
+    "institutionEmail",
+    "institutionName",
+    "tx_active_portal_user",
+    "tx_portal_token",
+  ];
+  keys.forEach((key) => localStorage.removeItem(key));
   window.dispatchEvent(new Event("authChanged"));
-  window.dispatchEvent(new Event("storage"));
 }

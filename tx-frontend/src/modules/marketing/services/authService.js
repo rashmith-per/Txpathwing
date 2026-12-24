@@ -1,133 +1,124 @@
-import { KNOWN_ACCOUNTS } from "./authConstants.js";
 import {
-  getCustomUsers,
-  normalizeRole,
-  getRoleDisplayName,
-  getDashboardRouteForRole,
-} from "./authSession.js";
+  apiRequest,
+  clearAccessToken,
+  refreshAccessToken,
+  setAccessToken,
+} from "./apiClient.js";
 
 export * from "./authConstants.js";
 export * from "./authSession.js";
 
 /**
- * Find user by email across canonical and registered accounts
+ * Register a student, instructor, or institution account via Django backend.
+ * Admin self-registration is blocked server-side.
  */
-export function findUserByEmail(emailInput) {
-  if (!emailInput) return null;
-  const email = emailInput.trim().toLowerCase();
+export async function registerUser({
+  full_name,
+  email,
+  phone = "",
+  password,
+  confirm_password,
+  role = "student",
+}) {
+  const res = await apiRequest("/api/v1/auth/register/", {
+    method: "POST",
+    body: {
+      full_name: (full_name || "").trim(),
+      email: (email || "").trim().toLowerCase(),
+      phone: (phone || "").trim(),
+      password,
+      confirm_password: confirm_password ?? password,
+      role,
+    },
+  });
 
-  const canonical = KNOWN_ACCOUNTS.find(
-    (acc) => acc.email.toLowerCase() === email
-  );
-  if (canonical) return canonical;
-
-  const customUsers = getCustomUsers();
-  const custom = customUsers.find(
-    (acc) => acc.email.toLowerCase() === email
-  );
-  if (custom) return custom;
-
-  return null;
-}
-
-/**
- * Verify user credentials (email and password)
- */
-export function verifyCredentials(emailInput, passwordInput, selectedRole = null) {
-  const email = (emailInput || "").trim().toLowerCase();
-  const password = passwordInput || "";
-
-  if (!email) {
-    return { success: false, error: "Email address is required." };
-  }
-  if (!password) {
-    return { success: false, error: "Password is required." };
-  }
-
-  const normalizedSelectedRole = selectedRole ? normalizeRole(selectedRole) : null;
-  const account = findUserByEmail(email);
-
-  if (normalizedSelectedRole === "student") {
-    if (account && account.role !== "student") {
-      const validPasswords = account.passwords || (account.password ? [account.password] : []);
-      const isValid = validPasswords.includes(password);
-      if (!isValid) {
-        return {
-          success: false,
-          error: "Invalid email or password. Please verify your credentials.",
-        };
-      }
-      return { success: true, user: account };
-    }
-
-    if (account && account.role === "student") {
-      return { success: true, user: account };
-    }
-
-    const prefix = email.split("@")[0] || "Learner";
-    const formattedName =
-      prefix
-        .replace(/[._-]+/g, " ")
-        .split(" ")
-        .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : ""))
-        .join(" ") || "Student Learner";
-
-    const studentUser = {
-      email,
-      name: formattedName,
-      role: "student",
-      roleLabel: "Student",
-      targetDashboard: "/dashboard",
+  if (!res.ok) {
+    return {
+      success: false,
+      error: res.error || "Registration failed. Please check your details.",
+      fieldErrors: res.fieldErrors,
     };
-    return { success: true, user: studentUser };
-  }
-
-  if (account) {
-    const validPasswords = account.passwords || (account.password ? [account.password] : []);
-    const isValid = validPasswords.includes(password);
-    if (!isValid) {
-      return {
-        success: false,
-        error: "Invalid email or password. Please verify your credentials.",
-      };
-    }
-    return { success: true, user: account };
   }
 
   return {
-    success: false,
-    error: "Account not found with this email. Please check your credentials or create a new account.",
+    success: true,
+    user: res.data.user,
+    message: res.data.message || "Account created successfully. Please sign in.",
   };
 }
 
 /**
- * Register a new user account into localStorage
+ * Sign in via Django backend and store the access token in memory.
+ * Refresh token is stored by Django in an HttpOnly cookie.
  */
-export function registerCustomUser({ email, password, full_name, phone, role }) {
-  const customUsers = getCustomUsers();
-  const normalizedEmail = email.trim().toLowerCase();
-  const assignedRole = normalizeRole(role || "student");
-
-  const newUser = {
-    email: normalizedEmail,
-    passwords: [password],
-    name: (full_name && full_name.trim()) || "Learner",
-    phone: (phone && phone.trim()) || "",
-    role: assignedRole,
-    roleLabel: getRoleDisplayName(assignedRole),
-    targetDashboard: getDashboardRouteForRole(assignedRole),
+export async function loginUser({ email, password, portalRole = null }) {
+  const payload = {
+    email: (email || "").trim().toLowerCase(),
+    password,
   };
-
-  const existingIdx = customUsers.findIndex(
-    (u) => u.email.toLowerCase() === normalizedEmail
-  );
-
-  if (existingIdx >= 0) {
-    customUsers[existingIdx] = newUser;
-  } else {
-    customUsers.push(newUser);
+  if (portalRole) {
+    payload.portal_role = portalRole;
   }
 
-  localStorage.setItem("tx_custom_users", JSON.stringify(customUsers));
-  return newUser;
+  const res = await apiRequest("/api/v1/auth/login/", {
+    method: "POST",
+    body: payload,
+  });
+
+  if (!res.ok) {
+    return {
+      success: false,
+      status: res.status,
+      error: res.error || "Invalid email or password.",
+      fieldErrors: res.fieldErrors,
+    };
+  }
+
+  setAccessToken(res.data.access);
+
+  return {
+    success: true,
+    user: res.data.user,
+    access: res.data.access,
+    targetDashboard: res.data.target_dashboard,
+  };
+}
+
+/**
+ * Fetch the currently authenticated user from Django (`/api/v1/auth/me/`).
+ */
+export async function fetchCurrentUser() {
+  const res = await apiRequest("/api/v1/auth/me/", { method: "GET" });
+  if (!res.ok) {
+    return { success: false, user: null, targetDashboard: null };
+  }
+  return {
+    success: true,
+    user: res.data.user,
+    targetDashboard: res.data.target_dashboard,
+  };
+}
+
+/**
+ * Restore session after a page reload using the HttpOnly refresh cookie.
+ */
+export async function hydrateSession() {
+  const access = await refreshAccessToken();
+  if (!access) {
+    return { success: false, user: null, targetDashboard: null };
+  }
+  return fetchCurrentUser();
+}
+
+/**
+ * Sign out: clear the HttpOnly refresh cookie on Django and wipe local memory state.
+ */
+export async function logoutUser() {
+  try {
+    await apiRequest("/api/v1/auth/logout/", { method: "POST" });
+  } catch {
+    // Clear client state even if network request fails
+  } finally {
+    clearAccessToken();
+  }
 }

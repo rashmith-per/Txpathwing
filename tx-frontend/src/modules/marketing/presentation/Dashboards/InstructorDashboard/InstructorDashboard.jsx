@@ -21,9 +21,11 @@ import { InstructorTopbar } from "./components/InstructorTopbar";
 import { InstructorContentDispatcher } from "./components/InstructorContentDispatcher";
 import { useInstructorProfile } from "./hooks/useInstructorProfile";
 import { useInstructorData } from "./hooks/useInstructorData";
+import { useAuth } from "../../../services/authContext";
 
 export function InstructorDashboard() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [page, setPage] = useState("Dashboard");
   const [assessmentSubView, setAssessmentSubView] = useState("hub");
   const [mobileNav, setMobileNav] = useState(false);
@@ -140,17 +142,9 @@ export function InstructorDashboard() {
     };
   }, [mobileNav]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userPhone");
-    localStorage.removeItem("isAdmin");
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("isPlatformAdmin");
-    localStorage.removeItem("isHackathonAdmin");
-    window.dispatchEvent(new Event("authChanged"));
-    navigate("/");
+  const handleLogout = async () => {
+    await logout();
+    navigate("/", { replace: true });
   };
 
   const handleNavigate = (targetPage) => {

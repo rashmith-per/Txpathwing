@@ -11,6 +11,7 @@ import Events from "./Events/Events.jsx";
 import Compliance from "./Compliance/Compliance.jsx";
 import Reports from "./Reports/Reports.jsx";
 import ErrorBoundary from "./Layout/ErrorBoundary.jsx";
+import { useAuth } from "../../../services/authContext";
 
 import "./InstitutionDashboard.css";
 
@@ -29,6 +30,7 @@ function getNavFromPath(pathname) {
 export default function InstitutionDashboard() {
   const navigateTo = useNavigate();
   const location = useLocation();
+  const { logout } = useAuth();
 
   const pathNav = getNavFromPath(location.pathname);
   const [activeNavState, setActiveNavState] = useState(pathNav || "Overview");
@@ -42,29 +44,11 @@ export default function InstitutionDashboard() {
 
   const toastTimer = useRef(null);
 
-  // Logout: Clear authentication credentials and return to Home
-  const handleLogout = useCallback(() => {
-    const authKeys = [
-      "isLoggedIn",
-      "userEmail",
-      "userName",
-      "userPhone",
-      "isAdmin",
-      "userRole",
-      "isPlatformAdmin",
-      "isHackathonAdmin",
-    ];
-
-    authKeys.forEach((key) => {
-      localStorage.removeItem(key);
-    });
-
-    // Notify the application that authentication has changed
-    window.dispatchEvent(new Event("authChanged"));
-
-    // Navigate to the main website Home page
+  // Logout: Clear Django session cookie, access token, and display keys
+  const handleLogout = useCallback(async () => {
+    await logout();
     navigateTo("/", { replace: true });
-  }, [navigateTo]);
+  }, [logout, navigateTo]);
 
   // Toast helper
   const showMessage = useCallback((text) => {
