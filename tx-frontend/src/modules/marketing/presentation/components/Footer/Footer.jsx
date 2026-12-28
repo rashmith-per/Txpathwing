@@ -15,26 +15,6 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    heading: "Solutions",
-    links: [
-      { label: "For colleges", href: "/for-institutions" },
-      { label: "For companies", href: "/for-corporate" },
-      { label: "For instructors", href: "/for-instructors" },
-      { label: "For employers", href: "/industry-partners" },
-      { label: "Placement network", href: "/placement-network" },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
-      { label: "Learning journey", href: "/learner-journey" },
-      { label: "Events calendar", href: "/events" },
-      { label: "Course catalogue", href: "/marketplace" },
-      { label: "Tech articles", href: "/blog" },
-      { label: "Frequently asked questions", href: "/faq" },
-    ],
-  },
-  {
     heading: "Company",
     links: [
       { label: "About", href: "/about" },

@@ -44,7 +44,7 @@ const cards = [
     ],
     perkIcons: [Building2, Users, Award, Target, Code2],
     cta: "Begin Accelerator",
-    popular: true
+    popular: false
   },
   {
     badge: "FLEX PROGRAM",
