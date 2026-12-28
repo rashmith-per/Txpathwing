@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import SEO from "../SEO/SEO";
 import CareerHero from "./CareerHero";
 import WhyTXPathwing from "./WhyTXPathwing";
-import CareerTeams from "./CareerTeams";
 import OpenPositions from "./OpenPositions";
 import CareerGrowth from "./CareerGrowth";
 import LearningDevelopment from "./LearningDevelopment";
@@ -21,7 +20,7 @@ const Careers = () => {
   // Later: useEffect(() => { fetch('/api/careers/jobs/').then(...) }, []);
   const [jobs] = useState(initialJobs);
 
-  // Department filter state shared between CareerTeams and OpenPositions
+  // Department filter state used by OpenPositions
   const [selectedDepartment, setSelectedDepartment] = useState("All");
 
   // Application / Resume Modal states
@@ -36,10 +35,6 @@ const Careers = () => {
   const handleOpenGeneralResume = () => {
     setSelectedJobForModal(null);
     setIsResumeModalOpen(true);
-  };
-
-  const handleDepartmentSelect = (deptName) => {
-    setSelectedDepartment(deptName);
   };
 
   const handleFilterInternships = () => {
@@ -72,9 +67,6 @@ const Careers = () => {
 
       {/* 5. WHY TX PATHWING */}
       <WhyTXPathwing />
-
-      {/* 6. FIND YOUR TEAM */}
-      <CareerTeams onSelectDepartment={handleDepartmentSelect} />
 
       {/* 7. OPEN POSITIONS */}
       <OpenPositions

@@ -1,5 +1,4 @@
 import "./Hero.css";
-import heroSkills from "./heroSkills";
 import SkillsOrbit from "./SkillsOrbit";
 import { Link } from "react-router-dom";
 
@@ -8,54 +7,6 @@ function HeroWord({ children, highlight = false }) {
     <span className={`hero-word ${highlight ? "hero-word-highlight" : ""}`}>
       {children}
     </span>
-  );
-}
-
-function HeroSkill({ skill }) {
-  return (
-    <div className="hero-skill">
-      <div className="hero-skill-icon">
-        <img
-          src={skill.icon}
-          alt={`${skill.name} logo`}
-          loading="lazy"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-      </div>
-
-      <span className="hero-skill-name">{skill.name}</span>
-    </div>
-  );
-}
-
-function HeroSkills() {
-  return (
-    <div className="hero-skills-wrapper">
-      <div className="hero-skills-track">
-        <div className="hero-skills-group">
-          {heroSkills.map((skill) => (
-            <HeroSkill
-              key={`first-${skill.name}`}
-              skill={skill}
-            />
-          ))}
-        </div>
-
-        <div
-          className="hero-skills-group"
-          aria-hidden="true"
-        >
-          {heroSkills.map((skill) => (
-            <HeroSkill
-              key={`second-${skill.name}`}
-              skill={skill}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -125,11 +76,7 @@ export default function Hero() {
               <span>Register for Events</span>
             </Link>
 
-           
-
           </div>
-
-          <HeroSkills />
 
         </div>
 

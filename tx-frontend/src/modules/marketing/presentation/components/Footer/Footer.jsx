@@ -9,7 +9,6 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Programs", href: "/programs" },
       { label: "Marketplace", href: "/marketplace" },
-      { label: "AI layer", href: "/ai-layer" },
       { label: "Learner journey", href: "/learner-journey" },
       { label: "Pricing", href: "/pricing" },
     ],

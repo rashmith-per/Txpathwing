@@ -1,4 +1,3 @@
-import OnePlatform from "../../components/OnePlatform/OnePlatform";
 import CTA from "../../components/CTA/CTA";
 import Mode from "../../components/Modes/Modes";
 import FAQ from "../../components/FAQ/FAQ";
@@ -20,9 +19,6 @@ const Home = () => {
 
       {/* who we are Section */}
       <WhoWeAre />
-      {/* Delivery Modes Section */}
-      <OnePlatform />
- 
       < Programtraning />
 
       <Mode />

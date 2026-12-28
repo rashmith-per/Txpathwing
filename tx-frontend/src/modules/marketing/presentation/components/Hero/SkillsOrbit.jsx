@@ -1,133 +1,148 @@
-import { memo, useMemo } from "react";
+import { memo, useRef } from "react";
+import { FaAws, FaCloud, FaJava } from "react-icons/fa";
+import { SiPython, SiReact } from "react-icons/si";
 import "./SkillsOrbit.css";
-import skillsData from "./skillsData";
-import logo1 from "../../../../../assets/tx-icon.jpg";
+
+// Geometry is expressed on a 600 x 600 design grid; CSS scales it to fit.
+const STAGE = 600;
+const NODE_RADIUS = 235;
+const MAX_TILT = 7;
+
+const gradient = "url(#orbit-gradient)";
+
+const DevOpsIcon = () => (
+  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <path
+      d="M24 24c-4-6-7-9-12-9a9 9 0 0 0 0 18c5 0 8-3 12-9s7-9 12-9a9 9 0 0 1 0 18c-5 0-8-3-12-9Z"
+      stroke={gradient}
+      strokeWidth="5"
+    />
+  </svg>
+);
+
+const DataIcon = () => (
+  <svg viewBox="0 0 48 48" fill={gradient} aria-hidden="true">
+    <rect x="6" y="26" width="9" height="16" rx="1.5" />
+    <rect x="20" y="16" width="9" height="26" rx="1.5" />
+    <rect x="34" y="6" width="9" height="36" rx="1.5" />
+  </svg>
+);
+
+const StackIcon = () => (
+  <svg viewBox="0 0 48 48" fill={gradient} aria-hidden="true">
+    <path d="M24 4 45 14 24 24 3 14Z" />
+    <path d="m7.500 21.500 16.500 8 16.500-8 4.500 2.200-21 10-21-10Z" />
+    <path d="m7.500 31.500 16.500 8 16.500-8 4.500 2.200-21 10-21-10Z" />
+  </svg>
+);
+
+// Clockwise from the top, one every 360 / 8 = 45 degrees.
+const NODES = [
+  { label: "Python", icon: <SiPython fill={gradient} /> },
+  { label: "React", icon: <SiReact color="#22c3ee" /> },
+  { label: "Java", icon: <FaJava color="#e76f24" /> },
+  { label: "DevOps", icon: <DevOpsIcon /> },
+  { label: "Data Science", icon: <DataIcon /> },
+  { label: "Cloud Computing", icon: <FaCloud color="#3b82f6" /> },
+  { label: "AWS", icon: <FaAws color="#232f3e" /> },
+  { label: "Full Stack Development", icon: <StackIcon /> },
+];
+
+const RINGS = [
+  { radius: NODE_RADIUS, variant: "outer", dots: [] },
+  { radius: 172, variant: "middle", dots: [15, 195], duration: 26 },
+  { radius: 126, variant: "inner", dots: [110, 290], duration: 18 },
+];
+
+const toPercent = (value) => `${(value / STAGE) * 100}%`;
+
 function SkillsOrbit() {
-  const stars = useMemo(() => {
-    return Array.from({ length: 90 }, (_, i) => ({
-      id: i,
+  const tiltRef = useRef(null);
 
-      left: `${Math.random() * 100}%`,
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== "mouse") return;
 
-      top: `${Math.random() * 100}%`,
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
 
-      size: `${1 + Math.random() * 2.5}px`,
+    tiltRef.current.style.setProperty("--tilt-x", `${-y * MAX_TILT * 2}deg`);
+    tiltRef.current.style.setProperty("--tilt-y", `${x * MAX_TILT * 2}deg`);
+  };
 
-      delay: `${Math.random() * 8}s`,
-
-      duration: `${5 + Math.random() * 8}s`,
-    }));
-  }, []);
+  const handlePointerLeave = () => {
+    tiltRef.current.style.removeProperty("--tilt-x");
+    tiltRef.current.style.removeProperty("--tilt-y");
+  };
 
   return (
-    <div className="orbit-wrapper">
-      <div className="stars">
-        {stars.map((star) => (
-          <span
-            key={star.id}
-            className="star"
+    <div
+      className="orbit-stage"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
+      <svg width="0" height="0" className="orbit-defs" aria-hidden="true">
+        <linearGradient id="orbit-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#6d28d9" />
+          <stop offset="100%" stopColor="#1d8cf8" />
+        </linearGradient>
+      </svg>
+
+      <div className="orbit-tilt" ref={tiltRef}>
+        <div className="orbit-backdrop" />
+
+        {RINGS.map((ring) => (
+          <div
+            key={ring.variant}
+            className={`orbit-track orbit-track-${ring.variant}`}
             style={{
-              left: star.left,
-              top: star.top,
-              width: star.size,
-              height: star.size,
-              animationDelay: star.delay,
-              animationDuration: star.duration,
-
-              backgroundColor: [
-                "#38bdf8",
-                "#60a5fa",
-                "#818cf8",
-                "#a78bfa",
-                "#c084fc",
-                "#f472b6",
-                "#22d3ee",
-                "#34d399",
-                "#fbbf24",
-              ][star.id % 9],
-
-              color: [
-                "#38bdf8",
-                "#60a5fa",
-                "#818cf8",
-                "#a78bfa",
-                "#c084fc",
-                "#f472b6",
-                "#22d3ee",
-                "#34d399",
-                "#fbbf24",
-              ][star.id % 9],
+              width: toPercent(ring.radius * 2),
+              height: toPercent(ring.radius * 2),
+              animationDuration: ring.duration && `${ring.duration}s`,
             }}
-          />
-        ))}
-      </div>
-
-      <div className="scene">
-        <div className="center-glow" />
-
-        <div className="center-circle">
-          <div className="center-logo-wrapper">
-            <img src={logo1} alt="TX Pathwing" className="center-logo" />
+          >
+            {ring.dots.map((angle) => (
+              <span
+                key={angle}
+                className="orbit-dot-arm"
+                style={{ transform: `rotate(${angle}deg)` }}
+              >
+                <span className="orbit-dot" />
+              </span>
+            ))}
           </div>
+        ))}
 
-          <div className="center-brand">TX PATHWING</div>
-
-          <div className="center-divider" />
+        <div className="orbit-hub">
+          <img src="/tx-logo.png" alt="" className="orbit-hub-logo" />
+          <span className="orbit-hub-name">TX PATHWING</span>
+          <span className="orbit-hub-line" />
         </div>
 
-        {skillsData.map((ring, ringIndex) => {
-          const direction =
-            ring.direction ||
-            (ringIndex % 2 === 0 ? "clockwise" : "anticlockwise");
+        <ul className="orbit-nodes orbit-spin">
+          {NODES.map((node, index) => {
+            const angle = (360 / NODES.length) * index;
+            const radians = (angle * Math.PI) / 180;
 
-          const speed = ring.speed || 25;
-
-          return (
-            <div
-              key={ringIndex}
-              className={`orbit-ring orbit-ring-${ringIndex + 1} ${
-                direction === "clockwise" ? "rotate-cw" : "rotate-ccw"
-              }`}
-              style={{
-                width: `${ring.radius * 2}px`,
-                height: `${ring.radius * 2}px`,
-                animationDuration: `${speed}s`,
-              }}
-            >
-              {ring.skills.map((skill, skillIndex) => {
-                const angle = (360 / ring.skills.length) * skillIndex;
-
-                return (
-                  <div
-                    key={skill}
-                    className="skill-position"
-                    style={{
-                      transform: `
-                        rotate(${angle}deg)
-                        translateX(${ring.radius}px)
-                      `,
-                    }}
-                  >
-                    <div
-                      className={`skill ${
-                        skillIndex % 2 === 0 ? "skill-white" : "skill-black"
-                      } ${
-                        direction === "clockwise"
-                          ? "skill-counter-cw"
-                          : "skill-counter-ccw"
-                      }`}
-                      style={{
-                        animationDuration: `${speed}s`,
-                      }}
-                    >
-                      {skill}
-                    </div>
+            return (
+              <li
+                key={node.label}
+                className="orbit-anchor"
+                style={{
+                  left: toPercent(STAGE / 2 + NODE_RADIUS * Math.sin(radians)),
+                  top: toPercent(STAGE / 2 - NODE_RADIUS * Math.cos(radians)),
+                }}
+              >
+                <div className="orbit-counter-spin">
+                  <div className="orbit-node">
+                    <span className="orbit-node-circle">{node.icon}</span>
+                    <span className="orbit-node-label">{node.label}</span>
                   </div>
-                );
-              })}
-            </div>
-          );
-        })}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );
