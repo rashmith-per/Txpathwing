@@ -11,7 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 
-import pathwingLogo from "../../../../assets/logos/tx-icon.jpg";
+import pathwingLogo from "../../../../../assets/logos/tx-icon.jpg";
 import "./BlogAnimation.css";
 
 /* =========================================================

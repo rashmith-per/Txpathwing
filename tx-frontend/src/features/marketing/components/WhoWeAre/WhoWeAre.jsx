@@ -8,15 +8,15 @@ import {
 import "./WhoWeAre.css";
 import { useNavigate } from "react-router-dom";
 
-import organizationImage from "../../../../assets/logos/organization.png";
-import learnerImage from "../../../../assets/logos/learner.png";
-import pathwingLogo from "../../../../assets/logos/tx-icon.jpg";
+import organizationImage from "../../../../../assets/logos/organization.png";
+import learnerImage from "../../../../../assets/logos/learner.png";
+import pathwingLogo from "../../../../../assets/logos/tx-icon.jpg";
 
-import LMSimage from "../../../../assets/logos/traning.png";
-import Training from "../../../../assets/logos/traning.png";
-import Internships from "../../../../assets/logos/traning.png";
-import Opportunities from "../../../../assets/logos/traning.png";
-import learner from "../../../../assets/images/contact-students.png"
+import LMSimage from "../../../../../assets/logos/traning.png";
+import Training from "../../../../../assets/logos/traning.png";
+import Internships from "../../../../../assets/logos/traning.png";
+import Opportunities from "../../../../../assets/logos/traning.png";
+import learner from "../../../../../assets/images/contact-students.png"
 
 
 const organizationPoints = [

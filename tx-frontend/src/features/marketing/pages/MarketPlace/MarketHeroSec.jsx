@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 
-import ai from "../../../../assets/images/marketplace/ai-data.png";
-import career from "../../../../assets/images/marketplace/career.png";
-import cloud from "../../../../assets/images/marketplace/cloud-devops.png";
-import software from "../../../../assets/images/marketplace/software-development.png";
-import testing from "../../../../assets/images/marketplace/testing.png";
+import ai from "../../../../../assets/images/marketplace/ai-data.png";
+import career from "../../../../../assets/images/marketplace/career.png";
+import cloud from "../../../../../assets/images/marketplace/cloud-devops.png";
+import software from "../../../../../assets/images/marketplace/software-development.png";
+import testing from "../../../../../assets/images/marketplace/testing.png";
 
 import "./MarketHeroSec.css";
 

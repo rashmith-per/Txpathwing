@@ -1,4 +1,4 @@
-import txIcon from "../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../assets/logos/tx-icon.jpg";
 import { ChevronLeft, ChevronRight, LogOut, X } from "lucide-react";
 import { IconButton } from "./ActionButton.jsx";
 import { CountBadge } from "./CountBadge.jsx";

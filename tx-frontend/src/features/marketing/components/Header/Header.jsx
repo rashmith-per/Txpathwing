@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import PortalAuthFlow from "../../../auth/components/PortalAuth/PortalAuthFlow";

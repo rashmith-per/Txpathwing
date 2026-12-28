@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ORBIT_NODES, ORBIT_CYCLE_DURATION } from "../aboutData";
-import txLogo from "../../../../../assets/logos/tx-icon.jpg";
+import txLogo from "../../../../../../assets/logos/tx-icon.jpg";
 
 export function AboutOrbitAnimation() {
   const [progress, setProgress] = useState(0);

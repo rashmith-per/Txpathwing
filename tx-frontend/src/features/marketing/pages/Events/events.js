@@ -1,7 +1,7 @@
-import hackathonImg from "../../../../assets/images/premium_hackathon_trophy.png";
-import hackathonimg2 from "../../../../assets/images/Hackathon_2.jpg";
-import bootcampImg from "../../../../assets/images/bootcamp_3d_illustration.png";
-import workshopImg from "../../../../assets/images/workshop_lightbulb_idea.png";
+import hackathonImg from "../../../../../assets/images/premium_hackathon_trophy.png";
+import hackathonimg2 from "../../../../../assets/images/Hackathon_2.jpg";
+import bootcampImg from "../../../../../assets/images/bootcamp_3d_illustration.png";
+import workshopImg from "../../../../../assets/images/workshop_lightbulb_idea.png";
 export const events = [
   {
     id: 1,

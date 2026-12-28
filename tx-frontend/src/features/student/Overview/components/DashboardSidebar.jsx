@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import {
   LayoutDashboard,
   BookOpen,

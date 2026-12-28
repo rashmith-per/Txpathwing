@@ -1,6 +1,6 @@
 import React from "react";
 import { LogOut, X } from "lucide-react";
-import txIcon from "../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../assets/logos/tx-icon.jpg";
 
 export function HackathonSidebar({
   mobileOpen,

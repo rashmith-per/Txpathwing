@@ -1,4 +1,4 @@
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import "./Footer.css";

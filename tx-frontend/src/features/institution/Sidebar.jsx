@@ -1,6 +1,6 @@
 
 import { Building2, X, LogOut, Shield } from "lucide-react";
-import txIcon from "../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../assets/logos/tx-icon.jpg";
 import { navigation } from "./sidebarData.js";
 import "./Sidebar.css";
 

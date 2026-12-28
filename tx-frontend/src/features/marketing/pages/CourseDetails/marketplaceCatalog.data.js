@@ -3,9 +3,9 @@ import cloudDevOps from "../../../../../assets/cloud-devops.png";
 import aiData from "../../../../../assets/ai-data.png";
 import testing from "../../../../../assets/testing.png";
 import career from "../../../../../assets/career.png";
-import java from "../../../../assets/images/cards/javaFullStack.png";
+import java from "../../../../../assets/images/cards/javaFullStack.png";
 import python from "../../../../../assets/cardImages/pythonFullStack3.png";
-import MERN from "../../../../assets/images/cards/MERNstack1.png";
+import MERN from "../../../../../assets/images/cards/MERNstack1.png";
 
 /* =========================================================
    MARKETPLACE BANNER IMAGES

@@ -8,14 +8,14 @@ import {
   UserCheck,
 } from "lucide-react";
 
-import promptEngineeringImg from "../../../../assets/images/blog_prompt_engineering.jpg";
-import interviewSuccessImg from "../../../../assets/images/blog_interview_success.jpg";
-import nextjsGuideImg from "../../../../assets/images/blog_nextjs14.jpg";
-import productivityHabitsImg from "../../../../assets/images/blog_productivity_habits.jpg";
-import heroBookImg from "../../../../assets/images/blog_hero_book.jpg";
-import darkWorkspaceImg from "../../../../assets/images/blog1.png";
-import deskNotesImg from "../../../../assets/images/Blog.png.png";
-import learningHeroImg from "../../../../assets/images/blog-hero-exact.png";
+import promptEngineeringImg from "../../../../../assets/images/blog_prompt_engineering.jpg";
+import interviewSuccessImg from "../../../../../assets/images/blog_interview_success.jpg";
+import nextjsGuideImg from "../../../../../assets/images/blog_nextjs14.jpg";
+import productivityHabitsImg from "../../../../../assets/images/blog_productivity_habits.jpg";
+import heroBookImg from "../../../../../assets/images/blog_hero_book.jpg";
+import darkWorkspaceImg from "../../../../../assets/images/blog1.png";
+import deskNotesImg from "../../../../../assets/images/Blog.png.png";
+import learningHeroImg from "../../../../../assets/images/blog-hero-exact.png";
 
 export const categories = [
   { id: "All", name: "All", icon: LayoutGrid },

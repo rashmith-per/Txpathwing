@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bookmark, Check, Clock, Share2, Sparkles, X } from "lucide-react";
-import blogHeroFallback from "../../../../../assets/images/blog_hero_book.jpg";
+import blogHeroFallback from "../../../../../../assets/images/blog_hero_book.jpg";
 
 export function BlogArticleDetailModal({
   selectedArticle,

@@ -1,10 +1,10 @@
 import "./GetQuotHero.css";
-import java from "../../../../../assets/images/get-quote/Java.png";
-import python from "../../../../../assets/images/get-quote/Python.png";
-import aws from "../../../../../assets/images/get-quote/Aws.png";
-import ai_ml from "../../../../../assets/images/get-quote/ml.png";
-import react from "../../../../../assets/images/get-quote/React.png";
-import ai from "../../../../../assets/images/get-quote/Agentic.png";
+import java from "../../../../../../assets/images/get-quote/Java.png";
+import python from "../../../../../../assets/images/get-quote/Python.png";
+import aws from "../../../../../../assets/images/get-quote/Aws.png";
+import ai_ml from "../../../../../../assets/images/get-quote/ml.png";
+import react from "../../../../../../assets/images/get-quote/React.png";
+import ai from "../../../../../../assets/images/get-quote/Agentic.png";
 const institution = {
     heroTitle: "Start Building Your Tech Career!",
     heroText:

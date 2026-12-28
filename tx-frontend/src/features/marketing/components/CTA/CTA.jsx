@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./CTA.css";
-import txIcon from "../../../../assets/logos/tx-icon-2.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 
 const VALID_ID = "PW-2026-4F19-AK73";
 

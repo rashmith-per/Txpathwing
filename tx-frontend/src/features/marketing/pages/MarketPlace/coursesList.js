@@ -1,16 +1,16 @@
-import fullStackGuide from "../../../../assets/images/cards/fullStackGuide.jpg";
-import pyFullStackGuide from "../../../../assets/images/cards/pyFullStackGuide.jpg";
-import javaFullStackGuide from "../../../../assets/images/cards/javaFullStackGuide.jpg";
-import awsDevopsGuide from "../../../../assets/images/cards/awsDevopsGuide.jpg";
-import kubernetesGuide from "../../../../assets/images/cards/kubernetesGuide.jpg";
-import cloudSecurityGuide from "../../../../assets/images/cards/cloudSecurityGuide.jpg";
-import machineLearningGuide from "../../../../assets/images/cards/machineLearningGuide.jpg";
-import agenticAiGuide from "../../../../assets/images/cards/agenticAiGuide.jpg";
-import sqlDataModellingGuide from "../../../../assets/images/cards/sqlDataModellingGuide.jpg";
-import seleniumGuide from "../../../../assets/images/cards/seleniumGuide.jpg";
-import apiPerformanceGuide from "../../../../assets/images/cards/apiPerformanceGuide.jpg";
-import interviewPrepGuide from "../../../../assets/images/cards/interviewPrepGuide.jpg";
-import campusAptitudeGuide from "../../../../assets/images/cards/campusAptitudeGuide.jpg";
+import fullStackGuide from "../../../../../assets/images/cards/fullStackGuide.jpg";
+import pyFullStackGuide from "../../../../../assets/images/cards/pyFullStackGuide.jpg";
+import javaFullStackGuide from "../../../../../assets/images/cards/javaFullStackGuide.jpg";
+import awsDevopsGuide from "../../../../../assets/images/cards/awsDevopsGuide.jpg";
+import kubernetesGuide from "../../../../../assets/images/cards/kubernetesGuide.jpg";
+import cloudSecurityGuide from "../../../../../assets/images/cards/cloudSecurityGuide.jpg";
+import machineLearningGuide from "../../../../../assets/images/cards/machineLearningGuide.jpg";
+import agenticAiGuide from "../../../../../assets/images/cards/agenticAiGuide.jpg";
+import sqlDataModellingGuide from "../../../../../assets/images/cards/sqlDataModellingGuide.jpg";
+import seleniumGuide from "../../../../../assets/images/cards/seleniumGuide.jpg";
+import apiPerformanceGuide from "../../../../../assets/images/cards/apiPerformanceGuide.jpg";
+import interviewPrepGuide from "../../../../../assets/images/cards/interviewPrepGuide.jpg";
+import campusAptitudeGuide from "../../../../../assets/images/cards/campusAptitudeGuide.jpg";
 
 export const courses = [
   {

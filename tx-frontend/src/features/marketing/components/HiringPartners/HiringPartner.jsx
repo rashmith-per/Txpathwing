@@ -2,19 +2,19 @@ import React from "react";
 import "./HiringPartners.css";
  
 
-import infosysLogo from "../../../../assets/logos/infosys.png";
-import wiproLogo from "../../../../assets/logos/wipro.png";
-import googleLogo from "../../../../assets/logos/google.png";
-import amazonLogo from "../../../../assets/logos/amazon.png";
-import techMahindraLogo from "../../../../assets/logos/techmahindra.png";
-import zohoLogo from "../../../../assets/logos/zoho.png";
-import cyientLogo from "../../../../assets/logos/cyient.png";
-import qualcommLogo from "../../../../assets/logos/qualcomm.png";
-import darwinboxLogo from "../../../../assets/logos/darwinbox.png";
-import freshworksLogo from "../../../../assets/logos/freshworks.png";
-import valuelabsLogo from "../../../../assets/logos/valuelabs.png";
-import oracleLogo from "../../../../assets/logos/oracle.png";
-import microsoftLogo from "../../../../assets/logos/microsoft.png";
+import infosysLogo from "../../../../../assets/logos/infosys.png";
+import wiproLogo from "../../../../../assets/logos/wipro.png";
+import googleLogo from "../../../../../assets/logos/google.png";
+import amazonLogo from "../../../../../assets/logos/amazon.png";
+import techMahindraLogo from "../../../../../assets/logos/techmahindra.png";
+import zohoLogo from "../../../../../assets/logos/zoho.png";
+import cyientLogo from "../../../../../assets/logos/cyient.png";
+import qualcommLogo from "../../../../../assets/logos/qualcomm.png";
+import darwinboxLogo from "../../../../../assets/logos/darwinbox.png";
+import freshworksLogo from "../../../../../assets/logos/freshworks.png";
+import valuelabsLogo from "../../../../../assets/logos/valuelabs.png";
+import oracleLogo from "../../../../../assets/logos/oracle.png";
+import microsoftLogo from "../../../../../assets/logos/microsoft.png";
  
 const row1 = [
   { name: "Infosys", src: infosysLogo },

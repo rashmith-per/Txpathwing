@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import trainingImg from "../../../../assets/images/workshop_lightbulb_idea.png";
-import eventImg from "../../../../assets/images/Hackathon_2.jpg";
-import studentsImg from "../../../../assets/images/contact-students.png";
-import whyChooseImg from "../../../../assets/images/Why-choose.png";
-import aboutImg from "../../../../assets/images/about-classroom.png";
-import contact1Img from "../../../../assets/images/featured-student.png";
+import trainingImg from "../../../../../assets/images/workshop_lightbulb_idea.png";
+import eventImg from "../../../../../assets/images/Hackathon_2.jpg";
+import studentsImg from "../../../../../assets/images/contact-students.png";
+import whyChooseImg from "../../../../../assets/images/Why-choose.png";
+import aboutImg from "../../../../../assets/images/about-classroom.png";
+import contact1Img from "../../../../../assets/images/featured-student.png";
 import "./LifeAtTXPathwing.css";
 
 const galleryCategories = [

@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Bookmark, Check, Clock, Share2 } from "lucide-react";
-import blogHeroFallback from "../../../../../assets/images/blog_hero_book.jpg";
+import blogHeroFallback from "../../../../../../assets/images/blog_hero_book.jpg";
 
 export function BlogArticleCard({
   post,

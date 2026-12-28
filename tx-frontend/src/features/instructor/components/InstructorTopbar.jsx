@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import txIcon from "../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../assets/logos/tx-icon.jpg";
 import { NotificationBell } from "../Notifications";
 
 export function InstructorTopbar({ mobileNav, setMobileNav, onNavigate }) {

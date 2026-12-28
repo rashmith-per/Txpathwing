@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import { NAV_LINKS } from "./navLinks";
 
 export function MobileNavDrawer({

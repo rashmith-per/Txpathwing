@@ -1,5 +1,5 @@
 import React from "react";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 
 export default function CertificateDocument({ cert, isModal = false }) {
   if (!cert) return null;

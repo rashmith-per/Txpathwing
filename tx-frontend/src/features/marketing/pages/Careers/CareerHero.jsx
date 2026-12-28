@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight, Sparkles, Code2, Terminal, Layers, Cloud, Brain, CheckCircle2 } from "lucide-react";
-import contactStudents from "../../../../assets/images/contact-students.png";
+import contactStudents from "../../../../../assets/images/contact-students.png";
 import HeroSelection from "./imageheroselection";
 import "./CareerHero.css";
 

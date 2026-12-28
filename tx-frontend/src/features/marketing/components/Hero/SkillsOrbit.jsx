@@ -114,7 +114,7 @@ function SkillsOrbit() {
         ))}
 
         <div className="orbit-hub">
-          <img src="/tx-logo.png" alt="" className="orbit-hub-logo" />
+          <img src="/logo.png" alt="" className="orbit-hub-logo" />
           <span className="orbit-hub-name">TX PATHWING</span>
           <span className="orbit-hub-line" />
         </div>
