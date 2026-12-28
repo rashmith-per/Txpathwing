@@ -1,0 +1,5 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/BlogWriteForUs/01-decorative-elements.css";
+@import "./styles/BlogWriteForUs/02-central-showcase-card.css";
+@import "./styles/BlogWriteForUs/03-form.css";
+@import "./styles/BlogWriteForUs/04-small-mobile.css";

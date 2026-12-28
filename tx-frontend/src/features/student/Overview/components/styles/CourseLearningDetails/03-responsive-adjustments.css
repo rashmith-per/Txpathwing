@@ -1,0 +1,32 @@
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .learning-details-container {
+    padding: 16px 12px;
+  }
+
+  .learning-hero-card {
+    padding: 20px 16px;
+  }
+
+  .learning-course-title {
+    font-size: 1.45rem;
+  }
+
+  .continue-action-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .continue-big-btn {
+    justify-content: center;
+  }
+
+  .topic-row-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topic-right-actions {
+    justify-content: flex-end;
+  }
+}

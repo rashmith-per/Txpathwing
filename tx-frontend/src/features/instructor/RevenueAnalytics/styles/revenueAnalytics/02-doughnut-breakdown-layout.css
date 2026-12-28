@@ -1,0 +1,298 @@
+/* 2x2 Charts Grid */
+.instructor-app-shell .inst-rev-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.instructor-app-shell .inst-rev-chart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-app-shell .inst-rev-chart-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.07);
+}
+
+.instructor-app-shell .inst-rev-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instructor-app-shell .inst-rev-chart-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #2563eb;
+  font-family: "IBM Plex Mono", monospace, sans-serif;
+  margin-bottom: 3px;
+}
+
+.instructor-app-shell .inst-rev-chart-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.instructor-app-shell .inst-rev-chart-stat {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .inst-rev-chart-stat span {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.instructor-app-shell .inst-rev-chart-stat strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.instructor-app-shell .inst-rev-canvas-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Doughnut Breakdown Layout */
+.instructor-app-shell .inst-rev-doughnut-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  align-items: center;
+  gap: 18px;
+  min-height: 270px;
+}
+
+.instructor-app-shell .inst-rev-doughnut-box {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.instructor-app-shell .inst-rev-doughnut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.instructor-app-shell .inst-rev-doughnut-center small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.instructor-app-shell .inst-rev-doughnut-center strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.instructor-app-shell .inst-rev-course-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 255px;
+  overflow-y: auto;
+}
+
+.instructor-app-shell .inst-rev-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.instructor-app-shell .inst-rev-legend-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.instructor-app-shell .inst-rev-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .inst-rev-legend-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instructor-app-shell .inst-rev-legend-vals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .inst-rev-legend-vals strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.instructor-app-shell .inst-rev-legend-vals span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* Loading Skeletons & States */
+.instructor-app-shell .inst-rev-skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.instructor-app-shell .inst-rev-skeleton-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instructor-app-shell .inst-rev-shimmer {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: instRevShimmer 1.3s ease-in-out infinite;
+}
+
+.instructor-app-shell .inst-rev-shimmer.line-sm {
+  height: 12px;
+  width: 48%;
+}
+
+.instructor-app-shell .inst-rev-shimmer.line-md {
+  height: 16px;
+  width: 65%;
+}
+
+.instructor-app-shell .inst-rev-shimmer.line-lg {
+  height: 28px;
+  width: 72%;
+}
+
+.instructor-app-shell .inst-rev-shimmer.block-chart {
+  height: 240px;
+  width: 100%;
+}
+
+@keyframes instRevShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.instructor-app-shell .inst-rev-state-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 46px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.instructor-app-shell .inst-rev-state-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.instructor-app-shell .inst-rev-state-icon.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.instructor-app-shell .inst-rev-state-icon.danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.instructor-app-shell .inst-rev-state-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.instructor-app-shell .inst-rev-state-card p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.instructor-app-shell .inst-rev-action-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.instructor-app-shell .inst-rev-action-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+}

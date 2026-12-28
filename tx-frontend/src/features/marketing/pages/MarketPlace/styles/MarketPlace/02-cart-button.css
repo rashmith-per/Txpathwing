@@ -1,0 +1,242 @@
+.cart-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.empty-courses {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed #dbe3ed;
+  border-radius: 18px;
+  background: #fbfdff;
+}
+
+.empty-icon {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.empty-courses h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.empty-courses p {
+  margin: 7px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.mp-footer {
+  margin: 35px 0 20px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (min-width: 1201px) {
+  .marketplace-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .course-image-wrapper {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 1200px) {
+  .marketplace-layout {
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .mp-sidebar {
+    padding: 20px 15px;
+  }
+
+  .category-button {
+    font-size: 12px;
+  }
+
+  .course-image-wrapper {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .course-card-content {
+    padding: 14px 4px 4px;
+  }
+
+  .market-course-title {
+    font-size: 16px;
+  }
+
+  .mp-course-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 950px) {
+  .marketplace-layout {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .mp-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .course-image-wrapper {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .mp-hero h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mp-container {
+    padding: 0 16px 40px;
+  }
+
+  .mp-hero {
+    padding: 35px 0 25px;
+  }
+
+  .mp-hero-accent {
+    font-size: 9px;
+  }
+
+  .mp-hero h1 {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+
+  .mp-hero p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .marketplace-layout {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .mp-sidebar {
+    position: static;
+    padding: 17px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+  }
+
+  .category-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+
+  .category-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-button {
+    width: auto;
+    min-width: max-content;
+    min-height: 39px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  .mp-course-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-image-wrapper {
+    height: 190px;
+  }
+
+  .course-card-content {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-hero {
+    padding: 28px 0 20px;
+  }
+
+  .mp-hero-accent {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .mp-hero h1 {
+    font-size: 26px;
+  }
+
+  .mp-hero p {
+    font-size: 12px;
+  }
+
+  .mp-sidebar {
+    padding: 15px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+  }
+
+  .course-image-wrapper {
+    height: 185px;
+  }
+
+  .market-course-title {
+    font-size: 17px;
+    min-height: auto;
+  }
+
+  .course-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+
+  .cart-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .mp-hero h1 {
+    font-size: 24px;
+  }
+
+  .course-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .enroll-button,
+  .cart-button {
+    width: 100%;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .market-course-title {
+    font-size: 15px;
+  }
+}

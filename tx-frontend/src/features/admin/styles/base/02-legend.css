@@ -1,0 +1,265 @@
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px
+}
+
+.blue-dot,
+.gold-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #2850d9
+}
+
+.gold-dot {
+  background: #b8750b
+}
+
+.chart {
+  display: flex;
+  padding: 10px 22px 20px 14px;
+  height: 250px
+}
+
+.axis-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 10px 24px 0;
+  font: 10px "IBM Plex Mono", monospace;
+  color: #8290a8
+}
+
+.bar-area {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  border-bottom: 1px solid #dce4f0;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 31%, #e6ebf4 31.5%, transparent 32%)
+}
+
+.bar-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0
+}
+
+.bar-column b {
+  font-size: 10px;
+  font-weight: 600;
+  color: #24344e
+}
+
+.stack {
+  width: min(42px, 65%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0
+}
+
+.stack i {
+  display: block;
+  background: #b8750b
+}
+
+.stack em {
+  display: block;
+  background: #2850d9
+}
+
+.bar-column small {
+  font: 10px "IBM Plex Mono", monospace;
+  color: #73829c;
+  position: relative;
+  top: 19px
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 14px;
+  border-bottom: 1px solid #e0e7f1
+}
+
+.service-row:last-child {
+  border-bottom: 0
+}
+
+.service-row>div {
+  min-width: 0
+}
+
+.service-row strong,
+.service-row small {
+  display: block
+}
+
+.service-row strong {
+  font-size: 12px;
+  margin-bottom: 4px
+}
+
+.service-row small {
+  font: 10px "IBM Plex Mono", monospace;
+  color: #73829c;
+  line-height: 1.5
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  border-radius: 99px;
+  padding: 5px 9px;
+  background: #eef2f8;
+  color: #5e6c84;
+  font: 10px "IBM Plex Mono", monospace
+}
+
+.badge.success {
+  background: #e1f5ef;
+  color: #087e68
+}
+
+.badge.warning {
+  background: #fff0dc;
+  color: #a76505
+}
+
+.badge.danger {
+  background: #ffebea;
+  color: #c64e46
+}
+
+.badge.blue {
+  background: #e8efff;
+  color: #2850c7
+}
+
+.consumption-row {
+  padding: 13px 16px 9px;
+  border-bottom: 1px solid #edf0f6
+}
+
+.consumption-row>div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px
+}
+
+.consumption-row strong {
+  font-size: 12px
+}
+
+.consumption-row span {
+  font-size: 11px;
+  color: #71809a
+}
+
+.progress,
+.usage {
+  height: 5px;
+  background: #e9eef8;
+  border-radius: 99px;
+  overflow: hidden
+}
+
+.progress i,
+.usage span {
+  height: 100%;
+  display: block;
+  background: #3158d7;
+  border-radius: 99px
+}
+
+.secondary,
+.primary,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600
+}
+
+.primary {
+  border: 1px solid #244bd1;
+  background: #2850d9;
+  color: #fff
+}
+
+.primary:hover {
+  background: #1d41bd
+}
+
+.secondary {
+  border: 1px solid #d0dced;
+  background: #fff;
+  color: #273954
+}
+
+.secondary:hover {
+  background: #f4f7fc
+}
+
+.full {
+  width: calc(100% - 28px);
+  margin: 14px
+}
+
+.decision {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 15px;
+  border-bottom: 1px solid #e3e9f2
+}
+
+.decision>div {
+  min-width: 0
+}
+
+.decision strong,
+.decision small {
+  display: block
+}
+
+.decision strong {
+  font-size: 12px;
+  line-height: 1.5
+}
+
+.decision small {
+  font-size: 11px;
+  color: #71809a;
+  margin: 4px 0 8px
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #2850c7;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0
+}

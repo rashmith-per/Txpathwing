@@ -1,0 +1,80 @@
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .write-content {
+    padding: 2.3rem 1.4rem 1.2rem;
+  }
+
+  .write-title {
+    font-size: 2rem;
+  }
+
+  .write-description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .write-benefits {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .write-benefit {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .write-button {
+    width: 100%;
+  }
+
+  .write-visual {
+    min-height: 280px;
+  }
+
+  .visual-badge {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+
+  .badge-top {
+    top: 15px;
+    right: 15px;
+  }
+
+  .badge-bottom {
+    right: 15px;
+    bottom: 20px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-header {
+    padding: 22px 20px 19px;
+  }
+
+  .modal-content {
+    padding: 22px 20px;
+  }
+
+  .modal-header h2 {
+    font-size: 21px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .submit-button {
+    width: 100%;
+  }
+}

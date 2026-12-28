@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './SiteApp.jsx'
+import App from './app/SiteApp.jsx'
 
 
 createRoot(document.getElementById('root')).render(

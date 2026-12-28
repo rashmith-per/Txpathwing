@@ -1,0 +1,267 @@
+.filter-label {
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.staff-filter-select {
+  height: 36px;
+  padding: 0 26px 0 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: auto;
+}
+
+.staff-filter-select:focus {
+  border-color: var(--blue);
+}
+
+.btn-reset-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-reset-filters:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+
+.institution-app-dark .btn-reset-filters {
+  background: #450a0a;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+/* ==========================================================
+   Staff Data Table
+   ========================================================== */
+.table-content-area {
+  min-height: 240px;
+  position: relative;
+  overflow-x: auto;
+}
+
+.staff-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.staff-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.staff-data-table thead th {
+  padding: 10px 14px;
+  background: #f8fafc;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.institution-app-dark .staff-data-table thead th {
+  background: #142033;
+}
+
+.th-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-icon-box {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sort-active {
+  color: var(--blue);
+}
+
+.sort-idle {
+  color: #94a3b8;
+  opacity: 0.7;
+}
+
+.staff-table-row {
+  border-bottom: 1px solid var(--line);
+  transition: background-color 140ms ease;
+}
+
+.staff-table-row:hover {
+  background-color: #f9fbff;
+}
+
+.institution-app-dark .staff-table-row:hover {
+  background-color: #1e2c42;
+}
+
+.staff-table-row td {
+  padding: 11px 14px;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+/* Cell Specific Styles */
+.staff-id-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #3b5998;
+  background: #edf3fc;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+
+.institution-app-dark .staff-id-tag {
+  color: #93c5fd;
+  background: #1e3a5f;
+}
+
+.profile-text-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-name {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.profile-category-tag {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.staff-email-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 550;
+}
+
+.staff-email-link:hover {
+  text-decoration: underline;
+}
+
+.dept-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.dept-cse { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.dept-it { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+.dept-ece { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+.dept-eee { background: #fefce8; color: #a16207; border-color: #fef08a; }
+.dept-mech { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.dept-civil { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+.emp-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.emp-fulltime { background: #e0f2fe; color: #0369a1; }
+.emp-parttime { background: #fef3c7; color: #b45309; }
+.emp-contract { background: #f3e8ff; color: #6b21a8; }
+
+.staff-designation {
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.staff-date {
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   Staff Status Badge / Pill
+   ========================================================== */
+.staff-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-pill-active {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.status-pill-active .status-dot { background: #10b981; }
+
+.status-pill-inactive {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.status-pill-inactive .status-dot { background: #94a3b8; }
+
+.status-pill-on-leave {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.status-pill-on-leave .status-dot { background: #f59e0b; }
+
+.status-pill-pending-invitation {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+.status-pill-pending-invitation .status-dot { background: #6366f1; }
+
+.institution-app-dark .status-pill-active { background: #064e3b; color: #6ee7b7; border-color: #047857; }
+.institution-app-dark .status-pill-inactive { background: #1e293b; color: #94a3b8; border-color: #334155; }
+.institution-app-dark .status-pill-on-leave { background: #451a03; color: #fcd34d; border-color: #78350f; }
+.institution-app-dark .status-pill-pending-invitation { background: #1e1b4b; color: #a5b4fc; border-color: #312e81; }

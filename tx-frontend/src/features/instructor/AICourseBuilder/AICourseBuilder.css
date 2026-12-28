@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/AICourseBuilder/01-ai-course-builder-styles.css";
+@import "./styles/AICourseBuilder/02-curriculum-specification-editing-controls.css";
+@import "./styles/AICourseBuilder/03-integrated-course-studio-module.css";

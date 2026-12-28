@@ -1,0 +1,287 @@
+/* =========================================================
+   TX PATHWING - PRICING
+========================================================= */
+
+.pricing-section {
+  position: relative;
+
+  width: 100%;
+
+  padding: 50px 24px 20px;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background: white;
+
+  color: #0f172a;
+
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.pricing-background {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+
+.pricing-orb {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+
+  opacity: 0.1;
+}
+
+
+.pricing-orb-one {
+  top: 10%;
+
+  left: 20%;
+
+
+}
+
+
+.pricing-orb-two {
+  top: 30%;
+
+  right: 10%;
+
+ 
+}
+
+
+.pricing-orb-three {
+  bottom: 10%;
+
+  left: 40%;
+
+ 
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.pricing-container {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  max-width: 1280px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.pricing-header {
+  text-align: left;
+
+  margin-bottom: 50px;
+}
+
+
+.pricing-label {
+  margin: 0 0 12px;
+
+  color: #2563eb;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+}
+
+
+.pricing-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 64px;
+
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  letter-spacing: -3px;
+}
+
+
+.pricing-header h1 span {
+  background:
+    linear-gradient(
+      90deg,
+      #2563eb,
+      #3b82f6,
+      #60a5fa
+    );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+.pricing-intro {
+  max-width: 720px;
+
+  margin: 16px 0 0;
+
+  color: #64748b;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   PRICING GRID
+========================================================= */
+
+.pricing-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   PRICING CARD
+========================================================= */
+
+.pricing-card {
+  position: relative;
+
+  min-width: 0;
+
+  min-height: 430px;
+
+  padding: 26px 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  opacity: 0;
+
+  transform:
+    translateY(30px)
+    scale(0.96);
+
+  animation:
+    pricingCardRise
+    0.7s
+    var(--card-delay)
+    both;
+
+  transition:
+    transform 0.4s
+    cubic-bezier(.2, .8, .2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+}
+
+
+/* =========================================================
+   CARD HOVER
+========================================================= */
+
+.pricing-card:hover {
+  transform:
+    translateY(-8px)
+    scale(1.02);
+
+  border-color: #cbd5e1;
+
+  box-shadow:
+    0 20px 40px
+    rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   CARD SPOTLIGHT
+========================================================= */
+
+.pricing-spotlight {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    radial-gradient(
+      400px circle at
+      var(--mouse-x)
+      var(--mouse-y),
+      rgba(59, 130, 246, 0.06),
+      transparent 50%
+    );
+
+  transition:
+    opacity 0.3s ease;
+}
+
+
+.pricing-card:hover
+.pricing-spotlight {
+  opacity: 1;
+}

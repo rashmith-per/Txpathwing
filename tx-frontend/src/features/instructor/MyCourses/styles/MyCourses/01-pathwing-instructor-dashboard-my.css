@@ -1,0 +1,269 @@
+/* =========================================================
+   PATHWING INSTRUCTOR DASHBOARD - MY COURSES MODULE STYLES
+   Prefix: inst-mc-* (Bulletproof scoped styles)
+========================================================= */
+
+.instructor-app-shell .inst-mc-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+/* Header */
+.instructor-app-shell .inst-mc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.instructor-app-shell .inst-mc-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.instructor-app-shell .inst-mc-title {
+  margin: 4px 0 2px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #101828;
+  letter-spacing: -0.4px;
+}
+
+.instructor-app-shell .inst-mc-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.instructor-app-shell .inst-mc-btn-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #6d2be0 0%, #2563eb 50%, #00b4d8 100%);
+  color: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.instructor-app-shell .inst-mc-btn-ai:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #1d4ed8 50%, #06b6d4 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5), 0 0 16px rgba(0, 180, 216, 0.3);
+}
+
+/* Stats Bar */
+.instructor-app-shell .inst-mc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.instructor-app-shell .inst-mc-stat-card {
+  background: #ffffff;
+  border: 1px solid #dce4f2;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.instructor-app-shell .inst-mc-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2854e8;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .inst-mc-stat-icon.warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.instructor-app-shell .inst-mc-stat-info strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #101828;
+  line-height: 1.2;
+}
+
+.instructor-app-shell .inst-mc-stat-info small {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* Filter Row */
+.instructor-app-shell .inst-mc-filter-row {
+  background: #ffffff;
+  border: 1px solid #dce4f2;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.instructor-app-shell .inst-mc-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  flex: 1;
+  min-width: 280px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.instructor-app-shell .inst-mc-search-box:focus-within {
+  border-color: #2854e8;
+  background: #ffffff;
+}
+
+.instructor-app-shell .inst-mc-search-box input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.instructor-app-shell .inst-mc-search-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .inst-mc-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.instructor-app-shell .inst-mc-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.3px;
+}
+
+.instructor-app-shell .inst-mc-pill-btn {
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.instructor-app-shell .inst-mc-pill-btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.instructor-app-shell .inst-mc-pill-btn.active {
+  background: #2854e8;
+  color: #ffffff;
+  border-color: #2854e8;
+}
+
+/* Courses Grid */
+.instructor-app-shell .inst-mc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+/* Individual Course Card */
+.instructor-app-shell .inst-mc-card {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #ffffff !important;
+  border: 1px solid #dce4f2 !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+.instructor-app-shell .inst-mc-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #bfdbfe !important;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08) !important;
+}
+
+.instructor-app-shell .inst-mc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.instructor-app-shell .inst-mc-code-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+}
+
+.instructor-app-shell .inst-mc-course-title {
+  margin: 0 0 6px 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #101828;
+  line-height: 1.35;
+}
+
+.instructor-app-shell .inst-mc-course-subtitle {
+  display: block;
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 14px;
+  font-weight: 500;
+}

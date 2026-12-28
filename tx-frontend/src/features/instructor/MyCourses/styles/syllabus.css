@@ -1,0 +1,5 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./syllabus/01-syllabus-feature-stylesheet.css";
+@import "./syllabus/02-alerts.css";
+@import "./syllabus/03-delete-confirmation-modal.css";
+@import "./syllabus/04-course-metadata-modal-enrollment.css";

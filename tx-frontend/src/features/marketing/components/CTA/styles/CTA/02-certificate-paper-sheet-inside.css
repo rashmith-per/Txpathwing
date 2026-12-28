@@ -1,0 +1,113 @@
+/* Certificate Paper Sheet inside Modal */
+.cert-sheet {
+  width: 100%;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.03) 0%, #FFFFFF 70%);
+  padding: 22px 36px 24px;
+  text-align: center;
+  position: relative;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  border: 3px solid #2563EB;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.cert-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #DBEAFE;
+  border-radius: 0 0 14px 14px;
+  pointer-events: none;
+}
+
+.cert-logo { width: 52px; height: 52px; object-fit: contain; margin: 0 auto 8px; border-radius: 8px; }
+.cert-title { font-size: 23px; font-weight: 800; color: #0F172A; letter-spacing: 1.2px; line-height: 1.2; text-transform: uppercase; }
+.cert-course { font-size: 15px; color: #2563EB; font-weight: 700; margin-top: 4px; }
+.cert-present { margin-top: 14px; color: #64748B; font-size: 12.5px; font-style: italic; }
+
+.cert-name {
+  font-size: 32px;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-weight: 700;
+  color: #1E40AF;
+  margin: 6px 0;
+  letter-spacing: 0.5px;
+}
+
+.cert-desc { max-width: 520px; margin: 0 auto; color: #475569; font-size: 12px; line-height: 1.5; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  text-align: left;
+  background: #F8FAFC;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #EFF6FF;
+}
+
+.cert-item { display: flex; flex-direction: column; gap: 3px; }
+.cert-label { font-size: 9.5px; color: #94A3B8; letter-spacing: 0.5px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+.cert-value { font-size: 12px; font-weight: 700; color: #0F172A; }
+
+.cert-footer { margin-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; }
+.qr-box { width: 48px; height: 48px; background: #0F172A; border-radius: 6px; position: relative; }
+.qr-box::after { content: "QR"; position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.qr-link { font-size: 9px; color: #2563EB; font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+
+.cert-sign { text-align: right; }
+.sign-line { width: 140px; height: 1.5px; background: #0F172A; margin-bottom: 5px; margin-left: auto; }
+.cert-sign p { font-size: 11px; color: #64748B; font-family: 'JetBrains Mono', monospace; }
+
+/* Modal Bottom Bar */
+.cert-modal-bottom-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-top: 1px solid #E2E8F0; background: #F8FAFC; flex-shrink: 0; gap: 16px; }
+.modal-security-notice { font-size: 11px; color: #64748B; }
+.modal-download-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: all 0.2s ease;
+}
+.modal-download-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4); }
+
+/* PRINT STYLES */
+@media print {
+  body * { visibility: hidden !important; }
+  .cert-modal-backdrop, .cert-modal-dialog, .cert-sheet, .cert-sheet * { visibility: visible !important; }
+  .cert-modal-backdrop { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; background: white !important; backdrop-filter: none !important; padding: 0 !important; }
+  .cert-modal-dialog { max-width: 100% !important; box-shadow: none !important; border: none !important; }
+  .cert-modal-topbar, .cert-modal-bottom-bar { display: none !important; }
+  .cert-sheet { border: 2px solid #000 !important; box-shadow: none !important; page-break-inside: avoid !important; }
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 960px) {
+  .verify-container { flex-direction: column; gap: 40px; }
+  .left-content { max-width: 100%; }
+  .right-content { justify-content: flex-start; width: 100%; }
+  .main-card { max-width: 100%; }
+  .main-heading { font-size: 36px; }
+  .input-group { flex-direction: column; align-items: stretch; }
+  .verify-btn { width: 100%; }
+  .cert-sheet { padding: 18px 16px 20px; }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-title { font-size: 22px; }
+  .cert-name { font-size: 28px; }
+  .cert-modal-bottom-bar { flex-direction: column; gap: 12px; }
+  .modal-download-primary { width: 100%; justify-content: center; }
+}

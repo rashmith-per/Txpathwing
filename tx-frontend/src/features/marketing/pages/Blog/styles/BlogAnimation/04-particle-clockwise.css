@@ -1,0 +1,192 @@
+/* =========================================================
+   PARTICLE CLOCKWISE
+   ========================================================= */
+
+@keyframes particleOrbitClockwise {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg)
+      translateX(var(--particle-radius));
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg)
+      translateX(var(--particle-radius));
+  }
+}
+
+
+/* =========================================================
+   PARTICLE COUNTER-CLOCKWISE
+   ========================================================= */
+
+@keyframes particleOrbitCounter {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg)
+      translateX(var(--particle-radius));
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg)
+      translateX(var(--particle-radius));
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1023px) {
+  .hero-orbit-visual {
+    width: min(51vw, 390px);
+  }
+
+  .hero-orbit-card {
+    width: 7.2rem;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 699px) {
+  .hero-orbit-visual {
+    width: min(82vw, 320px);
+
+    margin-top: 0.5rem;
+  }
+
+
+  .hero-orbit-link {
+    --card-orbit-radius: 118px;
+
+    --card-orbit-duration: 48s;
+  }
+
+
+  .hero-orbit-card {
+    width: 6.1rem;
+
+    min-height: 2.45rem;
+
+    padding: 0.38rem;
+  }
+
+
+  .hero-orbit-icon {
+    width: 1.55rem;
+    height: 1.55rem;
+
+    flex-basis: 1.55rem;
+  }
+
+
+  .hero-orbit-card strong {
+    font-size: 0.61rem;
+  }
+
+
+  .hero-orbit-card small {
+    font-size: 0.51rem;
+  }
+
+
+  /* Hide some cards on small screens */
+
+  .hero-link-javascript,
+  .hero-link-html,
+  .hero-link-aws,
+  .hero-link-typescript,
+  .hero-link-tailwind,
+  .hero-link-mongo {
+    display: none;
+  }
+
+
+  /* Mobile orbit positions */
+
+  .hero-link-python {
+    --card-orbit-angle: 220deg;
+  }
+
+
+  .hero-link-react {
+    --card-orbit-angle: 40deg;
+  }
+
+
+  .hero-link-node {
+    --card-orbit-angle: 78deg;
+  }
+
+
+  .hero-link-django {
+    --card-orbit-angle: 120deg;
+  }
+
+
+  .hero-link-sql {
+    --card-orbit-angle: 160deg;
+  }
+
+
+  .hero-link-devops {
+    --card-orbit-angle: 200deg;
+  }
+
+
+  .hero-link-python,
+  .hero-link-django,
+  .hero-link-react {
+    --card-orbit-radius: 108px;
+  }
+
+
+  .hero-link-node,
+  .hero-link-sql,
+  .hero-link-devops {
+    --card-orbit-radius: 132px;
+  }
+
+
+  .hero-orbit-center {
+    width: 29%;
+    height: 29%;
+  }
+
+
+  .hero-orbit-ring-five {
+    display: none;
+  }
+
+
+  .hero-particle:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-link,
+  .hero-orbit-link .hero-orbit-card,
+  .hero-orbit-ring,
+  .hero-orbit-center,
+  .hero-orbit-glow,
+  .hero-particle {
+    animation: none;
+  }
+}

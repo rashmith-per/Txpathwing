@@ -1,0 +1,265 @@
+/* Table Headings & Actions */
+.heading-left {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.action-button-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+/* Table Row Interactions */
+.hoverable-row {
+  cursor: pointer;
+  transition: background .14s ease
+}
+
+.hoverable-row:hover {
+  background: #f5f8fd
+}
+
+.clickable-row {
+  cursor: pointer
+}
+
+.clickable-row:hover {
+  background: #f8faff
+}
+
+.row-sub {
+  display: block;
+  font-size: 10px;
+  color: #78869e;
+  margin-top: 2px
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600
+}
+
+.fill-warning {
+  fill: #d97706
+}
+
+/* Inline Detail Container */
+.inline-detail-card {
+  overflow: hidden;
+  margin-bottom: 16px;
+  animation: slideDown .18s ease-out
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+.inline-detail-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid #dce4f0;
+  background: linear-gradient(180deg, #fff, #f8faff)
+}
+
+.inline-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px
+}
+
+.record-tag {
+  font: 10px "IBM Plex Mono", monospace;
+  color: #78869e;
+  background: #edf2f8;
+  padding: 3px 8px;
+  border-radius: 6px
+}
+
+.inline-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap
+}
+
+.inline-detail-title-row h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+  color: #101d34;
+  letter-spacing: -.4px
+}
+
+.inline-detail-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #6d7d96
+}
+
+.inline-detail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+.inline-detail-banner {
+  padding: 12px 22px;
+  background: #fff4f2;
+  border-bottom: 1px solid #ffd2cd
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #c64e46
+}
+
+.alert-banner strong {
+  color: #9d2b24
+}
+
+/* Inline Detail Body & Grid */
+.inline-detail-body {
+  padding: 22px
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 22px
+}
+
+.detail-col h3,
+.detail-section h3 {
+  font-size: 13px;
+  letter-spacing: -.2px;
+  margin: 0 0 12px;
+  color: #182845;
+  text-transform: uppercase;
+  font-weight: 700
+}
+
+.detail-fields-list {
+  display: grid;
+  gap: 10px
+}
+
+.detail-field {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 12px;
+  background: #f8faff;
+  border-radius: 8px;
+  border: 1px solid #eef2f9
+}
+
+.detail-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7c96;
+  flex: 0 0 140px
+}
+
+.detail-field-value {
+  font-size: 12px;
+  color: #17243b;
+  text-align: right;
+  flex: 1;
+  overflow-wrap: anywhere
+}
+
+.detail-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e6ecf5
+}
+
+.detail-prose {
+  font-size: 12.5px;
+  color: #3c4d68;
+  line-height: 1.7;
+  margin: 0 0 12px;
+  max-width: 900px
+}
+
+/* Progress Inline */
+.progress-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.progress-inline .progress {
+  width: 110px
+}
+
+.progress-inline span,
+.progress-inline small {
+  font: 10px "IBM Plex Mono", monospace;
+  color: #6b7c96
+}
+
+/* Capacity Card */
+.capacity-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #f6f9fe;
+  border: 1px solid #dce5f2;
+  border-radius: 10px
+}
+
+.capacity-stat strong {
+  font-size: 18px;
+  color: #101d34;
+  display: block
+}
+
+.capacity-stat span {
+  font-size: 10px;
+  color: #78869e;
+  text-transform: uppercase;
+  font-weight: 600
+}
+
+.capacity-bar-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px
+}
+
+.capacity-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font: 11px "IBM Plex Mono", monospace;
+  color: #5a6b85
+}

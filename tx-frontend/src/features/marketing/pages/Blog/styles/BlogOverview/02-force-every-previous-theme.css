@@ -1,0 +1,288 @@
+ 
+/* Force every previous theme to blue */ 
+ 
+.tx-offering-card.theme-blue, 
+.tx-offering-card.theme-green, 
+.tx-offering-card.theme-red, 
+.tx-offering-card.theme-purple, 
+.tx-offering-card.theme-orange, 
+.tx-offering-card.theme-cyan, 
+.tx-offering-card.theme-yellow, 
+.tx-offering-card.theme-indigo { 
+  background-color: #eff6ff; 
+  border-color: #bfdbfe; 
+} 
+ 
+/* All offering icons are blue */ 
+ 
+.tx-offering-card .tx-offering-icon, 
+.tx-offering-card.theme-blue .tx-offering-icon, 
+.tx-offering-card.theme-green .tx-offering-icon, 
+.tx-offering-card.theme-red .tx-offering-icon, 
+.tx-offering-card.theme-purple .tx-offering-icon, 
+.tx-offering-card.theme-orange .tx-offering-icon, 
+.tx-offering-card.theme-cyan .tx-offering-icon, 
+.tx-offering-card.theme-yellow .tx-offering-icon, 
+.tx-offering-card.theme-indigo .tx-offering-icon { 
+  color: #2563eb; 
+} 
+ 
+/* Icon Circle */ 
+ 
+.tx-offering-icon-wrap { 
+  width: 44px; 
+  height: 44px; 
+  border-radius: 50%; 
+  background: #ffffff; 
+  color: #2563eb; 
+ 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+ 
+  margin-bottom: 0.75rem; 
+ 
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12); 
+} 
+ 
+.tx-offering-name { 
+  font-size: 0.88rem; 
+  font-weight: 700; 
+  color: #0f172a; 
+  margin: 0 0 0.35rem; 
+} 
+ 
+.tx-offering-text { 
+  font-size: 0.72rem; 
+  color: #64748b; 
+  margin: 0; 
+  line-height: 1.35; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   3. BOTTOM STATS BANNER 
+────────────────────────────────────────────────────────── */ 
+ 
+.tx-stats-banner { 
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 16px; 
+  padding: 1.25rem 1.75rem; 
+  display: grid; 
+  grid-template-columns: repeat(6, 1fr); 
+  align-items: center; 
+  gap: 0.85rem; 
+  width: 100%; 
+  box-sizing: border-box; 
+} 
+ 
+.tx-stat-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.7rem; 
+  min-width: 0; 
+} 
+ 
+.tx-stat-icon-wrap { 
+  width: 38px; 
+  height: 38px; 
+  border-radius: 9px; 
+  background: #eff6ff; 
+  color: #0066ff; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-shrink: 0; 
+} 
+ 
+.tx-stat-text-wrap { 
+  display: flex; 
+  flex-direction: column; 
+  min-width: 0; 
+} 
+ 
+.tx-stat-value { 
+  font-size: 1.25rem; 
+  font-weight: 800; 
+  color: #0f172a; 
+  line-height: 1.15; 
+  white-space: nowrap; 
+} 
+ 
+.tx-stat-label { 
+  font-size: 0.74rem; 
+  font-weight: 500; 
+  color: #64748b; 
+  line-height: 1.25; 
+  white-space: nowrap; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   ABOUT & OFFERINGS MODALS
+────────────────────────────────────────────────────────── */ 
+ 
+.tx-overview-modal { 
+  width: 92%; 
+  max-width: 980px; 
+  max-height: 88vh; 
+  background: #ffffff; 
+  border-radius: 20px; 
+  padding: 2.25rem; 
+  overflow-y: auto; 
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+  animation: txModalIn 0.25s ease-out; 
+} 
+ 
+.tx-overview-modal-head { 
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: space-between; 
+  padding-bottom: 1.25rem; 
+  border-bottom: 1px solid #f1f5f9; 
+} 
+ 
+.tx-modal-headline { 
+  font-size: 1.7rem; 
+  font-weight: 800; 
+  color: #0f172a; 
+  margin: 0.3rem 0 0.2rem; 
+  letter-spacing: -0.02em; 
+} 
+ 
+.tx-modal-subheadline { 
+  font-size: 0.88rem; 
+  color: #64748b; 
+  margin: 0; 
+} 
+ 
+.tx-overview-modal-body { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+} 
+ 
+.tx-modal-intro { 
+  font-size: 0.95rem; 
+  color: #334155; 
+  line-height: 1.6; 
+  margin: 0; 
+} 
+ 
+/* 4 Pillars Grid */ 
+ 
+.tx-modal-pillars-grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.25rem; 
+} 
+ 
+.tx-modal-pillar-card { 
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 14px; 
+  padding: 1.35rem; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.45rem; 
+} 
+ 
+.tx-pillar-icon { 
+  width: 44px; 
+  height: 44px; 
+  border-radius: 10px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  margin-bottom: 0.35rem; 
+} 
+ 
+.tx-pillar-icon.icon-blue { 
+  background: #eff6ff; 
+  color: #0066ff; 
+} 
+ 
+.tx-pillar-icon.icon-purple { 
+  background: #f5f3ff; 
+  color: #7c3aed; 
+} 
+ 
+.tx-pillar-icon.icon-green { 
+  background: #f0fdf4; 
+  color: #16a34a; 
+} 
+ 
+.tx-pillar-icon.icon-orange { 
+  background: #fff7ed; 
+  color: #ea580c; 
+} 
+ 
+.tx-modal-pillar-card h4 { 
+  font-size: 1rem; 
+  font-weight: 700; 
+  color: #0f172a; 
+  margin: 0; 
+} 
+ 
+.tx-modal-pillar-card p { 
+  font-size: 0.84rem; 
+  color: #64748b; 
+  line-height: 1.5; 
+  margin: 0; 
+} 
+ 
+/* Offerings Modal Grid */ 
+ 
+.tx-modal-offerings-grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.25rem; 
+} 
+ 
+.tx-modal-offering-card { 
+  border-radius: 14px; 
+  padding: 1.35rem; 
+  border: 1px solid #e2e8f0; 
+  background: #ffffff; 
+  display: flex; 
+  flex-direction: column; 
+} 
+ 
+.tx-modal-offering-top { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  margin-bottom: 0.5rem; 
+} 
+ 
+.tx-modal-offering-tag { 
+  font-size: 0.72rem; 
+  font-weight: 700; 
+  color: #0066ff; 
+  background: #eff6ff; 
+  padding: 0.2rem 0.6rem; 
+  border-radius: 9999px; 
+} 
+ 
+.tx-modal-offering-title { 
+  font-size: 1.05rem; 
+  font-weight: 700; 
+  color: #0f172a; 
+  margin: 0 0 0.35rem; 
+} 
+ 
+.tx-modal-offering-desc { 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  color: #334155; 
+  margin: 0 0 0.35rem; 
+} 
+ 
+.tx-modal-offering-details { 
+  font-size: 0.8rem; 
+  color: #64748b; 
+  line-height: 1.45; 
+  margin: 0; 
+} 

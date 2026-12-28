@@ -1,0 +1,22 @@
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .instructor-app-shell .inst-rev-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .instructor-app-shell .inst-rev-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .instructor-app-shell .inst-rev-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .instructor-app-shell .inst-rev-doughnut-layout {
+    grid-template-columns: 1fr;
+  }
+}

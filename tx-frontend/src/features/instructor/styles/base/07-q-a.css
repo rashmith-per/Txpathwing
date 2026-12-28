@@ -1,0 +1,282 @@
+/* =========================================================
+   Q&A
+   ========================================================= */
+
+.qna-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.qna-thread-card {
+  padding: 22px 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.qna-thread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qna-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qna-course-chip {
+  padding: 3px 8px;
+
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.qna-time-tag,
+.qna-student-tag {
+  color: #64748b;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+}
+
+.qna-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.qna-content {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.qna-answer-box {
+  margin-top: 4px;
+  padding: 14px 18px;
+
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+}
+
+.qna-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 6px;
+}
+
+.qna-author-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.qna-answer-text {
+  margin: 0;
+  color: #14532d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.qna-reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 6px;
+}
+
+.qna-textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.qna-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.qna-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  width: 100% !important;
+}
+
+.upvotes-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  user-select: none;
+}
+
+.upvotes-pill svg {
+  color: #6366f1;
+}
+
+.qna-card-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  gap: 8px !important;
+}
+
+/* =========================================================
+   REVIEWS
+   ========================================================= */
+
+.ratings-hero-card {
+  margin-bottom: 24px;
+  padding: 26px 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+}
+
+.ratings-hero-score {
+  min-width: 140px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.huge-rating-num {
+  color: #0f172a;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.stars-cluster {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 6px;
+}
+
+.ratings-hero-score span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ratings-bars-list {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #475569;
+  font-size: 12px;
+}
+
+.rating-bar-row span {
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.rating-track {
+  height: 8px;
+  flex: 1;
+
+  overflow: hidden;
+
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.rating-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 4px;
+}
+
+.rating-bar-row strong {
+  width: 36px;
+  text-align: right;
+  color: #0f172a;
+}
+
+.reviews-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.review-card-pro {
+  min-width: 0;
+  padding: 20px 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.verified-pill {
+  color: #059669;
+  font-size: 11px;
+  font-weight: 600;
+}

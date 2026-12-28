@@ -1,0 +1,281 @@
+.hd-logout-btn {
+  padding: 8px;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  transition: all 0.2s ease;
+}
+
+.hd-logout-btn:hover {
+  background: #eef4ff;
+
+  color: #155eef;
+
+  border-color: #c9d9ff;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.hd-main {
+  flex: 1;
+
+  margin-left: 280px;
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(219, 234, 254, 0.35),
+      transparent 28%
+    ),
+    #f8fafc;
+}
+
+@media (max-width: 1024px) {
+  .hd-main {
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   MOBILE TOPBAR
+   ========================================================= */
+
+.hd-mobile-topbar {
+  display: none;
+
+  height: 64px;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 16px;
+
+  border-bottom: 1px solid #e5eaf2;
+
+  background: #ffffff;
+}
+
+.hd-menu-btn {
+  padding: 9px;
+
+  border-radius: 10px;
+
+  background: #f1f5f9;
+
+  color: #334155;
+
+  border: 1px solid #e2e8f0;
+
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+}
+
+.hd-menu-btn:hover {
+  background: #e8eef7;
+}
+
+.hd-mobile-brand {
+  font-weight: 800;
+
+  color: #172554;
+
+  font-size: 15px;
+}
+
+/* =========================================================
+   EMPTY CONTENT AREA
+   ========================================================= */
+
+.hd-empty-wrapper {
+  padding: 40px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+}
+
+.hd-empty-box {
+  width: 100%;
+
+  max-width: 900px;
+
+  min-height: 500px;
+
+  border-radius: 24px;
+
+  border: 2px dashed #d5e2f5;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  padding: 70px 48px;
+
+  text-align: center;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  box-shadow:
+    0 15px 45px rgba(30, 64, 175, 0.04);
+}
+
+/* =========================================================
+   EMPTY ICON
+   ========================================================= */
+
+.hd-empty-icon {
+  width: 80px;
+  height: 80px;
+
+  margin: 0 auto 28px;
+
+  border-radius: 22px;
+
+  background: linear-gradient(
+    135deg,
+    #e9f2ff,
+    #dceaff
+  );
+
+  display: grid;
+
+  place-items: center;
+
+  color: #6383ae;
+
+  border: 1px solid #dbe8fa;
+}
+
+/* =========================================================
+   EMPTY TITLE
+   ========================================================= */
+
+.hd-empty-title {
+  margin: 0;
+
+  font-size: 32px;
+
+  font-weight: 800;
+
+  color: #142650;
+
+  text-transform: capitalize;
+
+  letter-spacing: -0.03em;
+}
+
+/* =========================================================
+   EMPTY TEXT
+   ========================================================= */
+
+.hd-empty-text {
+  max-width: 500px;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+
+  color: #52637f;
+
+  margin: 12px auto 0;
+}
+
+/* =========================================================
+   EMPTY TAG
+   ========================================================= */
+
+.hd-empty-tag {
+  margin-top: 28px;
+
+  font-size: 13px;
+
+  padding: 9px 16px;
+
+  border-radius: 9999px;
+
+  background: #e8f1ff;
+
+  color: #155eef;
+
+  border: 1px solid #d4e4ff;
+
+  display: inline-flex;
+
+  align-items: center;
+}
+
+/* =========================================================
+   MOBILE OVERLAY
+   ========================================================= */
+
+.hd-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.25);
+
+  backdrop-filter: blur(2px);
+
+  z-index: 30;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .hd-sidebar {
+    transform: translateX(-100%);
+
+    box-shadow: 10px 0 40px rgba(15, 23, 42, 0.12);
+  }
+
+  .hd-sidebar.hd-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .hd-mobile-close {
+    display: grid;
+  }
+
+  .hd-mobile-topbar {
+    display: flex;
+  }
+
+  .hd-empty-wrapper {
+    min-height: calc(100vh - 64px);
+
+    padding: 30px;
+  }
+
+  .hd-empty-box {
+    min-height: 460px;
+  }
+}

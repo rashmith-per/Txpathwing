@@ -1,0 +1,301 @@
+/* Proctoring Validation Checklist */
+.proctoring-validations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--ass-border-light);
+  padding-top: 14px;
+}
+
+.validation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #334155;
+}
+
+.validation-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.validation-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-valid {
+  color: var(--ass-success);
+}
+
+.status-error {
+  color: var(--ass-danger);
+}
+
+.status-warn {
+  color: #d97706;
+}
+
+/* Mic Live Audio Meter */
+.audio-meter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  width: 18px;
+}
+
+.meter-line {
+  width: 3px;
+  border-radius: 1px;
+  background-color: #22c55e;
+  transition: height 0.1s ease;
+}
+
+/* Proctoring Simulation / Test Controls Toolbar */
+.proctoring-test-toolbar {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-toolbar-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ass-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.test-btn-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.test-btn {
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--ass-border);
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.test-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.test-btn.active {
+  background: #eff6ff;
+  border-color: var(--ass-brand-blue);
+  color: var(--ass-brand-blue);
+}
+
+/* Submit Assessment Button */
+.btn-submit-assessment {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  background: #16a34a;
+  border: 1px solid #15803d;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+}
+
+.btn-submit-assessment:hover {
+  background: #15803d;
+  border-color: #166534;
+}
+
+/* =========================================================
+   EXAM COMPLETED POPUP MESSAGE VIEW (NO QUESTIONS SHOWN)
+   ========================================================= */
+.exam-completed-popup-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  box-sizing: border-box;
+}
+
+.exam-completed-popup-card {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 40px 36px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  animation: popupFadeIn 0.25s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.exam-completed-top-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.exam-completed-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #dcfce7;
+  border: 4px solid #bbf7d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.exam-completed-heading {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.exam-completed-subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 26px;
+}
+
+.exam-completed-summary-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.summary-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.summary-item-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.summary-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.summary-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.status-pill-stopped {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 12px;
+}
+
+.status-pill-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
+  font-size: 12px;
+}
+
+.exam-completed-footer-note {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.exam-completed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-retake-exam-popup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 10px;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-retake-exam-popup:hover {
+  background: #1d4ed8;
+}

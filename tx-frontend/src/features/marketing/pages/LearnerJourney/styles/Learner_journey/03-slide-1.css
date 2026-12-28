@@ -1,0 +1,336 @@
+/* 5. Interactive Showcase Carousel */
+.lj-showcase-card {
+  margin-top: 16px;
+  border-radius: 16px;
+  background-color: #0b1120;
+  border: 1px solid #1e293b;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: fadeUp 0.6s ease-out both;
+  animation-delay: 260ms;
+}
+
+.lj-showcase-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  background-color: rgba(15, 23, 42, 0.8);
+  padding: 10px 14px;
+}
+
+.lj-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lj-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lj-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red { background-color: #ef4444; }
+.dot-yellow { background-color: #eab308; }
+.dot-green { background-color: #22c55e; }
+
+.lj-showcase-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: #94a3b8;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lj-showcase-url {
+    display: inline;
+  }
+}
+
+.lj-showcase-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  background-color: rgba(30, 41, 59, 0.8);
+  padding: 2px;
+}
+
+.lj-tab-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lj-tab-btn:hover {
+  color: #ffffff;
+}
+
+.lj-tab-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.lj-showcase-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lj-arrow-btn {
+  padding: 4px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lj-arrow-btn:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.lj-slide-container {
+  min-height: 250px;
+  transition: opacity 0.3s ease;
+}
+
+.lj-showcase-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(51, 65, 85, 0.6);
+  background-color: rgba(15, 23, 42, 0.6);
+  padding: 10px 14px;
+}
+
+.lj-indicators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lj-ind-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: #334155;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.lj-ind-dot:hover {
+  background-color: #64748b;
+}
+
+.lj-ind-dot.active {
+  background-color: #38bdf8;
+  transform: scale(1.25);
+}
+
+.lj-cycle-note {
+  font-size: 10px;
+  color: #64748b;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lj-cycle-note {
+    display: inline;
+  }
+}
+
+.lj-showcase-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.lj-slide-card {
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  .lj-slide-card {
+    padding: 20px;
+  }
+}
+
+/* Slide 1: E-Commerce */
+.lj-ecom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  padding-bottom: 12px;
+}
+
+.lj-ecom-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lj-ecom-brand {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #38bdf8;
+}
+
+.lj-text-white {
+  color: #ffffff;
+}
+
+.lj-ecom-badge {
+  display: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .lj-ecom-badge {
+    display: inline-block;
+  }
+}
+
+.lj-ecom-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lj-ecom-search {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: rgba(30, 41, 59, 0.8);
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+@media (min-width: 640px) {
+  .lj-ecom-search {
+    display: flex;
+  }
+}
+
+.lj-ecom-cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lj-ecom-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .lj-ecom-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lj-ecom-product-card {
+  border-radius: 8px;
+  background-color: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  padding: 10px;
+  transition: all 0.2s ease;
+}
+
+.lj-ecom-product-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.lj-ecom-thumb {
+  height: 64px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-blue-sky { background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(14, 165, 233, 0.25)); }
+.gradient-indigo-blue { background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(59, 130, 246, 0.25)); }
+.gradient-sky-cyan { background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(6, 182, 212, 0.25)); }
+
+.lj-ecom-product-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #7dd3fc;
+  width: fit-content;
+}
+
+.lj-ecom-thumb-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #cbd5e1;
+}
+
+.lj-ecom-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 9px;
+}
+
+.lj-star-icon {
+  fill: #fbbf24;
+}
+
+.lj-ecom-product-name {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}

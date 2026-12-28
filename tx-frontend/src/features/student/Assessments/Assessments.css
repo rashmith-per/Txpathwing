@@ -1,0 +1,11 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Assessments/01-pathwing-proctored-assessments-page.css";
+@import "./styles/Assessments/02-bottom-actions.css";
+@import "./styles/Assessments/03-proctoring-validation-checklist.css";
+@import "./styles/Assessments/04-topic-wise-exams-ui.css";
+@import "./styles/Assessments/05-topic-exam-cards-list.css";
+@import "./styles/Assessments/06-your-progress-widget.css";
+@import "./styles/Assessments/07-compact-header.css";
+@import "./styles/Assessments/08-compact-footer-actions.css";
+@import "./styles/Assessments/09-instant-resume-action-button.css";
+@import "./styles/Assessments/10-compact-result-container-elements.css";

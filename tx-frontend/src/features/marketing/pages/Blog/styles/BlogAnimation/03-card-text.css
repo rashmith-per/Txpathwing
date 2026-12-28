@@ -1,0 +1,257 @@
+/* =========================================================
+   CARD TEXT
+   ========================================================= */
+
+.hero-card-copy {
+  min-width: 0;
+}
+
+
+.hero-orbit-card strong,
+.hero-orbit-card small {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+.hero-orbit-card strong {
+  font-size: 0.72rem;
+}
+
+
+.hero-orbit-card small {
+  margin-top: 0.15rem;
+
+  color: #8fa4c6;
+
+  font-size: 0.59rem;
+}
+
+
+/* =========================================================
+   COURSE ORBIT POSITIONS
+   ========================================================= */
+
+.hero-link-python {
+  --card-orbit-angle: 204deg;
+  --card-orbit-delay: -3s;
+}
+
+
+.hero-link-javascript {
+  --card-orbit-angle: 234deg;
+}
+
+
+.hero-link-typescript {
+  --card-orbit-angle: 264deg;
+}
+
+
+.hero-link-html {
+  --card-orbit-angle: 294deg;
+}
+
+
+.hero-link-tailwind {
+  --card-orbit-angle: 324deg;
+}
+
+
+.hero-link-aws {
+  --card-orbit-angle: 354deg;
+}
+
+
+.hero-link-react {
+  --card-orbit-angle: 24deg;
+}
+
+
+.hero-link-node {
+  --card-orbit-angle: 54deg;
+}
+
+
+.hero-link-django {
+  --card-orbit-angle: 84deg;
+}
+
+
+.hero-link-sql {
+  --card-orbit-angle: 114deg;
+}
+
+
+.hero-link-mongo {
+  --card-orbit-angle: 144deg;
+}
+
+
+.hero-link-devops {
+  --card-orbit-angle: 174deg;
+}
+
+
+/* =========================================================
+   TWO CONCENTRIC COURSE ORBITS
+   ========================================================= */
+
+.hero-link-python,
+.hero-link-typescript,
+.hero-link-tailwind,
+.hero-link-react,
+.hero-link-django,
+.hero-link-mongo {
+  --card-orbit-radius:
+    clamp(155px, 18vw, 195px);
+}
+
+
+.hero-link-javascript,
+.hero-link-html,
+.hero-link-aws,
+.hero-link-node,
+.hero-link-sql,
+.hero-link-devops {
+  --card-orbit-radius:
+    clamp(190px, 21vw, 225px);
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.hero-orbit-link:hover,
+.hero-orbit-link:hover .hero-orbit-card {
+  animation-play-state: paused;
+}
+
+
+.hero-orbit-link:hover .hero-orbit-card {
+  transform:
+    translate(-50%, -50%)
+    scale(1.04);
+
+  border-color:
+    rgba(96, 165, 250, 0.7);
+
+  box-shadow:
+    0 18px 45px
+    rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================================
+   CARD FLOAT
+   ========================================================= */
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(-1deg);
+
+    opacity: 0.92;
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(1deg);
+
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   MAIN COURSE ORBIT
+   ========================================================= */
+
+@keyframes courseOrbit {
+  from {
+    transform:
+      rotate(var(--card-orbit-angle))
+      translateX(var(--card-orbit-radius));
+  }
+
+  to {
+    transform:
+      rotate(
+        calc(
+          var(--card-orbit-angle) + 360deg
+        )
+      )
+      translateX(var(--card-orbit-radius));
+  }
+}
+
+
+/* =========================================================
+   COUNTER ROTATE
+   Keeps cards readable while orbiting.
+   ========================================================= */
+
+@keyframes courseCardCounterRotate {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(
+        calc(
+          0deg - var(--card-orbit-angle)
+        )
+      );
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(
+        calc(
+          0deg
+          - var(--card-orbit-angle)
+          - 360deg
+        )
+      );
+  }
+}
+
+
+/* =========================================================
+   CORE PULSE
+   ========================================================= */
+
+@keyframes corePulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.15);
+  }
+}
+
+
+/* =========================================================
+   RING BREATHING
+   ========================================================= */
+
+@keyframes ringBreath {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

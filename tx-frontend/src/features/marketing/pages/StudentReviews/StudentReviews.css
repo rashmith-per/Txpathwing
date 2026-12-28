@@ -1,0 +1,3 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/StudentReviews/01-student-reviews-section.css";
+@import "./styles/StudentReviews/02-student-reviews-box.css";

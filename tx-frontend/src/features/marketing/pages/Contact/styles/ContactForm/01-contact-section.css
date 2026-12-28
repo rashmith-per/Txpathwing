@@ -1,0 +1,275 @@
+/* =================================
+   Contact Section
+================================= */
+
+.contact-section {
+  width: 100%;
+  padding: 30px 7%;
+  background: #ffffff;
+}
+
+
+/* =================================
+   Heading
+================================= */
+
+.contact-heading {
+  max-width: 800px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.contact-heading .section-label {
+  display: inline-block;
+  margin-bottom: 14px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: #1d5f9e;
+}
+
+.contact-heading h2 {
+  margin: 0;
+
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 700;
+
+  letter-spacing: -0.8px;
+
+  color: #182433;
+}
+
+.contact-heading h2 span {
+  color: #1d5f9e;
+}
+
+.contact-heading p {
+  max-width: 620px;
+
+  margin: 20px auto 0;
+
+  font-size: 16px;
+  line-height: 1.7;
+
+  color: #667085;
+}
+
+
+/* =================================
+   Inquiry Options
+================================= */
+
+.inquiry-options {
+  width: 100%;
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+
+/* =================================
+   Inquiry Option
+================================= */
+
+.inquiry-option {
+  position: relative;
+
+  width: 100%;
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 16px 20px;
+
+  border: 1px solid #e0e6ec;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #182433;
+
+  font-family: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 15px rgba(24, 36, 51, 0.04);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.inquiry-option:hover {
+  border-color: #1d5f9e;
+
+  background: #f8fbfe;
+
+  box-shadow:
+    0 10px 28px rgba(29, 95, 158, 0.10);
+
+  transform: translateY(-2px);
+}
+
+
+/* =================================
+   Radio
+================================= */
+
+.inquiry-radio {
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 16px;
+
+  border: 2px solid #aeb9c5;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  transition: border-color 0.25s ease;
+}
+
+.inquiry-option:hover .inquiry-radio {
+  border-color: #1d5f9e;
+}
+
+.inquiry-radio-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #1d5f9e;
+
+  opacity: 0;
+
+  transform: scale(0.5);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.inquiry-option:hover .inquiry-radio-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* =================================
+   Inquiry Content
+================================= */
+
+.inquiry-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.inquiry-content strong {
+  font-size: 16px;
+  font-weight: 650;
+
+  color: #182433;
+}
+
+.inquiry-content small {
+  font-size: 13px;
+  font-weight: 400;
+
+  color: #7a8795;
+}
+
+
+/* =================================
+   Arrow
+================================= */
+
+.inquiry-arrow {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f1f6fa;
+
+  color: #1d5f9e;
+
+  font-size: 18px;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.inquiry-option:hover .inquiry-arrow {
+  background: #e5f0f8;
+
+  transform: translateX(3px);
+}
+
+
+/* =================================
+   MODAL OVERLAY
+================================= */
+
+.contact-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background:
+    rgba(15, 27, 40, 0.58);
+
+  backdrop-filter: blur(6px);
+
+  animation: overlayShow 0.25s ease;
+}
+
+@keyframes overlayShow {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

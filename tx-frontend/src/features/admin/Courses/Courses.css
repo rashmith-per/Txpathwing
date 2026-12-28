@@ -1,0 +1,5 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Courses/01-admin-courses-redesign-scoped.css";
+@import "./styles/Courses/02-card-outer-container.css";
+@import "./styles/Courses/03-adm-table-wrap.css";
+@import "./styles/Courses/04-delete-confirmation-modal.css";

@@ -1,0 +1,335 @@
+/* Action Button Boxes */
+.btn-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.btn-icon:hover {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border-color: #4f46e5 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25) !important;
+}
+
+.btn-icon:active {
+  transform: translateY(0) !important;
+}
+
+/* Floating Toast Feedback Popup */
+.adm-toast-popup,
+.notice {
+  position: fixed !important;
+  top: 24px !important;
+  right: 28px !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 320px !important;
+  max-width: 480px !important;
+  padding: 14px 18px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 4px solid #10b981 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  overflow: hidden !important;
+  animation: admToastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.adm-toast-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #dcfce7 !important;
+  color: #16a34a !important;
+  flex-shrink: 0 !important;
+}
+
+.adm-toast-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.adm-toast-message {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  line-height: 1.4 !important;
+}
+
+.adm-toast-close,
+.notice button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+.adm-toast-close:hover,
+.notice button:hover {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.adm-toast-progress {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  height: 3.5px !important;
+  background: linear-gradient(90deg, #10b981, #059669) !important;
+  width: 100% !important;
+  animation: admToastProgress 5s linear forwards !important;
+}
+
+@keyframes admToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes admToastProgress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 18px
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  margin: 0 16px 12px;
+  border: 1px solid #dbe4f2;
+  border-radius: 8px;
+  color: #8190a8
+}
+
+.search-row input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #24344e;
+  font-size: 12px
+}
+
+.table-wrap {
+  overflow-x: auto
+}
+
+.app-shell table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 12px
+}
+
+.app-shell th {
+  text-align: left;
+  font: 10px "IBM Plex Mono", monospace;
+  letter-spacing: .5px;
+  color: #71819c;
+  background: #fafbfe
+}
+
+.app-shell th,
+.app-shell td {
+  padding: 14px 15px;
+  border-top: 1px solid #e0e7f1
+}
+
+.app-shell td {
+  color: #34435d
+}
+
+.tenant-name {
+  font-weight: 700;
+  color: #172640
+}
+
+.domain {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px
+}
+
+.usage {
+  margin-top: 6px;
+  width: 80px
+}
+
+.empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #8190a8
+}
+
+.empty p {
+  font-size: 12px
+}
+
+.onboard-form {
+  padding: 20px;
+  margin-bottom: 16px
+}
+
+.form-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: flex-start
+}
+
+.form-head p,
+.action-panel p {
+  color: #74829a;
+  font-size: 12px;
+  line-height: 1.6
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 13px;
+  margin: 16px 0
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #485872
+}
+
+.form-grid input,
+.form-grid select {
+  height: 39px;
+  border: 1px solid #d4deed;
+  border-radius: 7px;
+  padding: 0 10px;
+  background: #fff;
+  color: #24344e;
+  min-width: 0
+}
+
+.form-actions {
+  display: flex;
+  gap: 9px
+}
+
+.icon-button {
+  padding: 8px;
+  background: white;
+  border: 1px solid #d8e1ef;
+  color: #50617b
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: #fff;
+  border: 0
+}
+
+.three {
+  margin-bottom: 16px
+}
+
+.stack-cards {
+  display: grid;
+  gap: 12px
+}
+
+.course-row,
+.security-row {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px
+}
+
+.course-row>div:first-child,
+.security-row>div {
+  flex: 1;
+  min-width: 0
+}
+
+.course-row strong,
+.course-row small,
+.security-row strong,
+.security-row small {
+  display: block
+}
+
+.course-row strong,
+.security-row strong {
+  font-size: 13px
+}
+
+.course-row small,
+.security-row small {
+  font-size: 11px;
+  color: #71809a;
+  margin-top: 5px
+}
+
+.security-row>svg {
+  color: #5574bd;
+  flex-shrink: 0
+}
+
+.action-panel {
+  padding: 22px;
+  max-width: 850px;
+  margin-top: 16px
+}
+
+.export-button {
+  margin-top: 16px
+}

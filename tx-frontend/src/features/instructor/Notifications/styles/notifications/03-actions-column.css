@@ -1,0 +1,260 @@
+/* Actions Column (Unread dot & mark read button) */
+.notif-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 20px;
+  padding-top: 4px;
+}
+
+.notif-unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.notif-item:hover .notif-unread-dot {
+  transform: scale(1.2);
+}
+
+.notif-mark-single-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #64748b;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.15s ease;
+}
+
+.notif-item:hover .notif-mark-single-btn,
+.notif-item:focus-within .notif-mark-single-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.notif-mark-single-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.notif-read-status {
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-read-check {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.notif-empty-state {
+  padding: 42px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.notif-empty-icon-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+}
+
+.notif-empty-sparkle {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-empty-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.notif-empty-desc {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #64748b;
+  max-width: 260px;
+}
+
+.notif-empty-action-btn {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.notif-empty-action-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.text-emerald {
+  color: #10b981;
+}
+
+.text-muted {
+  color: #94a3b8;
+}
+
+/* =========================================================
+   DROPDOWN FOOTER
+   ========================================================= */
+
+.notif-footer {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+}
+
+.notif-footer-link {
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+  border-radius: 6px;
+
+  transition: all 0.15s ease;
+}
+
+.notif-footer-link:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.notif-footer-btn-secondary {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 6px;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.notif-footer-btn-secondary:hover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUTS
+   ========================================================= */
+
+/* Tablet & Smaller Screens */
+@media (max-width: 640px) {
+  .notif-dropdown {
+    position: fixed;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 84px);
+    box-shadow:
+      0 20px 45px -10px rgba(15, 23, 42, 0.25),
+      0 0 0 1000px rgba(15, 23, 42, 0.2);
+  }
+
+  .notif-list-container {
+    max-height: calc(100dvh - 220px);
+  }
+}
+
+/* Extra Small Phones */
+@media (max-width: 400px) {
+  .notif-header {
+    padding: 12px 14px;
+  }
+
+  .notif-title {
+    font-size: 14px;
+  }
+
+  .notif-header-action-btn span {
+    display: none;
+  }
+
+  .notif-header-action-btn {
+    padding: 6px 8px;
+  }
+
+  .notif-item {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .notif-item-icon-wrap {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+}

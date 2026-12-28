@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/InstitutionDashboard/01-institutiondashboard.css";
+@import "./styles/InstitutionDashboard/02-progress-bars.css";
+@import "./styles/InstitutionDashboard/03-modal-tabbed-navigation.css";

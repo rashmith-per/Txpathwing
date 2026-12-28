@@ -1,0 +1,128 @@
+/* Activity Timeline */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  gap: 16px;
+  margin-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--surface);
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.log-action-tag {
+  font-size: 9.5px;
+  font-weight: 750;
+  font-family: ui-monospace, monospace;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.log-time {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.log-details {
+  margin: 2px 0;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.log-actor {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.empty-logs-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  background: var(--canvas);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Status Modal Callouts */
+.status-current-callout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--canvas);
+  border-radius: 6px;
+  font-size: 11.5px;
+}
+
+.current-status-val {
+  color: var(--ink);
+}
+
+.status-warning-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 7px;
+  color: #92400e;
+  font-size: 11px;
+}
+
+.delete-warning-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.warning-icon {
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.warning-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #991b1b;
+}
+
+.warning-text small {
+  display: block;
+  margin-top: 4px;
+  color: #b91c1c;
+}

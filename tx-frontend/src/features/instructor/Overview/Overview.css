@@ -1,0 +1,5 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Overview/01-pathwing-instructor-dashboard-overview.css";
+@import "./styles/Overview/02-two-column-main-area.css";
+@import "./styles/Overview/03-needs-attention-panel.css";
+@import "./styles/Overview/04-responsive-breakpoints.css";

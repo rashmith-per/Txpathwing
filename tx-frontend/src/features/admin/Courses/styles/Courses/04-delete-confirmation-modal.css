@@ -1,0 +1,230 @@
+.adm-form-field input,
+.adm-form-field select,
+.adm-form-field textarea {
+  width: 100% !important;
+  padding: 9px 13px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  color: #0f172a !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+  font-family: inherit !important;
+}
+
+.adm-form-field input:focus,
+.adm-form-field select:focus,
+.adm-form-field textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+.adm-modal-footer {
+  padding: 16px 24px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  background: #f8fafc !important;
+}
+
+.adm-btn-secondary {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  padding: 9px 18px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.adm-btn-secondary:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+.adm-btn-primary {
+  background: #4f46e5 !important;
+  border: none !important;
+  color: #ffffff !important;
+  padding: 9px 20px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25) !important;
+}
+
+.adm-btn-primary:hover {
+  background: #4338ca !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* Delete Confirmation Modal */
+.adm-delete-modal {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  padding: 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid #fecaca !important;
+  animation: admSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.adm-delete-icon-wrap {
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 50% !important;
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 16px !important;
+}
+
+.adm-delete-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 8px !important;
+}
+
+.adm-delete-message {
+  font-size: 14px !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+  margin: 0 0 22px !important;
+}
+
+.adm-delete-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.adm-delete-actions button {
+  flex: 1 !important;
+}
+
+.adm-btn-danger {
+  background: #dc2626 !important;
+  border: none !important;
+  color: #ffffff !important;
+  padding: 9px 18px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25) !important;
+}
+
+.adm-btn-danger:hover {
+  background: #b91c1c !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .adm-courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .adm-courses-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .adm-header-right {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .adm-search-container {
+    width: 100% !important;
+  }
+
+  .adm-add-course-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .adm-toolbar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .adm-view-switch {
+    margin-left: 0 !important;
+  }
+
+  .adm-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .adm-form-field.full-width {
+    grid-column: span 1 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-courses-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .adm-card-footer {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .adm-card-actions-left {
+    display: flex !important;
+    gap: 8px !important;
+  }
+
+  .adm-delete-actions {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .adm-card-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .adm-card-actions-left {
+    width: 100% !important;
+    display: flex !important;
+    gap: 8px !important;
+  }
+
+  .adm-card-action-btn {
+    flex: 1 !important;
+    justify-content: center !important;
+  }
+
+  .adm-view-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}

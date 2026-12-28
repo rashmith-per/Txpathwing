@@ -1,0 +1,340 @@
+/* ==========================================================
+   Staff.css — Enterprise Staff Management Module Styles
+   Adheres to TX-Pathwing Institution Dashboard Design System
+   ========================================================== */
+
+/* Page Container */
+.staff-management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* ==========================================================
+   Role Switcher Simulator Bar
+   ========================================================== */
+.staff-role-switcher-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px dashed #c4d3eb;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.institution-app-dark .staff-role-switcher-strip {
+  border-color: #374b6e;
+  background: rgba(25, 38, 58, 0.7);
+}
+
+.switcher-info-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.switcher-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.switcher-active-tag {
+  color: var(--ink);
+}
+
+.switcher-buttons-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.role-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.role-switch-btn:hover {
+  color: var(--blue);
+  border-color: #b5c7ef;
+  background: var(--blue-soft);
+}
+
+.role-switch-btn.active-role-btn {
+  color: #ffffff;
+  background: #2148d5;
+  border-color: #2148d5;
+}
+
+/* ==========================================================
+   Dynamic Summary Metric Cards Grid
+   ========================================================== */
+.staff-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1200px) {
+  .staff-overview-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .staff-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .staff-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.staff-metric-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 108px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 2px 6px #1d355708;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  overflow: hidden;
+}
+
+.staff-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px #1d355714;
+  border-color: #9cb6e8;
+}
+
+.staff-metric-card.staff-metric-selected {
+  border-color: #2148d5;
+  background: #fbfdff;
+  box-shadow: 0 0 0 1px #2148d5, 0 6px 16px #2148d515;
+}
+
+.institution-app-dark .staff-metric-card.staff-metric-selected {
+  background: #1c2c44;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.metric-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.metric-icon-bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.bubble-blue { background: #eaf0ff; color: #2148d5; }
+.bubble-green { background: #ecfdf5; color: #059669; }
+.bubble-slate { background: #f1f5f9; color: #475569; }
+.bubble-purple { background: #f3e8ff; color: #7e22ce; }
+.bubble-teal { background: #f0fdfa; color: #0d9488; }
+.bubble-amber { background: #fffbeb; color: #d97706; }
+
+.institution-app-dark .bubble-blue { background: #1e2c4a; color: #60a5fa; }
+.institution-app-dark .bubble-green { background: #064e3b; color: #34d399; }
+.institution-app-dark .bubble-slate { background: #334155; color: #94a3b8; }
+.institution-app-dark .bubble-purple { background: #3b0764; color: #c084fc; }
+.institution-app-dark .bubble-teal { background: #134e4a; color: #2dd4bf; }
+.institution-app-dark .bubble-amber { background: #451a03; color: #fbbf24; }
+
+.metric-body {
+  margin-top: 10px;
+}
+
+.metric-number {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.metric-subtext {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.metric-footer-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.staff-metric-blue .metric-footer-accent { background: #2148d5; }
+.staff-metric-green .metric-footer-accent { background: #059669; }
+.staff-metric-slate .metric-footer-accent { background: #64748b; }
+.staff-metric-purple .metric-footer-accent { background: #7e22ce; }
+.staff-metric-teal .metric-footer-accent { background: #0d9488; }
+.staff-metric-amber .metric-footer-accent { background: #d97706; }
+
+.staff-metric-card:hover .metric-footer-accent,
+.staff-metric-card.staff-metric-selected .metric-footer-accent {
+  opacity: 1;
+}
+
+/* ==========================================================
+   Staff Directory Toolbar & Controls
+   ========================================================== */
+.staff-directory-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-toolbar-wrapper {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toolbar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.toolbar-subtitle {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toolbar-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-export {
+  font-size: 11px;
+}
+
+.toolbar-controls-grid {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 11px;
+  color: #71819b;
+  pointer-events: none;
+}
+
+.staff-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 34px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.staff-search-input:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.clear-search-btn:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+.filter-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}

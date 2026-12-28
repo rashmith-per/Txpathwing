@@ -1,0 +1,259 @@
+/* Compact Header */
+.instructions-header-compact {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.instructions-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.instructions-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.instructions-title-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructions-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.instructions-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ea580c;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.instructions-status-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #16a34a;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.instructions-exam-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.instructions-exam-subtitle {
+  font-size: 11.5px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+/* 4 Compact Specs in 1 Row */
+.instructions-specs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.spec-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.spec-icon {
+  flex-shrink: 0;
+}
+
+.spec-blue {
+  color: #2563eb;
+}
+.spec-indigo {
+  color: #4f46e5;
+}
+.spec-amber {
+  color: #d97706;
+}
+.spec-green {
+  color: #16a34a;
+}
+
+.spec-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spec-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.spec-value {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* MAIN TWO-COLUMN GRID BOX (SIDE BY SIDE) */
+.instructions-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.grid-box {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.topics-grid-box {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.rules-grid-box {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.grid-box-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.grid-box-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.rules-title {
+  color: #92400e;
+}
+
+.grid-box-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Topics list item */
+.topic-grid-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+
+.topic-num-pill {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topic-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rules list item */
+.rule-grid-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #78350f;
+  background: #ffffff;
+  border: 1px solid #fef08a;
+  border-radius: 7px;
+  padding: 5px 8px;
+  line-height: 1.35;
+}
+
+.rule-alert-item {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #991b1b;
+}
+
+.rule-bullet-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rule-red-icon {
+  background: #fee2e2;
+}
+
+.rule-lock-icon {
+  background: #ecfdf5;
+}
+
+.rule-desc {
+  flex: 1;
+}
+
+.rule-desc strong {
+  font-weight: 700;
+}

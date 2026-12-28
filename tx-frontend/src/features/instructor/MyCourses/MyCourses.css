@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/MyCourses/01-pathwing-instructor-dashboard-my.css";
+@import "./styles/MyCourses/02-metrics-box-inside-card.css";
+@import "./styles/MyCourses/03-responsiveness.css";

@@ -1,0 +1,324 @@
+/* 3. Steps Column & Vertical Timeline */
+.lj-steps-column {
+  position: relative;
+  padding: 32px 20px;
+  background-color: #FCFDFF;
+  flex: 1;
+}
+
+@media (min-width: 1024px) {
+  .lj-steps-column {
+    width: 56%;
+    padding: 56px 40px;
+  }
+}
+
+.lj-timeline-wrapper {
+  position: absolute;
+  left: 20px;
+  top: 54px;
+  bottom: 140px;
+  width: 44px;
+  display: none;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .lj-timeline-wrapper {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lj-timeline-wrapper {
+    left: 40px;
+  }
+}
+
+.lj-timeline-track {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background-color: #E2E8F0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.lj-timeline-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #38BDF8;
+  border-radius: 9999px;
+  transition: height 0.3s ease-out;
+}
+
+/* Step Sections & Badges */
+.lj-step-section {
+  position: relative;
+  margin-bottom: 64px;
+}
+
+@media (min-width: 640px) {
+  .lj-step-section {
+    padding-left: 64px;
+    margin-bottom: 80px;
+  }
+}
+
+.lj-step-3-section {
+  margin-bottom: 0;
+}
+
+.lj-step-badge {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  border: 2px solid #E2E8F0;
+  background-color: #ffffff;
+  color: #94A3B8;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .lj-step-badge {
+    display: flex;
+  }
+}
+
+.lj-step-badge.active {
+  border-color: #38BDF8;
+  color: #0284C7;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+  transform: scale(1.08);
+}
+
+.lj-step-badge.done {
+  border-color: #38BDF8;
+  background-color: #38BDF8;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.lj-badge-check {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.5;
+}
+
+.lj-mobile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .lj-mobile-pill {
+    display: none;
+  }
+}
+
+.step-1-pill { background-color: #7c3aed; }
+.step-2-pill { background-color: #2563eb; }
+.step-3-pill { background-color: #0F172A; }
+
+.lj-step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lj-step-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: #0F172A;
+}
+
+@media (min-width: 1024px) {
+  .lj-step-title {
+    font-size: 30px;
+  }
+}
+
+.lj-step-duration-badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lj-step-3-badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: #0F172A;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lj-step-intro {
+  font-size: 14px;
+  line-height: 24px;
+  color: #475569;
+  font-weight: 500;
+  max-width: 520px;
+  margin: 0 0 24px 0;
+}
+
+.lj-step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 4. Step 1: Schedule Cards & Core Tech */
+.lj-schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .lj-schedule-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lj-info-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.lj-info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lj-info-icon {
+  width: 16px;
+  height: 16px;
+  color: #7c3aed;
+}
+
+.lj-info-card-desc {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0F172A;
+}
+
+.lj-tech-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  animation: fadeUp 0.6s ease-out both;
+  animation-delay: 200ms;
+}
+
+.lj-tech-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lj-tech-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #64748B;
+  margin: 0;
+}
+
+.lj-tech-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: #F1F5F9;
+  color: #334155;
+}
+
+.lj-tech-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.lj-tech-item {
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.lj-tech-item:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.lj-tech-letter {
+  margin: 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.lj-tech-name {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}

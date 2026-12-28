@@ -1,0 +1,170 @@
+ 
+/* Modal Bottom CTA box */ 
+ 
+.tx-modal-cta-box { 
+  background: linear-gradient(105deg, #eff6ff 0%, #e0effe 100%); 
+  border: 1px solid #bfdbfe; 
+  border-radius: 14px; 
+  padding: 1.25rem 1.75rem; 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 1.5rem; 
+  margin-top: 0.5rem; 
+} 
+ 
+.tx-modal-cta-box h4 { 
+  font-size: 0.98rem; 
+  font-weight: 700; 
+  color: #0f172a; 
+  margin: 0 0 0.2rem; 
+} 
+ 
+.tx-modal-cta-box p { 
+  font-size: 0.82rem; 
+  color: #475569; 
+  margin: 0; 
+} 
+ 
+.tx-modal-btn-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 0.75rem; 
+  flex-shrink: 0; 
+} 
+ 
+.tx-modal-primary-btn { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.45rem; 
+  background: #0066ff; 
+  color: #ffffff; 
+  padding: 0.65rem 1.25rem; 
+  border-radius: 8px; 
+  font-size: 0.86rem; 
+  font-weight: 700; 
+  text-decoration: none; 
+  transition: all 0.2s ease; 
+  white-space: nowrap; 
+} 
+ 
+.tx-modal-primary-btn:hover { 
+  background: #0052cc; 
+} 
+ 
+.tx-modal-secondary-btn { 
+  padding: 0.65rem 1.15rem; 
+  border-radius: 8px; 
+  font-size: 0.86rem; 
+  font-weight: 600; 
+  color: #475569; 
+  background: #ffffff; 
+  border: 1px solid #cbd5e1; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+} 
+ 
+.tx-modal-secondary-btn:hover { 
+  background: #f8fafc; 
+  color: #0f172a; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   RESPONSIVE BREAKPOINTS
+────────────────────────────────────────────────────────── */ 
+ 
+@media (max-width: 1200px) { 
+ 
+  .tx-offerings-grid { 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 1rem; 
+  } 
+} 
+ 
+@media (max-width: 990px) { 
+ 
+  .tx-about-grid { 
+    grid-template-columns: 1fr; 
+    gap: 2rem; 
+    text-align: center; 
+  } 
+ 
+  .tx-about-info { 
+    text-align: center; 
+    align-items: center; 
+  } 
+ 
+  .tx-about-audiences { 
+    max-width: 500px; 
+    margin: 0 auto; 
+    width: 100%; 
+  } 
+ 
+  .tx-stats-banner { 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.25rem 1rem; 
+    padding: 1.25rem 1.5rem; 
+  } 
+ 
+  .tx-stat-item { 
+    min-width: 0; 
+  } 
+ 
+  .tx-modal-pillars-grid, 
+  .tx-modal-offerings-grid { 
+    grid-template-columns: 1fr; 
+  } 
+ 
+  .tx-modal-cta-box { 
+    flex-direction: column; 
+    align-items: flex-start; 
+  } 
+} 
+ 
+@media (max-width: 640px) { 
+ 
+  .tx-offerings-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  } 
+ 
+  .tx-stats-banner { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1rem 0.75rem; 
+    padding: 1rem; 
+  } 
+ 
+  .tx-stat-item { 
+    min-width: 0; 
+  } 
+ 
+  .tx-offerings-header { 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 1rem; 
+  } 
+}
+
+@media (max-width: 320px) {
+  .tx-stat-label {
+    font-size: 0.4rem;
+  }
+  .tx-stat-value {
+    font-size: 0.6rem;
+  }
+  .tx-stat-text-wrap{
+    margin: -12px;
+    padding: 0;
+  }
+}
+@media (max-width: 425px) {
+  .tx-stat-label {
+    font-size: 0.4rem;
+  }
+  .tx-stat-value {
+    font-size: 0.6rem;
+  }
+  .tx-stat-text-wrap{
+    margin: -12px;
+    padding: 0;
+  }
+}

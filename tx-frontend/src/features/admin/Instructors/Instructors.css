@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Instructors/01-instructors-module-premium-design.css";
+@import "./styles/Instructors/02-profile-identity-row.css";
+@import "./styles/Instructors/03-modern-redesigned-table-view.css";

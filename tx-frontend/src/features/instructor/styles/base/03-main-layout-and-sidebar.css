@@ -1,0 +1,318 @@
+/* =========================================================
+   MAIN LAYOUT AND SIDEBAR
+   ========================================================= */
+
+.instructor-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.instructor-app-shell .sidebar,
+.instructor-app-shell .inst-sidebar {
+  width: 304px;
+  min-width: 304px;
+  max-width: 304px;
+  height: 100%;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px 14px 20px;
+
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+
+  overflow: hidden;
+
+  box-shadow: 2px 0 16px rgba(15, 23, 42, 0.03);
+  z-index: 50;
+
+  transition:
+    width 0.25s ease,
+    min-width 0.25s ease,
+    max-width 0.25s ease,
+    padding 0.25s ease,
+    transform 0.25s ease;
+}
+
+.instructor-app-shell .sidebar.collapsed,
+.instructor-app-shell .inst-sidebar.collapsed {
+  width: 72px;
+  min-width: 72px;
+  max-width: 72px;
+  padding: 16px 10px 20px;
+}
+
+.instructor-app-shell .sidebar-controls {
+  min-height: 38px;
+  padding: 0 4px 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.instructor-app-shell .sidebar-controls.collapsed-controls {
+  justify-content: center;
+  padding: 0 0 10px;
+}
+
+.instructor-app-shell .sidebar-section-title {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* Drawer Branding */
+
+.instructor-app-shell .drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.instructor-app-shell .drawer-logo-mark {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 8px;
+
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+.instructor-app-shell .drawer-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.instructor-app-shell .collapse-toggle-btn {
+  width: 26px;
+  height: 26px;
+
+  display: grid;
+  place-items: center;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  color: #64748b;
+  cursor: pointer;
+
+  transition: var(--inst-transition);
+}
+
+.instructor-app-shell .collapse-toggle-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+/* Sidebar Navigation */
+
+.instructor-app-shell .sidebar-nav-scroll,
+.instructor-app-shell .inst-sidebar-nav-scroll {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+
+.instructor-app-shell .sidebar-nav-scroll::-webkit-scrollbar,
+.instructor-app-shell .inst-sidebar-nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.instructor-app-shell .sidebar-nav-scroll::-webkit-scrollbar-thumb,
+.instructor-app-shell .inst-sidebar-nav-scroll::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+.instructor-app-shell .nav-group-header,
+.instructor-app-shell .inst-nav-group-header {
+  padding: 0 10px 8px;
+}
+
+.instructor-app-shell .nav-label,
+.instructor-app-shell .inst-nav-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.instructor-app-shell .collapsed-group-divider {
+  height: 1px;
+  margin: 10px 8px;
+  background: #f1f5f9;
+}
+
+.instructor-app-shell .nav-group-items,
+.instructor-app-shell .inst-nav-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.instructor-app-shell .nav-item-wrapper,
+.instructor-app-shell .inst-nav-item-wrapper {
+  position: relative;
+}
+
+.instructor-app-shell .nav-item,
+.instructor-app-shell .inst-nav-item {
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  transition: var(--inst-transition);
+}
+
+.instructor-app-shell .nav-item:hover,
+.instructor-app-shell .inst-nav-item:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  transform: translateX(2px);
+}
+
+.instructor-app-shell .nav-item.active,
+.instructor-app-shell .inst-nav-item.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  border-color: #bfdbfe;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.instructor-app-shell .nav-item.active .inst-nav-icon,
+.instructor-app-shell .inst-nav-item.active .inst-nav-icon {
+  color: #2563eb;
+}
+
+.instructor-app-shell .nav-item,
+.instructor-app-shell .inst-nav-item {
+  position: relative;
+}
+
+.instructor-app-shell .nav-item.active .inst-nav-counter,
+.instructor-app-shell .inst-nav-item.active .inst-nav-counter {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.instructor-app-shell .nav-item.special-action-item,
+.instructor-app-shell .inst-nav-item.special-action-item {
+  color: #2563eb;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid #bfdbfe;
+}
+
+.instructor-app-shell .nav-item.special-action-item:hover,
+.instructor-app-shell .inst-nav-item.special-action-item:hover {
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.instructor-app-shell .nav-item.special-action-item.active,
+.instructor-app-shell .inst-nav-item.special-action-item.active {
+  background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 100%);
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.instructor-app-shell .nav-text,
+.instructor-app-shell .inst-nav-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13.5px;
+}
+
+.instructor-app-shell .sidebar.collapsed .nav-item,
+.instructor-app-shell .inst-sidebar.collapsed .inst-nav-item {
+  justify-content: center;
+  padding: 11px 0;
+}
+
+.instructor-app-shell .nav-counter,
+.instructor-app-shell .inst-nav-counter {
+  margin-left: auto;
+  padding: 2px 7px;
+  flex-shrink: 0;
+
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.instructor-app-shell .collapsed-dot {
+  width: 6px;
+  height: 6px;
+
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+.instructor-app-shell .nav-icon,
+.instructor-app-shell .inst-nav-icon {
+  flex-shrink: 0;
+}

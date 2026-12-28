@@ -1,0 +1,124 @@
+.overview-spin {
+  animation: overviewSpin 1s linear infinite;
+  color: #2868d8;
+}
+
+@keyframes overviewSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.overview-error {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #d44343;
+}
+
+.overview-error h3 {
+  margin: 15px 0 5px;
+  color: #19345e;
+}
+
+.overview-error p {
+  color: #718096;
+  max-width: 500px;
+}
+
+.overview-error button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #1764d8;
+  color: #fff;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overview-empty {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9aa8bb;
+}
+
+.overview-empty h3 {
+  margin: 12px 0 4px;
+  color: #19345e;
+}
+
+.overview-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .overview-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overview-round-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .overview-page {
+    padding: 20px;
+  }
+
+  .overview-header {
+    flex-direction: column;
+  }
+
+  .overview-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-header h1 {
+    font-size: 27px;
+  }
+}
+
+.overview-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.overview-action-btn.present {
+  background: #1764d8;
+  color: #ffffff;
+  border-color: #1764d8;
+}
+
+.overview-action-btn.present:hover {
+  background: #124eb3;
+}
+
+.overview-action-btn.added {
+  background: #e6f8ef;
+  color: #0c8b5b;
+  border-color: #b7eed3;
+  cursor: default;
+}

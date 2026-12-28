@@ -1,0 +1,77 @@
+@media (max-width: 700px) {
+  .cart-page {
+    padding: 35px 16px;
+  }
+
+  .cart-header h1 {
+    font-size: 32px;
+  }
+
+  .cart-course-card {
+    flex-direction: column;
+  }
+
+  .cart-course-image-wrapper {
+    width: 100%;
+    height: 200px;
+  }
+
+  .cart-course-details {
+    padding-right: 0;
+  }
+
+  .remove-cart-button {
+    top: auto;
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .cart-page {
+    padding: 25px 12px;
+  }
+
+  .cart-header h1 {
+    font-size: 28px;
+  }
+
+  .cart-course-card {
+    padding: 15px;
+  }
+
+  .cart-course-image-wrapper {
+    height: 175px;
+  }
+
+  .cart-course-details h2 {
+    font-size: 18px;
+  }
+
+  .cart-summary {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cart-header h1 {
+    font-size: 24px;
+  }
+
+  .cart-course-image-wrapper {
+    height: 150px;
+  }
+
+  .cart-course-details h2 {
+    font-size: 16px;
+  }
+
+  .summary-total strong {
+    font-size: 20px;
+  }
+
+  .checkout-button {
+    height: 44px;
+    font-size: 13px;
+  }
+}

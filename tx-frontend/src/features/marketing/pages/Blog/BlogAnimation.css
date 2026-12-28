@@ -1,0 +1,5 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/BlogAnimation/01-ring-1.css";
+@import "./styles/BlogAnimation/02-particle-2.css";
+@import "./styles/BlogAnimation/03-card-text.css";
+@import "./styles/BlogAnimation/04-particle-clockwise.css";

@@ -1,0 +1,203 @@
+.evaluation-decisions {
+  display: flex;
+  align-items: center;
+
+  gap: 30px;
+
+  flex-wrap: wrap;
+}
+
+.evaluation-decisions label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #294d70;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.evaluation-decisions input {
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+
+  cursor: pointer;
+
+  accent-color: #1676c5;
+}
+
+.evaluation-modal-footer {
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 20px 24px;
+
+  border-top: 1px solid #e1e5ea;
+
+  background: #ffffff;
+}
+
+.evaluation-cancel-button,
+.evaluation-review-button {
+  height: 52px;
+
+  padding: 0 28px;
+
+  border-radius: 7px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.evaluation-cancel-button {
+  border: 1px solid #d0d8e1;
+
+  background: #ffffff;
+
+  color: #4b5d70;
+}
+
+.evaluation-cancel-button:hover {
+  background: #f5f7f9;
+
+  border-color: #b8c2cd;
+}
+
+.evaluation-review-button {
+  min-width: 190px;
+
+  border: 1px solid #1676c5;
+
+  background: #1676c5;
+
+  color: #ffffff;
+}
+
+.evaluation-review-button:hover {
+  background: #1268af;
+}
+
+.evaluation-cancel-button:active,
+.evaluation-review-button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 800px) {
+  .evaluation-modal-overlay {
+    padding: 12px;
+  }
+
+  .evaluation-modal {
+    max-height: calc(100vh - 24px);
+    border-radius: 14px;
+  }
+
+  .evaluation-modal-header {
+    padding: 20px;
+  }
+
+  .evaluation-modal-header h2 {
+    font-size: 24px;
+  }
+
+  .evaluation-modal-body {
+    padding: 18px;
+  }
+
+  .evaluation-team-info {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-section {
+    padding: 18px;
+  }
+
+  .evaluation-criterion {
+    grid-template-columns:
+      minmax(0, 1fr)
+      55px
+      85px;
+
+    gap: 10px;
+  }
+
+  .evaluation-criterion input {
+    width: 85px;
+  }
+
+  .evaluation-decisions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 550px) {
+  .evaluation-modal-header {
+    padding: 18px;
+  }
+
+  .evaluation-header-right {
+    gap: 7px;
+  }
+
+  .evaluation-present {
+    display: none;
+  }
+
+  .evaluation-modal-body {
+    padding: 14px;
+  }
+
+  .evaluation-section {
+    padding: 15px;
+  }
+
+  .evaluation-criterion {
+    grid-template-columns: 1fr 45px;
+    gap: 8px;
+
+    padding: 10px 0;
+  }
+
+  .evaluation-criterion-name {
+    font-size: 15px;
+  }
+
+  .evaluation-max {
+    font-size: 14px;
+  }
+
+  .evaluation-criterion input {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .evaluation-modal-footer {
+    padding: 15px;
+
+    flex-direction: column-reverse;
+  }
+
+  .evaluation-cancel-button,
+  .evaluation-review-button {
+    width: 100%;
+  }
+}

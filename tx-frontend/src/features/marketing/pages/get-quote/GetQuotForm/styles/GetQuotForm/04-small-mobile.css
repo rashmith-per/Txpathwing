@@ -1,0 +1,96 @@
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+  .gq-form-section {
+    padding: 38px 14px 50px;
+  }
+
+  .gq-form-intro h2 {
+    font-size: clamp(29px, 8.5vw, 38px);
+    letter-spacing: -0.9px;
+  }
+
+  .gq-form-intro p {
+    font-size: 14px;
+  }
+
+  .gq-card-header {
+    align-items: flex-start;
+    padding: 19px 16px;
+  }
+
+  .gq-card-header h3 {
+    font-size: 18px;
+  }
+
+  .gq-card-header p {
+    font-size: 12px;
+  }
+
+  .gq-free-badge {
+    min-height: 27px;
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .gq-card form {
+    padding: 21px 16px 23px;
+  }
+
+  .gq-field {
+    margin-bottom: 18px;
+  }
+
+  .gq input:not([type="hidden"]):not([type="checkbox"]) {
+    height: 50px;
+    min-height: 50px;
+    padding: 0 14px;
+    font-size: max(1rem, 1em);
+    border-radius: 13px;
+  }
+
+  .gq select {
+    height: auto;
+    min-height: 50px;
+    padding: 13px 14px;
+    line-height: 22px;
+    font-size: max(1rem, 1em);
+    border-radius: 13px;
+  }
+
+  .gq .gq-card form > .gq-field:has(.gq-chk) {
+    margin: 8px 0 22px;
+  }
+
+  .gq .gq-chk {
+    font-size: 13px !important;
+    line-height: 1.55;
+  }
+
+  .gq-btn {
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .gq-privacy,
+  .gq-card form > p:last-child {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .gq *,
+  .gq *::before,
+  .gq *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

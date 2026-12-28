@@ -1,0 +1,266 @@
+/* ========================================================= 
+   TX-PATH-WING BLOG OVERVIEW & OFFERINGS STYLES 
+   Design System Reference: media_1789540653220.png & Offerings 
+========================================================= */ 
+ 
+.tx-overview-section { 
+  width: 100%; 
+  background-color: #ffffff; 
+  padding: 3.5rem 0 2.5rem; 
+} 
+ 
+.tx-overview-container { 
+  width: 100%; 
+  max-width: 1360px; 
+  margin: 0 auto; 
+  padding: 0 2rem; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   1. ABOUT TX-PATH-WING (3-Column Layout) 
+────────────────────────────────────────────────────────── */ 
+ 
+.tx-about-grid { 
+  display: grid; 
+  grid-template-columns: 1.15fr 1.35fr 1fr; 
+  gap: 2.25rem; 
+  align-items: center; 
+  margin-bottom: 4.5rem; 
+} 
+ 
+/* Left Column: Heading & CTA */ 
+ 
+.tx-about-info { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-start; 
+} 
+ 
+.tx-section-tagline { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  margin-bottom: 0.65rem; 
+} 
+ 
+.tx-tagline-bar { 
+  width: 20px; 
+  height: 3px; 
+  background: #0066ff; 
+  border-radius: 9999px; 
+  display: inline-block; 
+} 
+ 
+.tx-tagline-label { 
+  font-size: 0.74rem; 
+  font-weight: 700; 
+  color: #0066ff; 
+  text-transform: uppercase; 
+  letter-spacing: 0.08em; 
+} 
+ 
+.tx-about-heading { 
+  font-size: 2.15rem; 
+  font-weight: 800; 
+  color: #0f172a; 
+  line-height: 1.2; 
+  margin: 0.2rem 0 1rem; 
+  letter-spacing: -0.025em; 
+} 
+ 
+.tx-about-description { 
+  font-size: 0.94rem; 
+  line-height: 1.6; 
+  color: #475569; 
+  margin: 0 0 1.5rem; 
+} 
+ 
+.tx-know-more-btn { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  background: #0066ff; 
+  color: #ffffff; 
+  padding: 0.75rem 1.6rem; 
+  border-radius: 8px; 
+  font-size: 0.92rem; 
+  font-weight: 600; 
+  text-decoration: none; 
+  border: none; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25); 
+} 
+ 
+.tx-know-more-btn:hover { 
+  background: #0052cc; 
+  transform: translateY(-1px); 
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.35); 
+} 
+ 
+/* Center Column: Classroom Photo */ 
+ 
+.tx-about-media { 
+  width: 100%; 
+  display: flex; 
+  justify-content: center; 
+} 
+ 
+.tx-about-img { 
+  width: 100%; 
+  height: auto; 
+  border-radius: 14px; 
+  object-fit: cover; 
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.12); 
+} 
+ 
+/* Right Column: Stakeholder Cards */ 
+ 
+.tx-about-audiences { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.85rem; 
+} 
+ 
+.tx-audience-card { 
+  display: flex; 
+  align-items: center; 
+  gap: 1rem; 
+  padding: 0.85rem 1.15rem; 
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 12px; 
+  transition: all 0.2s ease; 
+} 
+ 
+.tx-audience-card:hover { 
+  background: #ffffff; 
+  border-color: #cbd5e1; 
+  box-shadow: 0 6px 18px -3px rgba(15, 23, 42, 0.06); 
+  transform: translateX(3px); 
+} 
+ 
+.tx-audience-icon-wrap { 
+  width: 40px; 
+  height: 40px; 
+  border-radius: 10px; 
+  background: #eff6ff; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-shrink: 0; 
+} 
+ 
+.tx-audience-icon { 
+  color: #0066ff; 
+} 
+ 
+.tx-audience-details { 
+  display: flex; 
+  flex-direction: column; 
+} 
+ 
+.tx-audience-title { 
+  font-size: 0.92rem; 
+  font-weight: 700; 
+  color: #0f172a; 
+  margin: 0 0 0.15rem; 
+} 
+ 
+.tx-audience-desc { 
+  font-size: 0.78rem; 
+  color: #64748b; 
+  margin: 0; 
+  line-height: 1.35; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   2. OUR OFFERINGS ("Explore What You Can Do") 
+────────────────────────────────────────────────────────── */ 
+ 
+.tx-offerings-wrap { 
+  margin-bottom: 4rem; 
+} 
+ 
+.tx-offerings-header { 
+  display: flex; 
+  align-items: flex-end; 
+  justify-content: space-between; 
+  margin-bottom: 2rem; 
+} 
+ 
+.tx-offerings-title { 
+  font-size: 1.95rem; 
+  font-weight: 800; 
+  color: #0f172a; 
+  margin: 0.35rem 0 0.35rem; 
+  letter-spacing: -0.025em; 
+} 
+ 
+.tx-offerings-subtitle { 
+  font-size: 0.92rem; 
+  color: #64748b; 
+  margin: 0; 
+} 
+ 
+.tx-view-all-btn { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.45rem; 
+  background: #eff6ff; 
+  border: 1px solid #bfdbfe; 
+  color: #0066ff; 
+  padding: 0.55rem 1.15rem; 
+  border-radius: 8px; 
+  font-size: 0.85rem; 
+  font-weight: 600; 
+  text-decoration: none; 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  flex-shrink: 0; 
+} 
+ 
+.tx-view-all-btn:hover { 
+  background: #0066ff; 
+  color: #ffffff; 
+  border-color: #0066ff; 
+  transform: translateY(-1px); 
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2); 
+} 
+ 
+/* 8 Offerings Grid */ 
+ 
+.tx-offerings-grid { 
+  display: grid; 
+  grid-template-columns: repeat(8, 1fr); 
+  gap: 0.85rem; 
+} 
+ 
+/* ───────────────────────────────────────────────────────── 
+   UNIFIED BLUE OFFERING CARDS
+────────────────────────────────────────────────────────── */ 
+ 
+.tx-offering-card { 
+  padding: 1.25rem 0.85rem 1.15rem; 
+  border-radius: 12px; 
+  text-align: center; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  min-height: 155px; 
+ 
+  /* Unified blue theme */
+  background-color: #eff6ff; 
+  border: 1px solid #bfdbfe; 
+ 
+  transition: all 0.22s ease; 
+  cursor: pointer; 
+} 
+ 
+.tx-offering-card:hover { 
+  background-color: #eaf3ff; 
+  border-color: #2563eb; 
+  transform: translateY(-3px); 
+  box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.18); 
+} 

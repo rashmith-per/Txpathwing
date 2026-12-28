@@ -1,0 +1,267 @@
+/* Sidebar User */
+.instructor-app-shell .sidebar-user,
+.instructor-app-shell .inst-sidebar-user {
+  margin-top: auto;
+  padding-top: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border-top: 1px solid #f1f5f9;
+}
+
+.instructor-app-shell .sidebar-user.collapsed-user,
+.instructor-app-shell .inst-sidebar-user.collapsed-user {
+  justify-content: center;
+}
+
+.instructor-app-shell .sidebar-user .avatar,
+.instructor-app-shell .inst-sidebar-user .inst-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.instructor-app-shell .sidebar-user .user-info,
+.instructor-app-shell .inst-sidebar-user .inst-user-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.instructor-app-shell .sidebar-user strong,
+.instructor-app-shell .inst-sidebar-user strong {
+  display: block;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.instructor-app-shell .sidebar-user small,
+.instructor-app-shell .inst-sidebar-user small {
+  display: block;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 11px;
+  color: #64748b;
+}
+
+.instructor-app-shell .sidebar-logout-btn,
+.instructor-app-shell .inst-sidebar-logout-btn {
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  color: #64748b;
+  cursor: pointer;
+
+  transition: var(--inst-transition);
+}
+
+.instructor-app-shell .sidebar-logout-btn:hover,
+.instructor-app-shell .inst-sidebar-logout-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+/* Mobile Sidebar Backdrop */
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+
+.instructor-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+
+  padding: 26px 32px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  position: relative;
+  z-index: 1;
+
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.instructor-main::-webkit-scrollbar {
+  width: 7px;
+}
+
+.instructor-main::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.instructor-main::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.instructor-main::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================================
+   CARDS AND BADGES
+   ========================================================= */
+
+.instructor-app-shell .card {
+  min-width: 0;
+  margin-bottom: 1.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 16px;
+
+  box-shadow: var(--inst-shadow-sm);
+  color: #0f172a;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+}
+
+.instructor-app-shell .card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  border-top-color: #1d4ed8;
+  box-shadow: 0 10px 25px -4px rgba(37, 99, 235, 0.1);
+}
+
+.instructor-app-shell .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 10px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+}
+
+.instructor-app-shell .badge.success {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.instructor-app-shell .badge.danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.instructor-app-shell .badge.warning {
+  background: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.instructor-app-shell .badge.blue {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.instructor-app-shell .badge.purple {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.instructor-app-shell .badge.neutral {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+/* =========================================================
+   COMMON FORM CONTROLS
+   ========================================================= */
+
+.instructor-app-shell input[type="text"],
+.instructor-app-shell input[type="search"],
+.instructor-app-shell input[type="email"],
+.instructor-app-shell input[type="password"],
+.instructor-app-shell input[type="number"],
+.instructor-app-shell input[type="date"],
+.instructor-app-shell input[type="time"],
+.instructor-app-shell select,
+.instructor-app-shell textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  padding: 9px 14px;
+
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  color: #0f172a;
+  font-size: 13px;
+
+  transition: var(--inst-transition);
+}
+
+.instructor-app-shell input::placeholder,
+.instructor-app-shell textarea::placeholder {
+  color: #94a3b8;
+}
+
+.instructor-app-shell input:focus,
+.instructor-app-shell select:focus,
+.instructor-app-shell textarea:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.instructor-app-shell input[type="checkbox"],
+.instructor-app-shell input[type="radio"] {
+  accent-color: #2563eb;
+}

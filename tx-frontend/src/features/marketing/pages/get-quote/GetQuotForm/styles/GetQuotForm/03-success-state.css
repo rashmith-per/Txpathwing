@@ -1,0 +1,311 @@
+/* =========================================
+   SUCCESS STATE
+   ========================================= */
+
+.gq-done {
+  padding: 55px 30px;
+  text-align: center;
+}
+
+.gq-done svg {
+  width: 88px;
+  height: 88px;
+}
+
+.gq-done circle,
+.gq-done path {
+  fill: none;
+  stroke: var(--gq-blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 230;
+  stroke-dashoffset: 230;
+  animation: gq-draw 0.8s 0.1s forwards;
+}
+
+.gq-done path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation-delay: 0.7s;
+}
+
+.gq-done h2 {
+  margin: 18px 0 10px;
+  color: #10244a;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.gq-done p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--gq-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.gq a:focus-visible,
+.gq button:focus-visible {
+  outline: 3px solid #73a4f5;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes gq-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gq-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes gq-shine {
+  40%,
+  100% {
+    left: 120%;
+  }
+}
+
+@keyframes gq-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gq-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .gq-form-section {
+    padding: 64px 0 72px;
+  }
+
+  .gq-form-layout {
+    width: min(90%, 1750px);
+    gap: 38px;
+  }
+
+  .gq-form-intro {
+    margin-top: 16px;
+  }
+
+  .gq-form-intro h2 {
+    font-size: clamp(42px, 5vw, 58px);
+    letter-spacing: -1.8px;
+  }
+
+  .gq-card-header {
+    min-height: 112px;
+    padding: 24px 28px;
+  }
+
+  .gq-card form {
+    padding: 28px;
+  }
+
+  .gq-row {
+    column-gap: 22px;
+  }
+
+  .gq-field {
+    margin-bottom: 24px;
+  }
+
+  .gq input:not([type="hidden"]):not([type="checkbox"]) {
+    height: 54px;
+    min-height: 54px;
+    padding: 0 15px;
+    font-size: max(1rem, 1em);
+  }
+
+  .gq select {
+    height: auto;
+    min-height: 54px;
+    padding: 15px;
+    line-height: 22px;
+    font-size: max(1rem, 1em);
+  }
+
+  .gq-field label {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   MOBILE / SMALL TABLET
+   ========================================= */
+
+@media (max-width: 760px) {
+  .gq-form-section {
+    padding: 52px 18px 65px;
+  }
+
+  .gq-form-layout {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .gq-form-intro {
+    position: static;
+    top: auto;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .gq-form-intro .gq-section-eyebrow {
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+
+  .gq-form-intro h2 {
+    font-size: clamp(32px, 8vw, 46px);
+    letter-spacing: -1.2px;
+  }
+
+  .gq-form-intro p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .gq-card {
+    border-radius: 22px;
+  }
+
+  .gq-card-header {
+    min-height: 96px;
+    padding: 22px 20px;
+    gap: 14px;
+  }
+
+  .gq-card-header h3 {
+    font-size: 21px;
+    letter-spacing: -0.4px;
+  }
+
+  .gq-card-header p {
+    margin-top: 7px;
+    font-size: 13px;
+  }
+
+  .gq-free-badge {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .gq-card form {
+    padding: 24px 20px 26px;
+  }
+
+  .gq-sub {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .gq-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name"
+      "mobile"
+      "email"
+      "college"
+      "year"
+      "mode"
+      "course"
+      "demo";
+    column-gap: 0;
+  }
+
+  .gq-field {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .gq-field label {
+    font-size: 15px;
+  }
+
+  .gq input:not([type="hidden"]):not([type="checkbox"]) {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 15px;
+    border-radius: 14px;
+    font-size: max(1rem, 1em);
+  }
+
+  .gq select {
+    height: auto;
+    min-height: 52px;
+    padding: 14px 15px;
+    line-height: 22px;
+    border-radius: 14px;
+    font-size: max(1rem, 1em);
+  }
+
+  .gq .gq-chk {
+    font-size: 14px !important;
+    column-gap: 10px;
+  }
+
+  .gq .gq-chk input[type="checkbox"] {
+    width: 19px !important;
+    min-width: 19px !important;
+    max-width: 19px !important;
+    height: 19px !important;
+    min-height: 19px !important;
+    max-height: 19px !important;
+  }
+
+  .gq-btn {
+    min-height: 60px;
+    padding: 0 20px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+
+  .gq-done {
+    padding: 38px 20px;
+  }
+
+  .gq-done h2 {
+    font-size: 25px;
+  }
+
+  .gq-done p {
+    font-size: 15px;
+  }
+}

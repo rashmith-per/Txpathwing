@@ -1,0 +1,324 @@
+/* 5. List View Mode (Table) */
+.adm-table-wrap {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+.adm-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 13.5px !important;
+  text-align: left !important;
+}
+
+.adm-table th {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.adm-table td {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+  vertical-align: middle !important;
+}
+
+.adm-table-row {
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.adm-table-row:hover {
+  background: #f8fafc !important;
+}
+
+.adm-table-cell-course {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.adm-table-thumb {
+  width: 60px !important;
+  height: 38px !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: #0f172a !important;
+}
+
+.adm-table-sub {
+  font-size: 12px !important;
+  color: #64748b !important;
+  margin-top: 2px !important;
+}
+
+.adm-table-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.adm-table-action-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 6px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #64748b !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.adm-table-action-icon.edit:hover {
+  background: #ede9fe !important;
+  color: #4f46e5 !important;
+  border-color: #c4b5fd !important;
+}
+
+.adm-table-action-icon.delete:hover {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+/* 6. Empty State */
+.adm-empty-box {
+  background: #ffffff !important;
+  border: 1px dashed #cbd5e1 !important;
+  border-radius: 16px !important;
+  padding: 60px 24px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 10px !important;
+}
+
+.adm-empty-icon-bubble {
+  width: 68px !important;
+  height: 68px !important;
+  border-radius: 50% !important;
+  background: #ede9fe !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 16px !important;
+  color: #4f46e5 !important;
+}
+
+.adm-empty-icon-bubble .adm-empty-icon {
+  color: #4f46e5 !important;
+  margin-bottom: 0 !important;
+}
+
+.adm-empty-icon {
+  color: #94a3b8 !important;
+  margin-bottom: 12px !important;
+}
+
+.adm-empty-box h3 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  margin: 0 0 6px !important;
+}
+
+.adm-empty-box p {
+  font-size: 14px !important;
+  color: #64748b !important;
+  margin: 0 0 18px !important;
+}
+
+.adm-empty-actions-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 6px !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+}
+
+.adm-load-sample-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  color: #4f46e5 !important;
+  border: 1px solid #c7d2fe !important;
+  padding: 10px 20px !important;
+  border-radius: 9999px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.adm-load-sample-btn:hover {
+  background: #ede9fe !important;
+  border-color: #a5b4fc !important;
+  transform: translateY(-1px) !important;
+}
+
+.adm-reset-btn {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.adm-reset-btn:hover {
+  background: #4338ca !important;
+}
+
+/* 7. Detail View */
+.adm-detail-container {
+  width: 100% !important;
+}
+
+/* 8. Modals (Add / Edit / Delete) */
+.adm-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  animation: admFadeIn 0.2s ease !important;
+}
+
+@keyframes admFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.adm-modal-window {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: 90vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid #e2e8f0 !important;
+  animation: admSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes admSlideUp {
+  from { transform: translateY(18px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.adm-modal-header {
+  padding: 20px 24px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.adm-modal-title-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.adm-modal-icon-wrap {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 10px !important;
+  background: #ede9fe !important;
+  color: #4f46e5 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.adm-modal-heading {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 2px !important;
+}
+
+.adm-modal-desc {
+  font-size: 13px !important;
+  color: #64748b !important;
+  margin: 0 !important;
+}
+
+.adm-modal-close {
+  background: none !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  padding: 6px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s ease !important;
+}
+
+.adm-modal-close:hover {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+.adm-modal-form {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.adm-modal-body {
+  padding: 22px 24px !important;
+  overflow-y: auto !important;
+  max-height: calc(90vh - 150px) !important;
+}
+
+.adm-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 16px !important;
+}
+
+.adm-form-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.adm-form-field.full-width {
+  grid-column: span 2 !important;
+}
+
+.adm-form-field label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}

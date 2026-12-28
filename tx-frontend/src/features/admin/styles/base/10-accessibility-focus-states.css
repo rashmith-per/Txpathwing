@@ -1,0 +1,277 @@
+/* Accessibility Focus States */
+.nav-item:focus-visible,
+.collapse-toggle-btn:focus-visible,
+.nav-group-header:focus-visible,
+.role-select:focus-visible,
+.close-drawer-btn:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid #2850d9;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Media Queries & Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet View (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+    flex: 0 0 220px;
+  }
+
+  .sidebar.collapsed {
+    width: 68px;
+    flex: 0 0 68px;
+  }
+
+  .menu-toggle {
+    display: none !important;
+  }
+}
+
+/* Mobile View (<= 768px: covers 320px, 375px, 425px, 768px) */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 285px;
+    max-width: 86vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    z-index: 1050;
+    box-shadow: 12px 0 45px rgba(11, 20, 38, 0.35);
+    padding: 18px 16px;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+  }
+
+  .menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Backdrop Overlay */
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 20, 38, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 1040;
+    animation: fadeInOverlay 0.2s ease-out;
+  }
+
+  @keyframes fadeInOverlay {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Mobile Drawer Header Component */
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e3eaf4;
+  }
+
+  .drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark.small {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4169f5, #8a6bff);
+    color: #fff;
+    display: grid;
+    place-items: center;
+  }
+
+  .drawer-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: #121f37;
+  }
+
+  .close-drawer-btn {
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid #d5dfef;
+    background: #f8faff;
+    color: #4b5a75;
+    cursor: pointer;
+  }
+
+  .close-drawer-btn:hover {
+    background: #eef3ff;
+    color: #1f47c9;
+  }
+
+  /* Hide collapse button inside mobile drawer (close button handles closing) */
+  .collapse-toggle-btn {
+    display: none;
+  }
+
+  /* Touch-friendly Nav Items */
+  .nav-item {
+    padding: 12px 14px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .nav-group-header {
+    padding: 8px 6px;
+  }
+}
+
+/* Brand Logo Styling */
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.brand-mark.small {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  padding: 2px;
+  background: #ffffff;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Action Boxes Styling (Ultra Modern Design Box & High Clarity) */
+.inst-action-boxes-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.inst-box-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  cursor: pointer !important;
+  outline: none !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+/* View Box Button */
+.inst-box-btn.view {
+  background-color: #f0f4ff !important;
+  border: 1px solid #dbeafe !important;
+  color: #4f46e5 !important;
+}
+
+.inst-box-btn.view svg {
+  color: #4f46e5 !important;
+  stroke: #4f46e5 !important;
+  stroke-width: 2 !important;
+  transition: transform 0.15s ease, stroke 0.15s ease !important;
+}
+
+.inst-box-btn.view:hover {
+  background-color: #4f46e5 !important;
+  border-color: #4338ca !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important;
+}
+
+.inst-box-btn.view:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  transform: scale(1.08) !important;
+}
+
+.inst-box-btn.view:active {
+  transform: translateY(0) !important;
+}
+
+/* Delete Box Button */
+.inst-box-btn.delete {
+  background-color: #fef2f2 !important;
+  border: 1px solid #fee2e2 !important;
+  color: #ef4444 !important;
+}
+
+.inst-box-btn.delete svg {
+  color: #ef4444 !important;
+  stroke: #ef4444 !important;
+  stroke-width: 2 !important;
+  transition: transform 0.15s ease, stroke 0.15s ease !important;
+}
+
+.inst-box-btn.delete:hover {
+  background-color: #ef4444 !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35) !important;
+}
+
+.inst-box-btn.delete:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  transform: scale(1.08) !important;
+}
+
+.inst-box-btn.delete:active {
+  transform: translateY(0) !important;
+}

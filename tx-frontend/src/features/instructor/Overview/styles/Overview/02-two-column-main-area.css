@@ -1,0 +1,336 @@
+/* =========================================================
+   TWO-COLUMN MAIN AREA
+   ========================================================= */
+.instructor-app-shell .overview-dual-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.instructor-app-shell .grid-left-col,
+.instructor-app-shell .grid-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================================
+   REVENUE ANALYTICS CARD & CHART
+   ========================================================= */
+.instructor-app-shell .earnings-chart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.02);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.instructor-app-shell .earnings-chart-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  border-top-color: #1d4ed8;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+.instructor-app-shell .chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.instructor-app-shell .chart-main-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.instructor-app-shell .chart-view-full-link {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.instructor-app-shell .chart-view-full-link:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.instructor-app-shell .chart-summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.instructor-app-shell .stat-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #2563eb;
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.8px;
+}
+
+.instructor-app-shell .stat-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.instructor-app-shell .stat-growth {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.instructor-app-shell .chart-metrics-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.instructor-app-shell .chart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.instructor-app-shell .chart-pill strong {
+  color: #0f172a;
+}
+
+.instructor-app-shell .chart-pill.purple-highlight {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.instructor-app-shell .chart-pill.purple-highlight strong {
+  color: #1d4ed8;
+}
+
+.instructor-app-shell .svg-chart-container {
+  width: 100%;
+  position: relative;
+}
+
+.instructor-app-shell .earnings-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.instructor-app-shell .chart-axis-label {
+  fill: #64748b;
+  font-size: 10.5px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+}
+
+.instructor-app-shell .chart-circle {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.instructor-app-shell .chart-circle:hover {
+  r: 7;
+  stroke: #1d4ed8;
+  fill: #eff6ff;
+}
+
+.instructor-app-shell .chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, -120%);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.instructor-app-shell .chart-tooltip .tooltip-month {
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+
+/* =========================================================
+   RECENT REVIEWS CARD
+   ========================================================= */
+.instructor-app-shell .recent-reviews-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.02);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.instructor-app-shell .recent-reviews-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  border-top-color: #1d4ed8;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+.instructor-app-shell .reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.instructor-app-shell .reviews-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.instructor-app-shell .reviews-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #d97706;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.instructor-app-shell .reviews-score-pill span {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.instructor-app-shell .reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instructor-app-shell .review-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.instructor-app-shell .review-item:hover {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+  transform: translateY(-1px);
+}
+
+.instructor-app-shell .review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.instructor-app-shell .reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.instructor-app-shell .reviewer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.instructor-app-shell .reviewer-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.instructor-app-shell .reviewed-course {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.instructor-app-shell .review-stars-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.instructor-app-shell .review-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.instructor-app-shell .rating-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.instructor-app-shell .review-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.instructor-app-shell .review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}

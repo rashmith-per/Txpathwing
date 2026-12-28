@@ -1,0 +1,314 @@
+.instructor-assessments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Header Summary Pill */
+.asmt-header-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.asmt-header-summary-pill svg {
+  color: #2563eb;
+}
+
+.asmt-pill-divider {
+  width: 1px;
+  height: 16px;
+  background: #cbd5e1;
+}
+
+/* Notification Banner */
+.asmt-toast-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.asmt-toast-banner.success {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.asmt-toast-banner.warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.asmt-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asmt-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.asmt-toast-link {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.asmt-toast-link:hover {
+  background: #dbeafe;
+}
+
+.asmt-toast-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+/* Batch Cards Grid */
+.asmt-batches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.asmt-batch-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.asmt-batch-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
+}
+
+.asmt-batch-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.asmt-batch-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asmt-batch-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asmt-batch-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.asmt-course-name {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.asmt-course-name svg {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+/* Batch Card Stats Boxes */
+.asmt-batch-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.asmt-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.asmt-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+.asmt-stat-value-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.asmt-stat-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.asmt-stat-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Syllabus Completion Progress */
+.asmt-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.asmt-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.asmt-progress-header strong {
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.asmt-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.asmt-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5 0%, #2563eb 60%, #0ea5e9 100%);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Saved Assessments Chips inside Card */
+.asmt-saved-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.asmt-saved-list-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+.asmt-saved-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asmt-saved-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.asmt-saved-chip:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.asmt-saved-chip.is-practice {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.asmt-saved-chip.is-practice:hover {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.asmt-saved-chip-kind {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  opacity: 0.85;
+}
+
+.asmt-saved-chip-count {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+}

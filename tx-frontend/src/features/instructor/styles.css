@@ -1,0 +1,23 @@
+/* =========================================================
+   TX-PATHWING INSTRUCTOR DASHBOARD
+   Theme: Blue & White
+   Primary: #2563EB
+   Background: #F4F7FC
+   Typography: Plus Jakarta Sans + IBM Plex Mono
+   ========================================================= */
+
+/* ==================== FONTS ==================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/base/01-root-variables.css";
+@import "./styles/base/02-search.css";
+@import "./styles/base/03-main-layout-and-sidebar.css";
+@import "./styles/base/04-sidebar-user.css";
+@import "./styles/base/05-module-headers.css";
+@import "./styles/base/06-cohorts.css";
+@import "./styles/base/07-q-a.css";
+@import "./styles/base/08-analytics.css";
+@import "./styles/base/09-modals-and-dialogs.css";
+@import "./styles/base/10-responsive.css";
+@import "./styles/base/11-accessibility.css";

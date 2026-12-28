@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/base/01-app-shell.css";
+@import "./styles/base/02-legend.css";
+@import "./styles/base/03-action-button-boxes.css";
+@import "./styles/base/04-tx-path-wing-super.css";
+@import "./styles/base/05-tx-pathwing-enhanced-inline.css";
+@import "./styles/base/06-table-headings-actions.css";
+@import "./styles/base/07-document-pills.css";
+@import "./styles/base/08-topbar-notification-dropdown.css";
+@import "./styles/base/09-navigation-scroll-container.css";
+@import "./styles/base/10-accessibility-focus-states.css";

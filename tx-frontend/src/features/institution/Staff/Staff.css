@@ -1,0 +1,7 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Staff/01-staff.css";
+@import "./styles/Staff/02-staff-data-table.css";
+@import "./styles/Staff/03-actions-column.css";
+@import "./styles/Staff/04-tabs-inside-modal.css";
+@import "./styles/Staff/05-staff-profile-details-modal.css";
+@import "./styles/Staff/06-activity-timeline.css";

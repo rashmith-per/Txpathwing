@@ -1,0 +1,7 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Learner_journey/01-lj-page.css";
+@import "./styles/Learner_journey/02-step-sections-badges.css";
+@import "./styles/Learner_journey/03-slide-1.css";
+@import "./styles/Learner_journey/04-slide-2.css";
+@import "./styles/Learner_journey/05-lj-progress-info.css";
+@import "./styles/Learner_journey/06-responsive-adjustments-for-mobile.css";

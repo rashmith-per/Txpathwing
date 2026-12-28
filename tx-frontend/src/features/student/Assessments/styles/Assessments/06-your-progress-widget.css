@@ -1,0 +1,261 @@
+/* Your Progress Widget */
+.your-progress-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.big-donut-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.big-donut-pct {
+  position: absolute;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.your-progress-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-info-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.progress-info-count {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.progress-linear-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-linear-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+}
+
+/* Quick Stats 2x2 Grid */
+.quick-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quick-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-top-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stat-big-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stat-sub-label {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Recommended Next Widget */
+.recommended-next-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.recommended-icon-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recommended-info {
+  flex: 1;
+}
+
+.recommended-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.recommended-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.btn-recommended-start {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-recommended-start:hover {
+  background: #1d4ed8;
+}
+
+/* Motivational Quote Card */
+.topic-motivation-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.motivation-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.motivation-target-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+}
+
+.motivation-quote {
+  font-size: 13px;
+  color: #1e3a8a;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1150px) {
+  .topic-exams-content-grid {
+    grid-template-columns: 1fr;
+  }
+  .proctored-assessment-wrapper {
+    flex-direction: column;
+  }
+  .proctoring-panel {
+    width: 100%;
+    min-width: 100%;
+    padding: 0 36px 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topic-exam-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .topic-card-action-col {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .btn-topic-view-exams,
+  .btn-topic-completed {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+
+
+
+
+/* =========================================================
+   EXAM INSTRUCTIONS POPUP MODAL (STEP 1: VIEW EXAM CLICK)
+   ========================================================= */
+.exam-instructions-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.exam-instructions-card-grid {
+  background: #ffffff;
+  border-radius: 18px;
+  max-width: 840px;
+  width: 95%;
+  max-height: 94vh;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35);
+  border: 1px solid #cbd5e1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  overflow: hidden; /* No scrollbar */
+}

@@ -1,0 +1,261 @@
+/* =========================================================
+   DELETE CONFIRMATION MODAL
+   ========================================================= */
+
+.inst-delete-modal-card {
+  width: 440px;
+  padding: 24px 22px;
+  text-align: center;
+  position: relative;
+}
+
+.inst-delete-icon-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.inst-delete-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.inst-delete-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.inst-delete-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.inst-delete-target-preview {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 14px;
+}
+
+.inst-delete-target-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inst-delete-target-title {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.inst-delete-target-meta {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.inst-delete-warning-sub {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.inst-delete-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.inst-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  transition: all 0.15s ease;
+}
+
+.inst-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  transform: translateY(-1px);
+}
+
+.inst-btn-danger:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUTS
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .inst-syllabus-topic-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .inst-topic-actions {
+    justify-content: flex-end;
+    width: 100%;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 8px;
+  }
+
+  .inst-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inst-delete-footer {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .inst-delete-footer button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) {
+  .inst-topic-actions {
+    opacity: 1 !important;
+  }
+
+  .inst-topic-btn {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   MODULE CRUD, TOPIC REORDER & COURSE MANAGEMENT MODALS
+   ========================================================= */
+
+.inst-btn-add-module {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+  transition: all 0.15s ease;
+}
+
+.inst-btn-add-module:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.inst-btn-add-module:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.inst-module-meta-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.inst-module-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.inst-module-description {
+  margin: 0;
+  padding: 8px 16px;
+  background: #fcfdff;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.inst-topic-btn-reorder {
+  padding: 0 7px;
+  min-width: 28px;
+  color: #475569;
+}
+
+.inst-topic-btn-reorder:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+.inst-topic-btn-reorder:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Delete Module Topic Impact Callout */
+.inst-delete-impact-box {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: left;
+  margin: 10px 0 18px;
+  font-size: 12.5px;
+  color: #9a3412;
+  line-height: 1.45;
+}
+
+.inst-delete-impact-box p {
+  margin: 4px 0 0;
+}
+
+.inst-delete-impact-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #7c2d12;
+}

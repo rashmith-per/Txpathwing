@@ -1,0 +1,264 @@
+.hero-orbit-visual {
+  position: relative;
+
+  width: min(38vw, 470px);
+  aspect-ratio: 1 / 1;
+
+  overflow: visible;
+
+  pointer-events: auto;
+}
+
+.hero-orbit-glow {
+  position: absolute;
+
+  inset: 22%;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(79, 70, 229, 0.3),
+      rgba(14, 116, 144, 0.08) 48%,
+      transparent 72%
+    );
+
+  filter: blur(15px);
+
+  animation: corePulse 6s ease-in-out infinite;
+}
+
+.hero-orbit-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: var(--ring-size);
+  height: var(--ring-size);
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid var(--ring-color);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 18px var(--ring-glow);
+
+  animation:
+    ringBreath 7s ease-in-out infinite;
+}
+
+
+/* Ring 1 */
+
+.hero-orbit-ring-one {
+  --ring-size: 32%;
+
+  --ring-color: rgba(103, 232, 249, 0.7);
+
+  --ring-glow: rgba(34, 211, 238, 0.18);
+}
+
+
+/* Ring 2 */
+
+.hero-orbit-ring-two {
+  --ring-size: 47%;
+
+  --ring-color: rgba(96, 165, 250, 0.62);
+
+  --ring-glow: rgba(59, 130, 246, 0.16);
+
+  animation-delay: -2s;
+}
+
+
+/* Ring 3 */
+
+.hero-orbit-ring-three {
+  --ring-size: 62%;
+
+  --ring-color: rgba(129, 140, 248, 0.58);
+
+  --ring-glow: rgba(99, 102, 241, 0.16);
+
+  border-style: dashed;
+
+  animation-delay: -4s;
+}
+
+
+/* Ring 4 */
+
+.hero-orbit-ring-four {
+  --ring-size: 77%;
+
+  --ring-color: rgba(56, 189, 248, 0.42);
+
+  --ring-glow: rgba(14, 165, 233, 0.14);
+
+  animation-delay: -1s;
+}
+
+
+/* Ring 5 */
+
+.hero-orbit-ring-five {
+  --ring-size: 92%;
+
+  --ring-color: rgba(129, 140, 248, 0.29);
+
+  --ring-glow: rgba(99, 102, 241, 0.1);
+
+  border-style: dashed;
+
+  animation-delay: -3s;
+}
+
+
+/* =========================================================
+   RING ORBIT DOT
+   ========================================================= */
+
+.hero-orbit-ring::after {
+  content: "";
+
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  top: 7%;
+  left: 18%;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+    0 0 12px 3px rgba(103, 232, 249, 0.85);
+}
+
+.hero-network-lines {
+  position: absolute;
+
+  inset: 4%;
+
+  pointer-events: none;
+
+  opacity: 0.45;
+}
+
+
+.network-line {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 47%;
+  height: 1px;
+
+  transform-origin: left center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(103, 232, 249, 0.65),
+      transparent
+    );
+}
+
+
+/* Line 1 */
+
+.network-line-one {
+  transform: rotate(26deg);
+}
+
+
+/* Line 2 */
+
+.network-line-two {
+  width: 39%;
+
+  transform: rotate(154deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0.62),
+      transparent
+    );
+}
+
+
+/* Line 3 */
+
+.network-line-three {
+  width: 42%;
+
+  transform: rotate(218deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(56, 189, 248, 0.55),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   PARTICLES
+   ========================================================= */
+
+.hero-orbit-particles {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+.hero-particle {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  display: block;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+    0 0 14px 4px rgba(103, 232, 249, 0.78);
+
+  animation-name: particleOrbitClockwise;
+
+  animation-duration: 18s;
+
+  animation-timing-function: linear;
+
+  animation-iteration-count: infinite;
+}
+
+
+/* Particle 1 */
+
+.particle-one {
+  --particle-radius: clamp(
+    42px,
+    9vw,
+    78px
+  );
+}

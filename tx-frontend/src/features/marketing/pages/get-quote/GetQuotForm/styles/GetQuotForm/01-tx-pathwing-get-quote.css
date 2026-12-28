@@ -1,0 +1,272 @@
+/* =========================================
+   TX PATHWING - GET QUOTE ENQUIRY FORM
+   ========================================= */
+
+.gq {
+  --gq-blue: #2457d2;
+  --gq-blue-dark: #1745bd;
+  --gq-ink: #10244a;
+  --gq-muted: #657b9f;
+  --gq-line: #d1def5;
+  --gq-pale: #f3f7ff;
+  --gq-red: #c8323b;
+
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: max(42px, env(safe-area-inset-bottom, 0px));
+  color: var(--gq-ink);
+  background: #f4f7ff;
+  font-family: inherit;
+  overflow-x: clip;
+}
+
+.gq-form-note {
+  margin: 18px 0 0;
+  color: #8295b5;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.gq *,
+.gq *::before,
+.gq *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FORM SECTION
+   ========================================= */
+
+.gq-form-section {
+  width: 100%;
+  padding: 76px 0 84px;
+  scroll-margin-top: 84px;
+  background: #f4f7ff;
+}
+
+.gq-form-layout {
+  width: min(85%, 1550px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 5.5vw, 88px);
+  margin: 0 auto;
+}
+
+.gq-form-layout-success {
+  max-width: 900px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* =========================================
+   FORM INTRODUCTION
+   ========================================= */
+
+.gq-form-intro {
+  position: sticky;
+  top: clamp(96px, 12vh, 112px);
+  align-self: start;
+  max-width: 620px;
+  margin: 22px 0 0;
+  text-align: left;
+}
+
+.gq-form-intro .gq-section-eyebrow {
+  display: inline-block;
+  margin: 0 0 22px;
+  color: #285cff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+}
+
+.gq-form-intro h2 {
+  margin: 0;
+  color: #10244a;
+  font-size:60px;
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -3px;
+}
+
+.gq-form-intro h2 span {
+  color: var(--gq-blue);
+}
+
+.gq-form-intro p {
+  max-width: 590px;
+  margin: 24px 0 0;
+  color: #657b9f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   FORM CARD
+   ========================================= */
+
+.gq-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #d9e5fb;
+  border-radius: 30px;
+  box-shadow: 0 25px 65px -35px
+    rgba(27, 68, 139, 0.28);
+  animation: gq-enter 0.55s ease both;
+}
+
+/* =========================================
+   CARD HEADER
+   ========================================= */
+
+.gq-card-header {
+  min-height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 34px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #173fa8 0%, #3479ec 100%);
+}
+
+.gq-card-header h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(25px, 2vw, 32px);
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.gq-card-header p {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / 90%);
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.5;
+}
+
+/* Free demo badge */
+
+.gq-free-badge {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0 24px;
+  color: #1748ad;
+  background: #ffffff;
+  border: 1px solid #dce7f7;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FORM BODY
+   ========================================= */
+
+.gq-card form {
+  width: 100%;
+  padding: 30px;
+}
+
+.gq-form-subtitle {
+  margin: 0 0 8px;
+  color: #10244a;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.gq-sub {
+  margin: 0 0 28px;
+  color: #657b9f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FORM GRID
+   ========================================= */
+
+.gq-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  grid-template-areas:
+    "name mobile"
+    "email email"
+    "college college"
+    "year mode"
+    "course course"
+    "demo demo";
+  column-gap: 20px;
+  row-gap: 0;
+}
+
+/* Form field positions */
+
+.gq-row .gq-field:nth-child(1) {
+  grid-area: name;
+}
+
+.gq-row .gq-field:nth-child(2) {
+  grid-area: mobile;
+}
+
+.gq-row .gq-field:nth-child(3) {
+  grid-area: email;
+}
+
+.gq-row .gq-field:nth-child(4) {
+  grid-area: college;
+}
+
+.gq-row .gq-field:nth-child(5) {
+  grid-area: year;
+}
+
+.gq-row .gq-field:nth-child(6) {
+  grid-area: mode;
+}
+
+.gq-row .gq-field:nth-child(7) {
+  grid-area: course;
+}
+
+.gq-row .gq-field:nth-child(8) {
+  grid-area: demo;
+}
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+
+.gq-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.gq-field label {
+  display: block;
+  color: #203f6b;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.gq-field label em {
+  color: var(--gq-red);
+  font-style: normal;
+}

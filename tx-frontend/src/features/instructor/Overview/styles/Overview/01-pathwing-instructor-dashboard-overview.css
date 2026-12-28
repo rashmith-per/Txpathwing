@@ -1,0 +1,279 @@
+/* =========================================================
+   PATHWING INSTRUCTOR DASHBOARD - OVERVIEW STYLING (BLUE & WHITE THEME)
+   Aesthetic: Crisp White Surfaces, Soft Slate Canvas,
+   Royal Electric Blue & Cobalt Accents, Modern Typography
+   ========================================================= */
+
+.instructor-app-shell .overview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* =========================================================
+   OVERVIEW HERO BANNER (CLEAN BLUE & WHITE GRADIENT)
+   ========================================================= */
+.instructor-app-shell .overview-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+  padding: 26px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.instructor-app-shell .overview-hero::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: 15%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.instructor-app-shell .overview-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.instructor-app-shell .breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #64748b;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.instructor-app-shell .breadcrumb-nav .separator {
+  color: #cbd5e1;
+}
+
+.instructor-app-shell .breadcrumb-nav .current {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.instructor-app-shell .overview-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.6px;
+}
+
+.instructor-app-shell .instructor-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+  flex-wrap: wrap;
+}
+
+.instructor-app-shell .meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.instructor-app-shell .meta-pill.verified {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.instructor-app-shell .meta-pill.highlight {
+  background: #fffbeb;
+  color: #d97706;
+  border-color: #fde68a;
+}
+
+.instructor-app-shell .overview-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.instructor-app-shell .overview-subtitle strong {
+  color: #0f172a;
+}
+
+/* AI Builder Hero CTA Button */
+.instructor-app-shell .btn-ai-builder-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+.instructor-app-shell .btn-ai-builder-hero:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+}
+
+/* =========================================================
+   5 BENTO KPI METRIC CARDS (CLEAN WHITE CARDS WITH CRISP ACCENTS)
+   ========================================================= */
+.instructor-app-shell .kpi-grid-container {
+  width: 100%;
+}
+
+.instructor-app-shell .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.instructor-app-shell .inst-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.02);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.instructor-app-shell .inst-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  border-top-color: #1d4ed8;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+/* ALL KPI Cards Built From Active Learners Blueprint */
+.instructor-app-shell .inst-kpi-card.kpi-active-learners,
+.instructor-app-shell .inst-kpi-card.kpi-completion-rate,
+.instructor-app-shell .inst-kpi-card.kpi-average-rating,
+.instructor-app-shell .inst-kpi-card.kpi-net-earnings,
+.instructor-app-shell .inst-kpi-card.kpi-open-questions {
+  border-top: 3px solid #2563eb;
+}
+
+.instructor-app-shell .inst-kpi-card .inst-kpi-icon-wrap,
+.instructor-app-shell .inst-kpi-card.kpi-active-learners .inst-kpi-icon-wrap,
+.instructor-app-shell .inst-kpi-card.kpi-completion-rate .inst-kpi-icon-wrap,
+.instructor-app-shell .inst-kpi-card.kpi-average-rating .inst-kpi-icon-wrap,
+.instructor-app-shell .inst-kpi-card.kpi-net-earnings .inst-kpi-icon-wrap,
+.instructor-app-shell .inst-kpi-card.kpi-open-questions .inst-kpi-icon-wrap {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+}
+
+.instructor-app-shell .inst-kpi-card:hover .inst-kpi-icon-wrap {
+  transform: scale(1.08);
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.instructor-app-shell .inst-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.instructor-app-shell .inst-kpi-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #64748b;
+  text-transform: uppercase;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.instructor-app-shell .inst-kpi-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.instructor-app-shell .inst-kpi-card:hover .inst-kpi-icon-wrap {
+  transform: scale(1.08);
+}
+
+.instructor-app-shell .inst-kpi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.instructor-app-shell .inst-kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.instructor-app-shell .inst-kpi-sub {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.instructor-app-shell .inst-kpi-foot-row {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.instructor-app-shell .inst-kpi-foot {
+  font-size: 11.5px;
+  font-weight: 700;
+  display: block;
+}
+
+.instructor-app-shell .inst-kpi-foot.positive {
+  color: #16a34a;
+}
+
+.instructor-app-shell .inst-kpi-foot.warning {
+  color: #d97706;
+}

@@ -1,0 +1,315 @@
+/* =========================================
+   Programs Showcase — Main Section
+   ========================================= */
+
+.pt-showcase {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 40px 30px 15px;
+  background: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+
+
+/* =========================================
+   Container
+   ========================================= */
+
+.pt-showcase-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Header
+   ========================================= */
+
+.pt-showcase-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.pt-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-bottom: 22px;
+  color: #50658b;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.pt-tagline-dot {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.pt-showcase-title {
+  margin: 0;
+  color: #10234b;
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.pt-showcase-title span {
+  background: linear-gradient(90deg, #087df5, #315de9, #7139df);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pt-showcase-subtitle {
+  margin: 16px auto 0;
+  max-width: 600px;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Showcase Body — 3 Column Layout
+   ========================================= */
+
+.pt-showcase-body {
+  display: grid;
+  grid-template-columns: 210px 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  min-height: 320px;
+}
+
+/* =========================================
+   Left: Indicators
+   ========================================= */
+
+.pt-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pt-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pt-indicator:hover {
+  background: #f0f4ff;
+}
+
+.pt-indicator--active {
+  background: #f0f6ff;
+}
+
+.pt-indicator-num {
+  font-family: "Inter", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #cbd5e1;
+  min-width: 24px;
+  transition: color 0.3s ease;
+}
+
+.pt-indicator--active .pt-indicator-num {
+  color: #2563eb;
+}
+
+.pt-indicator-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+  transition: color 0.3s ease;
+}
+
+.pt-indicator--active .pt-indicator-label {
+  color: #1e293b;
+}
+
+/* Progress bar under active indicator */
+.pt-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pt-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb, #7139df);
+  border-radius: 2px;
+}
+
+.pt-progress-bar--running {
+  animation: pt-fill 2.5s linear forwards;
+}
+
+.pt-progress-bar--paused {
+  animation: pt-fill 2.5s linear forwards;
+  animation-play-state: paused;
+}
+
+@keyframes pt-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   Center: Text Content
+   ========================================= */
+
+.pt-text-area {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.pt-text-content {
+  width: 100%;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pt-text-content--enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pt-text-content--exit {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.pt-number {
+  display: block;
+  font-family: "Inter", monospace;
+  font-size: 42px;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -2px;
+}
+
+.pt-category {
+  display: inline-block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.pt-program-title {
+  margin: 0 0 14px;
+  color: #0f2b5b;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pt-program-desc {
+  margin: 0 0 20px;
+  color: #3b4c6b;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.pt-program-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pt-duration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #2563eb;
+  border: none;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.pt-clock-svg {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.pt-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: transparent;
+  border: 2px solid #2563eb;
+  border-radius: 50px;
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.pt-explore-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.pt-arrow-svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: transform 0.3s ease;
+}
+
+.pt-explore-btn:hover .pt-arrow-svg {
+  transform: translateX(4px);
+}

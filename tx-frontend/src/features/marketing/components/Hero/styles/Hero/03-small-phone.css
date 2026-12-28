@@ -1,0 +1,115 @@
+/* =========================================
+   SMALL PHONE
+========================================= */
+
+@media (max-width: 400px) {
+  .hero-section {
+    padding:
+      20px 0 30px;
+  }
+
+  .hero-container {
+    width: calc(100% - 20px);
+  }
+
+  .hero-eyebrow {
+    font-size: 6.5px;
+
+    letter-spacing: 0.9px;
+
+    gap: 3px;
+
+    margin-bottom: 13px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+
+    line-height: 1.04;
+
+    letter-spacing: -1.4px;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-top:
+      17px !important;
+
+    font-size: 12.5px;
+
+    line-height: 1.58;
+  }
+
+  .hero-actions {
+    margin-top:
+      18px !important;
+
+    gap: 8px;
+  }
+
+  .hero-button {
+    min-height: 46px;
+
+    font-size: 11.5px;
+
+    border-radius: 7px;
+  }
+
+}
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media (max-width: 340px) {
+  .hero-section {
+    padding:
+      18px 0 26px;
+  }
+
+  .hero-container {
+    width: calc(100% - 16px);
+  }
+
+  .hero-eyebrow {
+    font-size: 6px;
+
+    letter-spacing: 0.7px;
+
+    gap: 2px;
+  }
+
+  .hero-title {
+    font-size: 27px;
+
+    line-height: 1.04;
+
+    letter-spacing: -1.1px;
+    text-align: center;
+  }
+
+  .hero-description {
+    font-size: 11.5px;
+
+    line-height: 1.55;
+  }
+
+  .hero-button {
+    min-height: 43px;
+
+    font-size: 10.5px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-button,
+  .hero-button-arrow {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,10 @@
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .notif-dropdown,
+  .notif-bell-btn,
+  .notif-badge-ping,
+  .notif-mark-single-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

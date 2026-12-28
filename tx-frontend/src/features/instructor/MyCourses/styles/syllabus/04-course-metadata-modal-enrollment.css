@@ -1,0 +1,135 @@
+/* Course Metadata Modal & Enrollment Retention Archive Box */
+.inst-course-modal-card {
+  max-width: 660px;
+}
+
+.inst-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.inst-delete-icon-wrap.archive-tone {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #d97706;
+}
+
+.inst-archive-retention-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: left;
+  margin: 10px 0 18px;
+  font-size: 12.5px;
+  color: #1e3a8a;
+  line-height: 1.5;
+}
+
+.inst-archive-retention-box p {
+  margin: 4px 0 0;
+}
+
+.inst-btn-archive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #d97706;
+  border: 1px solid #d97706;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.inst-btn-archive:hover:not(:disabled) {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.inst-btn-archive:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .inst-form-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inst-module-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .inst-module-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* =========================================================
+   SYLLABUS SECTION BAR & COLLAPSIBLE MODULE ENHANCEMENTS
+   ========================================================= */
+
+.inst-syllabus-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.inst-syllabus-section-bar .inst-syllabus-section-lbl {
+  margin: 0;
+}
+
+.inst-syllabus-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inst-module-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.inst-syllabus-module-card.is-collapsed .inst-module-header {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.inst-syllabus-topic-item {
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .inst-syllabus-topic-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inst-topic-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+  }
+}

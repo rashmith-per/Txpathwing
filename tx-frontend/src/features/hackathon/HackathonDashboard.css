@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/HackathonDashboard/01-hackathon-dashboard-light-theme.css";
+@import "./styles/HackathonDashboard/02-main-content.css";
+@import "./styles/HackathonDashboard/03-mobile.css";

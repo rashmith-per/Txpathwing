@@ -1,0 +1,285 @@
+/* Document Pills */
+.doc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.doc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  background: #f3f6fc;
+  border: 1px solid #dbe3f0;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #283852
+}
+
+/* Syllabus & Curriculum */
+.syllabus-list {
+  display: grid;
+  gap: 6px
+}
+
+.syllabus-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #f8faff;
+  border: 1px solid #e6ecf5;
+  border-radius: 7px;
+  font-size: 12px
+}
+
+.syllabus-idx {
+  font: 10px "IBM Plex Mono", monospace;
+  background: #e2e9f6;
+  color: #33486b;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: 700
+}
+
+/* Form Controls & Textarea */
+.form-textarea {
+  width: 100%;
+  border: 1px solid #d4deed;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  color: #1f2e46;
+  resize: vertical;
+  background: #fff;
+  outline: 0
+}
+
+.form-textarea:focus {
+  border-color: #365ce0
+}
+
+.span-full {
+  grid-column: 1/-1
+}
+
+/* Role Management */
+.role-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+/* Plans Grid */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px
+}
+
+.plan-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px
+}
+
+.plan-name {
+  font: 10px "IBM Plex Mono", monospace;
+  letter-spacing: 1px;
+  color: #6f7f98;
+  text-transform: uppercase
+}
+
+.plan-price {
+  font-size: 22px;
+  color: #101d34;
+  display: block;
+  margin: 4px 0
+}
+
+.plan-price small {
+  font-size: 11px;
+  color: #78869e;
+  font-weight: 400
+}
+
+.plan-seats {
+  font-size: 11px;
+  color: #2b50d8;
+  font-weight: 600
+}
+
+.plan-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #3b4c67
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px
+}
+
+/* Tabs */
+.tab-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap
+}
+
+.tab-btn {
+  border: 0;
+  background: transparent;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #61728e;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer
+}
+
+.tab-btn:hover {
+  background: #f1f4fb;
+  color: #1a2842
+}
+
+.tab-btn.active {
+  background: #e8efff;
+  color: #214bd1;
+  font-weight: 700
+}
+
+/* Roles & Permissions Matrix */
+.roles-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px
+}
+
+.role-nav-cards {
+  display: grid;
+  gap: 8px
+}
+
+.role-card-nav {
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease
+}
+
+.role-card-nav:hover {
+  border-color: #b9cbe7
+}
+
+.role-card-nav.active-role {
+  border-color: #3860e7;
+  box-shadow: 0 0 0 1px #3860e7;
+  background: #f9fbff
+}
+
+.role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px
+}
+
+.role-card-nav p {
+  margin: 0;
+  font-size: 11px;
+  color: #6e7f98;
+  line-height: 1.5
+}
+
+.matrix-list {
+  display: grid;
+  gap: 10px
+}
+
+.matrix-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8faff;
+  border: 1px solid #e2eaf5;
+  border-radius: 9px
+}
+
+.matrix-module {
+  flex: 0 0 180px
+}
+
+.matrix-checkboxes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.perm-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #334562;
+  cursor: pointer
+}
+
+.perm-toggle input {
+  cursor: pointer;
+  accent-color: #2850d9
+}
+
+/* Settings List */
+.settings-toggles-list {
+  display: grid;
+  gap: 12px
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8faff;
+  border: 1px solid #dce5f2;
+  border-radius: 9px;
+  cursor: pointer
+}
+
+.toggle-row strong {
+  font-size: 12.5px;
+  color: #13233e;
+  display: block
+}
+
+.toggle-row small {
+  font-size: 11px;
+  color: #74849e;
+  display: block;
+  margin-top: 3px
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #2850d9
+}

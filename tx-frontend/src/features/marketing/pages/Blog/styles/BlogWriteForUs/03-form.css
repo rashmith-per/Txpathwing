@@ -1,0 +1,298 @@
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.modal-content {
+  padding: 28px 30px 30px;
+}
+
+.contributor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 11px 12px;
+
+  border: 1px solid #d7e0ea;
+  border-radius: 8px;
+
+  background: #f8fafc;
+  color: #172033;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 5px;
+}
+
+.cancel-button,
+.submit-button,
+.success-button {
+  min-height: 40px;
+
+  padding: 0 17px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.cancel-button {
+  border: 1px solid #dbe3ec;
+  background: #ffffff;
+  color: #475569;
+}
+
+.cancel-button:hover {
+  background: #f8fafc;
+}
+
+.submit-button,
+.success-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 0;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.2);
+}
+
+.submit-button:hover,
+.success-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   SUCCESS
+   ========================================================= */
+
+.success-message {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 25px;
+}
+
+.success-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+
+  color: #059669;
+}
+
+.success-message h3 {
+  margin: 0 0 8px;
+
+  color: #111827;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.success-message p {
+  max-width: 470px;
+
+  margin: 0 0 20px;
+
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.success-message strong {
+  color: #334155;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .write-content {
+    width: 60%;
+    padding: 3.5rem 1.5rem 3.5rem 3rem;
+  }
+
+  .write-visual {
+    width: 40%;
+  }
+
+  .write-benefits {
+    gap: 14px;
+  }
+
+  .badge-top {
+    right: 20px;
+  }
+
+  .badge-bottom {
+    right: 30px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .write-section {
+    padding: 1.5rem 0 4rem;
+  }
+
+  .write-container {
+    width: min(100% - 28px, 680px);
+  }
+
+  .write-card {
+    flex-direction: column;
+  }
+
+  .write-content {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2.7rem 2rem 1.5rem;
+  }
+
+  .write-title {
+    font-size: 2.35rem;
+  }
+
+  .write-visual {
+    width: 100%;
+    min-height: 330px;
+  }
+
+  .visual-frame {
+    width: 85%;
+    height: 100%;
+  }
+
+  .write-image {
+    max-width: 400px;
+  }
+
+  .badge-top {
+    top: 30px;
+    right: 30px;
+  }
+
+  .badge-bottom {
+    right: 35px;
+    bottom: 30px;
+  }
+}

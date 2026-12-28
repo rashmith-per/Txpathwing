@@ -1,0 +1,4 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/CourseLearningDetails/01-courselearningdetails.css";
+@import "./styles/CourseLearningDetails/02-syllabus-section.css";
+@import "./styles/CourseLearningDetails/03-responsive-adjustments.css";

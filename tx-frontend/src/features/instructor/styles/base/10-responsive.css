@@ -1,0 +1,285 @@
+/* =========================================================
+   RESPONSIVE: MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .instructor-app-shell {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .instructor-topbar {
+    height: 60px;
+    min-height: 60px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .topbar-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-brand-name,
+  .brand-title-gradient {
+    font-size: 15px;
+  }
+
+  .topbar-brand-name .pro-badge {
+    display: none;
+  }
+
+  .topbar-link-btn {
+    display: none;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .topbar-user-pill {
+    max-width: 140px;
+  }
+
+  .topbar-user-email {
+    max-width: 85px;
+  }
+
+  .instructor-layout {
+    height: calc(100dvh - 60px);
+    min-height: 0;
+  }
+
+  .instructor-app-shell .sidebar,
+  .instructor-app-shell .inst-sidebar {
+    width: 270px;
+    min-width: 270px;
+    max-width: 270px;
+
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(304px, 86vw);
+    min-width: 0;
+    max-width: 86vw;
+    transform: translateX(-100%);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+
+    z-index: 1000;
+  }
+
+  .instructor-app-shell .sidebar.mobile-open,
+  .instructor-app-shell .inst-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Prevent collapsed state from shrinking the mobile drawer. */
+  .instructor-app-shell .sidebar.collapsed,
+  .instructor-app-shell .inst-sidebar.collapsed {
+    width: 270px;
+    min-width: 270px;
+    max-width: 270px;
+    padding: 16px 14px 20px;
+  }
+
+  .instructor-app-shell .sidebar.collapsed .nav-item,
+  .instructor-app-shell .inst-sidebar.collapsed .inst-nav-item {
+    justify-content: flex-start;
+    padding: 11px 14px;
+  }
+
+  .instructor-app-shell .sidebar.collapsed .nav-text,
+  .instructor-app-shell .inst-sidebar.collapsed .inst-nav-text {
+    display: block;
+  }
+
+  .instructor-app-shell .sidebar.collapsed .nav-counter,
+  .instructor-app-shell .inst-sidebar.collapsed .inst-nav-counter {
+    display: inline-flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(5px);
+
+    z-index: 999;
+  }
+
+  .instructor-main {
+    width: 100%;
+    padding: 18px 16px;
+  }
+
+  .module-title {
+    font-size: 22px;
+  }
+
+  .cohorts-grid,
+  .sessions-grid,
+  .reviews-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-full {
+    grid-column: auto;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+
+  .analytics-chart-card,
+  .funnel-card {
+    padding: 20px;
+  }
+
+  .ratings-hero-card {
+    padding: 22px;
+    gap: 22px;
+  }
+
+  .ratings-hero-score {
+    width: 100%;
+  }
+
+  .filter-bar-card {
+    align-items: stretch;
+  }
+
+  .search-input-box {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .instructor-topbar {
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .topbar-brand-link {
+    gap: 7px;
+  }
+
+  .topbar-brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar-brand-name,
+  .brand-title-gradient {
+    font-size: 13px;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .topbar-user-pill {
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .topbar-user-email {
+    display: none;
+  }
+
+  .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .instructor-main {
+    padding: 16px 12px;
+  }
+
+  .module-header-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .module-title {
+    font-size: 20px;
+  }
+
+  .module-sub {
+    font-size: 12px;
+  }
+
+  .btn-primary-gradient,
+  .btn-secondary {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .cohort-card,
+  .session-card,
+  .qna-thread-card,
+  .review-card-pro {
+    padding: 17px;
+  }
+
+  .cohort-stats-row {
+    gap: 10px;
+  }
+
+  .ratings-hero-card {
+    padding: 18px;
+  }
+
+  .huge-rating-num {
+    font-size: 44px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    padding: 20px !important;
+    max-height: calc(100dvh - 20px);
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .custom-bar-chart-container {
+    gap: 7px;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  .bar-track {
+    width: 22px;
+  }
+
+  .bar-label {
+    font-size: 9px;
+  }
+
+  .bar-sub {
+    font-size: 8px;
+  }
+}

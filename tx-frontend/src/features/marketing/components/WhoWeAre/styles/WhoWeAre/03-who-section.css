@@ -1,0 +1,106 @@
+@media (max-width: 600px) {
+    .who-section {
+        padding: 35px 0 40px;
+    }
+
+    .who-container {
+        width: 90%;
+        gap: 35px;
+    }
+
+    .who-content h1 {
+        font-size: clamp(28px, 6vw, 35px);
+        letter-spacing: -1px;
+    }
+
+    .who-description {
+        font-size: 14px;
+    }
+
+    .who-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .who-solution-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pathwing-visual {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 280px;
+        order: 0;
+    }
+
+    .organization,
+    .learner {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .solution-card {
+        min-height: 320px;
+    }
+
+    .offerings-section {
+        padding-bottom: 30px;
+    }
+
+    .offerings-container {
+        width: 90%;
+    }
+
+    .offerings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offerings-intro h2 {
+        font-size: 27px;
+    }
+
+    .offering-card {
+        min-height: 200px;
+    }
+}
+
+@media (max-width: 400px) {
+    .who-content h1 {
+        font-size: 28px;
+    }
+
+    .orbit-system {
+        transform: scale(.9);
+    }
+
+    .pathwing-visual {
+        min-height: 260px;
+    }
+
+    .solution-card-content {
+        padding: 18px 16px 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .who-content h1 {
+        font-size: 25px;
+    }
+
+    .orbit-system {
+        transform: scale(.8);
+    }
+
+    .pathwing-visual {
+        min-height: 230px;
+    }
+
+    .solution-heading h3 {
+        font-size: 15px;
+    }
+}

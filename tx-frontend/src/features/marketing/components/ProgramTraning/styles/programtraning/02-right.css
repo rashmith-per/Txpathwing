@@ -1,0 +1,296 @@
+/* =========================================
+   Right: Image Area - Premium Spotlight Stage
+   ========================================= */
+
+.pt-image-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.pt-spotlight-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-width: 460px;
+}
+
+.pt-spotlight-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 2.5px solid #2563eb;
+  box-shadow: none;
+  transform: translateZ(0);
+}
+
+.pt-spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateZ(0);
+  will-change: opacity, transform, filter;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pt-spotlight-img--enter {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.pt-spotlight-img--exit {
+  opacity: 0;
+  transform: scale(1.08);
+  filter: blur(4px);
+}
+
+.pt-spotlight-frame:hover .pt-spotlight-img--enter {
+  transform: scale(1.04);
+}
+
+/* Gradient Shimmer Overlay */
+.pt-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0) 35%, rgba(15, 23, 42, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* Floating Glass Chips Overlay */
+.pt-glass-chips {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.pt-glass-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pt-glass-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pt-glass-chip--active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+.pt-chip-num {
+  font-family: "Inter", monospace;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pt-chip-name {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .pt-glass-chip--active .pt-chip-name {
+    display: inline;
+  }
+}
+
+/* Bottom Category Badge */
+.pt-spotlight-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pt-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 8px #60a5fa;
+}
+
+/* =========================================
+   Mobile Dots (hidden on desktop)
+   ========================================= */
+
+.pt-dots {
+  display: none;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.pt-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.pt-dot--active {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: scale(1.2);
+}
+
+.pt-dot:hover {
+  border-color: #2563eb;
+}
+
+/* =========================================
+   Responsive: Tablet (≤ 1024px)
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .pt-showcase {
+    padding: 60px 24px 70px;
+  }
+
+  .pt-showcase-body {
+    grid-template-columns: 160px 1fr 1fr;
+    gap: 28px;
+    min-height: 380px;
+  }
+
+  .pt-indicator-label {
+    display: none;
+  }
+
+  .pt-indicator {
+    justify-content: center;
+    padding: 12px 14px;
+  }
+
+  .pt-indicator-num {
+    min-width: auto;
+  }
+
+  .pt-number {
+    font-size: 40px;
+  }
+
+  .pt-program-title {
+    font-size: 28px;
+  }
+
+  .pt-program-desc {
+    font-size: 15px;
+  }
+
+  .pt-image-wrapper {
+    border-radius: 20px;
+  }
+}
+
+/* =========================================
+   Responsive: Small Tablet (≤ 768px)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .pt-showcase {
+    padding: 50px 20px 60px;
+  }
+
+  .pt-showcase-header {
+    margin-bottom: 40px;
+  }
+
+  .pt-showcase-subtitle {
+    font-size: 15px;
+  }
+
+  .pt-showcase-subtitle br {
+    display: none;
+  }
+
+  .pt-showcase-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: auto;
+  }
+
+  /* Hide side indicators on mobile */
+  .pt-indicators {
+    display: none;
+  }
+
+  /* Show dots on mobile */
+  .pt-dots {
+    display: flex;
+  }
+
+  .pt-text-area {
+    min-height: auto;
+    order: 1;
+  }
+
+  .pt-image-area {
+    order: 2;
+  }
+
+  .pt-number {
+    font-size: 36px;
+  }
+
+  .pt-program-title {
+    font-size: 26px;
+  }
+
+  .pt-program-desc {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .pt-image-wrapper {
+    border-radius: 18px;
+    aspect-ratio: 16 / 10;
+  }
+}

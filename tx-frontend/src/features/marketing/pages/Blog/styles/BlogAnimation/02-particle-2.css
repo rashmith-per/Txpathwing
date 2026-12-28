@@ -1,0 +1,275 @@
+/* Particle 2 */
+
+.particle-two {
+  --particle-radius: clamp(
+    64px,
+    13vw,
+    112px
+  );
+
+  animation-name: particleOrbitCounter;
+
+  animation-duration: 23s;
+}
+
+
+/* Particle 3 */
+
+.particle-three {
+  --particle-radius: clamp(
+    82px,
+    17vw,
+    146px
+  );
+
+  animation-duration: 27s;
+
+  animation-delay: -8s;
+}
+
+
+/* Particle 4 */
+
+.particle-four {
+  --particle-radius: clamp(
+    101px,
+    21vw,
+    178px
+  );
+
+  animation-name: particleOrbitCounter;
+
+  animation-duration: 31s;
+
+  animation-delay: -15s;
+}
+
+
+/* Particle 5 */
+
+.particle-five {
+  --particle-radius: clamp(
+    58px,
+    12vw,
+    102px
+  );
+
+  animation-duration: 21s;
+
+  animation-delay: -11s;
+}
+
+
+/* Particle 6 */
+
+.particle-six {
+  --particle-radius: clamp(
+    119px,
+    25vw,
+    212px
+  );
+
+  animation-name: particleOrbitCounter;
+
+  animation-duration: 35s;
+
+  animation-delay: -24s;
+}
+
+
+/* =========================================================
+   CENTER CORE
+   ========================================================= */
+
+.hero-orbit-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 29%;
+  height: 29%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 6;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px solid rgba(147, 197, 253, 0.42);
+
+  border-radius: 50%;
+
+  background:#ffffff;
+    
+
+  box-shadow:
+    0 0 70px rgba(37, 99, 235, 0.28),
+    inset 0 0 30px rgba(124, 58, 237, 0.15);
+
+  animation:
+    corePulse 6s ease-in-out infinite;
+}
+
+
+.hero-orbit-center img {
+  width: 47%;
+  height: 25%;
+
+  object-fit: contain;
+
+  border-radius: 0;
+
+  filter: none;
+}
+
+
+.hero-orbit-center span {
+  margin-top: 0.5rem;
+
+  color:rgba(7, 21, 53, 0.88);
+
+  font-size: 0.83rem;
+
+  font-weight: 800;
+}
+
+
+.hero-orbit-center small {
+  margin-top: 0.1rem;
+
+  color: #8fa4c6;
+
+  font-size: 0.56rem;
+}
+
+
+/* =========================================================
+   COURSE ORBIT LINK
+   ========================================================= */
+
+.hero-orbit-link {
+  --card-orbit-radius:
+    clamp(190px, 22vw, 250px);
+
+  --card-orbit-angle: 0deg;
+
+  --card-orbit-duration: 42s;
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  z-index: 5;
+
+  width: 0;
+  height: 0;
+
+  animation:
+    courseOrbit
+    var(--card-orbit-duration)
+    linear
+    infinite;
+
+  animation-delay:
+    var(--card-orbit-delay, 0s);
+
+  will-change: transform;
+}
+
+
+/* =========================================================
+   COURSE CARD
+   ========================================================= */
+
+.hero-orbit-link .hero-orbit-card {
+  position: relative;
+
+  inset: auto;
+
+  transform:
+    translate(-50%, -50%);
+
+  animation:
+    courseCardCounterRotate
+    var(--card-orbit-duration)
+    linear
+    infinite;
+
+  animation-delay:
+    var(--card-orbit-delay, 0s);
+}
+
+
+/* =========================================================
+   COURSE CARD DESIGN
+   ========================================================= */
+
+.hero-orbit-card {
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+  width: 7.5rem;
+
+  min-height: 2.9rem;
+
+  padding: 0.5rem 0.55rem;
+
+  border:
+    1px solid rgba(59, 130, 246, 0.34);
+
+  border-radius: 0.85rem;
+
+  background: #ffffff;
+
+  backdrop-filter: blur(14px);
+
+  color:  rgba(5, 18, 51, 0.78);;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  animation:
+    cardFloat 6s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.hero-orbit-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 1.8rem;
+  height: 1.8rem;
+
+  flex: 0 0 1.8rem;
+
+  border-radius: 0.6rem;
+
+  color: black;
+
+  background:
+    rgba(37, 99, 235, 0.18);
+}

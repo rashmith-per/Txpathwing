@@ -1,0 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap");
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Header/01-header.css";
+@import "./styles/Header/02-hamburger.css";

@@ -1,0 +1,6 @@
+/* Split by section; the order of these imports is the cascade order. */
+@import "./styles/Batches/01-batches-cohorts-management-styling.css";
+@import "./styles/Batches/02-category-filter-tabs-bar.css";
+@import "./styles/Batches/03-divider.css";
+@import "./styles/Batches/04-schedule-and-dates-details.css";
+@import "./styles/Batches/05-exact-modal-styling-matching.css";
