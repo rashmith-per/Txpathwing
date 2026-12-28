@@ -1,5 +1,6 @@
 import React from "react";
 import { Check, Send, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../../shared/fieldRules";
 
 export function BlogContributorModal({
   formData,
@@ -68,7 +69,7 @@ export function BlogContributorModal({
                     value={formData.name}
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
-                    }
+                    } {...FIELD_RULES.personName}
                   />
                 </div>
 
@@ -81,7 +82,7 @@ export function BlogContributorModal({
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
-                    }
+                    } {...FIELD_RULES.email}
                   />
                 </div>
               </div>
@@ -142,7 +143,7 @@ export function BlogContributorModal({
                   value={formData.pitch}
                   onChange={(e) =>
                     setFormData({ ...formData, pitch: e.target.value })
-                  }
+                  } minLength={20}
                 />
               </div>
 

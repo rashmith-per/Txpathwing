@@ -1,5 +1,6 @@
 import React from "react";
 import { AlertCircle, ChevronDown, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function CreateBatchModal({
   isOpen,
@@ -71,7 +72,7 @@ export function CreateBatchModal({
               value={newBatchName}
               onChange={(e) => setNewBatchName(e.target.value)}
               autoFocus
-              required
+              required {...FIELD_RULES.title}
             />
           </div>
 
@@ -102,7 +103,7 @@ export function CreateBatchModal({
               className="cohort-form-input"
               placeholder="Mon, Wed, Fri · 6:00 PM – 8:00 PM"
               value={newSchedule}
-              onChange={(e) => setNewSchedule(e.target.value)}
+              onChange={(e) => setNewSchedule(e.target.value)} {...FIELD_RULES.schedule}
             />
           </div>
 

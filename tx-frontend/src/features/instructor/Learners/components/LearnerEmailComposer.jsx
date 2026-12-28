@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { initials, TEMPLATES, Icon, useLockScroll } from "../learnersConstants.jsx";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 export function LearnerEmailComposer({ learner, batch, mode = "email", onClose }) {
   const isMsg = mode === "message";
@@ -16,7 +17,8 @@ export function LearnerEmailComposer({ learner, batch, mode = "email", onClose }
     return () => window.removeEventListener("keydown", h);
   });
 
-  const send = () => {
+  const send = (e) => {
+    if (!fieldsAreValid(e.currentTarget.closest(".lx-overlay"))) return;
     if (!body.trim() || !subject.trim()) return;
     setStage("sending");
     setTimeout(() => setStage("sent"), 1400);
@@ -50,7 +52,7 @@ export function LearnerEmailComposer({ learner, batch, mode = "email", onClose }
                 <span className="lx-chip"><b>{initials(learner.name)}</b>{learner.name}<small>{learner.email}</small></span>
               </div>
               {!isMsg && <div className="lx-row"><label htmlFor="sub">Subject</label>
-                <input id="sub" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" />
+                <input id="sub" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" {...FIELD_RULES.title} />
               </div>}
               <div className="lx-tpl">
                 <span>Quick templates</span>

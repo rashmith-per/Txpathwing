@@ -49,6 +49,8 @@ export function validateRegistrationForm({
     errors.username = "Username is required.";
   } else if (username.trim().length < 2) {
     errors.username = "Username must be at least 2 characters.";
+  } else if (!/\p{L}/u.test(username)) {
+    errors.username = "Username must include letters.";
   }
 
   // Entity Name (Institution / Organization / Company)

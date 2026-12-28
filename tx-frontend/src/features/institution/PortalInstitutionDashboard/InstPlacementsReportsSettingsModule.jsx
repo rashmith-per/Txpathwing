@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Briefcase, FileText, Settings, Award, CheckCircle2, Building2 } from "lucide-react";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export default function InstPlacementsReportsSettingsModule({
   mode = "placements",
@@ -147,7 +148,7 @@ export default function InstPlacementsReportsSettingsModule({
                 type="text"
                 value={institutionName}
                 onChange={(e) => setInstitutionName(e.target.value)}
-                required
+                required {...FIELD_RULES.orgName}
               />
             </div>
             <div className="settings-field">

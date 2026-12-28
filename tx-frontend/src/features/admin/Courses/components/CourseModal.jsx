@@ -1,5 +1,6 @@
 import React from "react";
 import { Plus, Pencil, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) {
   function handleChange(field, value) {
@@ -38,7 +39,7 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   required
                   placeholder="e.g. Advanced Java Bootcamp"
                   value={formData.title}
-                  onChange={e => handleChange("title", e.target.value)}
+                  onChange={e => handleChange("title", e.target.value)} {...FIELD_RULES.title}
                 />
               </div>
 
@@ -49,7 +50,7 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   required
                   placeholder="e.g. Dr. R. Sharma"
                   value={formData.instructor}
-                  onChange={e => handleChange("instructor", e.target.value)}
+                  onChange={e => handleChange("instructor", e.target.value)} {...FIELD_RULES.personName}
                 />
               </div>
 
@@ -60,7 +61,7 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   required
                   placeholder="e.g. Tech Academy"
                   value={formData.organization}
-                  onChange={e => handleChange("organization", e.target.value)}
+                  onChange={e => handleChange("organization", e.target.value)} {...FIELD_RULES.orgName}
                 />
               </div>
 
@@ -98,7 +99,7 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   type="text"
                   placeholder="e.g. 12 Weeks"
                   value={formData.duration}
-                  onChange={e => handleChange("duration", e.target.value)}
+                  onChange={e => handleChange("duration", e.target.value)} {...FIELD_RULES.duration}
                 />
               </div>
 
@@ -144,7 +145,7 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   type="text"
                   placeholder="e.g. ₹4,999"
                   value={formData.price}
-                  onChange={e => handleChange("price", e.target.value)}
+                  onChange={e => handleChange("price", e.target.value)} {...FIELD_RULES.price}
                 />
               </div>
 

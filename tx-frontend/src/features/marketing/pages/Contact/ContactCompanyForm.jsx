@@ -1,5 +1,6 @@
 import React from "react";
 import "./ContactCompanyForm.css";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const CompanyForm = ({ onSuccess }) => {
   const handleSubmit = (event) => {
@@ -23,7 +24,7 @@ const CompanyForm = ({ onSuccess }) => {
             type="text"
             name="companyName"
             placeholder="Enter company name"
-            required
+            required {...FIELD_RULES.orgName}
           />
         </div>
 
@@ -35,7 +36,7 @@ const CompanyForm = ({ onSuccess }) => {
             type="text"
             name="contactPerson"
             placeholder="Enter contact person"
-            required
+            required {...FIELD_RULES.personName}
           />
         </div>
 
@@ -47,7 +48,7 @@ const CompanyForm = ({ onSuccess }) => {
             type="email"
             name="email"
             placeholder="Enter company email"
-            required
+            required {...FIELD_RULES.email}
           />
         </div>
 
@@ -59,7 +60,7 @@ const CompanyForm = ({ onSuccess }) => {
             type="tel"
             name="phone"
             placeholder="Enter phone number"
-            required
+            required {...FIELD_RULES.phone}
           />
         </div>
 
@@ -91,7 +92,7 @@ const CompanyForm = ({ onSuccess }) => {
             id="company-website"
             type="url"
             name="website"
-            placeholder="https://example.com"
+            placeholder="https://example.com" {...FIELD_RULES.url}
           />
         </div>
 
@@ -156,7 +157,7 @@ const CompanyForm = ({ onSuccess }) => {
             id="company-district"
             type="text"
             name="district"
-            placeholder="Enter district"
+            placeholder="Enter district" {...FIELD_RULES.place}
           />
         </div>
 
@@ -167,7 +168,7 @@ const CompanyForm = ({ onSuccess }) => {
             id="company-state"
             type="text"
             name="state"
-            placeholder="Enter state"
+            placeholder="Enter state" {...FIELD_RULES.place}
           />
         </div>
 

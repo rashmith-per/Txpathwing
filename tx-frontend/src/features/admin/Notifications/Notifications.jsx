@@ -7,6 +7,7 @@ import {
 import { Badge, getStatusTone } from "../common/Badge";
 import { Metric } from "../common/Metric";
 import { DetailField, InlineDetailView } from "../common/DetailSection";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export function Notifications({
   notifications,
@@ -78,7 +79,7 @@ export function Notifications({
                 value={broadcastTitle}
                 onChange={e => setBroadcastTitle(e.target.value)}
                 required
-                placeholder="e.g. Scheduled Infrastructure Maintenance"
+                placeholder="e.g. Scheduled Infrastructure Maintenance" {...FIELD_RULES.title}
               />
             </label>
             <label>

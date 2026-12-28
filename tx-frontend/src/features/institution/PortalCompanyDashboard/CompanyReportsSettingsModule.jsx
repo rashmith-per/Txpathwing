@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FileText, Settings, CheckCircle2, Building2 } from "lucide-react";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export default function CompanyReportsSettingsModule({
   mode = "reports",
@@ -80,7 +81,7 @@ export default function CompanyReportsSettingsModule({
                 type="text"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                required
+                required {...FIELD_RULES.orgName}
               />
             </div>
             <div className="settings-field">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X, CalendarPlus, CheckCircle2 } from "lucide-react";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 const emptyEvent = {
   title: "",
@@ -66,7 +67,7 @@ export default function AddEventModal({
                 placeholder="e.g. Mid-term Assessment Window"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                required
+                required {...FIELD_RULES.title}
               />
             </div>
 
@@ -115,7 +116,7 @@ export default function AddEventModal({
                   type="text"
                   placeholder="e.g. 09:00 – 17:00"
                   value={formData.time}
-                  onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                  onChange={(e) => setFormData({ ...formData, time: e.target.value })} {...FIELD_RULES.timeRange}
                 />
               </div>
 
@@ -137,7 +138,7 @@ export default function AddEventModal({
                   type="text"
                   placeholder="e.g. Career services"
                   value={formData.owner}
-                  onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
+                  onChange={(e) => setFormData({ ...formData, owner: e.target.value })} {...FIELD_RULES.orgName}
                 />
               </div>
 

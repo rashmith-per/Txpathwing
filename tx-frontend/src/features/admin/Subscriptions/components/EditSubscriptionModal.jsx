@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const PLANS = ["Basic", "Professional", "Enterprise LMS"];
 const STATUSES = ["Active", "Suspended", "Expired"];
@@ -63,7 +64,7 @@ export function EditSubscriptionModal({ tenant, onClose, onSave }) {
             type="text"
             value={form.contract}
             onChange={set("contract")}
-            placeholder="e.g. Jun 26 – May 27"
+            placeholder="e.g. Jun 26 – May 27" {...FIELD_RULES.contract}
           />
         </label>
 

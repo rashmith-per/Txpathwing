@@ -8,6 +8,7 @@ import {
   Icon
 } from "../liveSessionsData.js";
 import { SessionCard } from "./SessionCard.jsx";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 export const Field = ({ id, label, opt, err, children }) => (
   <div className="ls-field">
@@ -65,6 +66,7 @@ export function ScheduleSessionPage({ onBack, onSave, onDirty }) {
       er.time = "That time has already passed.";
     }
     setErr(er);
+    if (!fieldsAreValid(e.currentTarget)) return;
     if (Object.keys(er).length) return;
     setBusy(true);
     setTimeout(() => {
@@ -200,7 +202,7 @@ export function ScheduleSessionPage({ onBack, onSave, onDirty }) {
                 id="lk"
                 value={f.link}
                 onChange={(e) => set("link", e.target.value)}
-                placeholder="https://meet.example.com/your-room"
+                placeholder="https://meet.example.com/your-room" {...FIELD_RULES.url}
               />
             </div>
           </Field>

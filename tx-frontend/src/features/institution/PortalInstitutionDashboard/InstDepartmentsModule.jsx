@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Plus, Search, Layers, Users, GraduationCap, Building } from "lucide-react";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export default function InstDepartmentsModule({ search = "" }) {
   const [departments, setDepartments] = useState([
@@ -91,20 +92,20 @@ export default function InstDepartmentsModule({ search = "" }) {
                 type="text"
                 required
                 value={newDept.code}
-                onChange={(e) => setNewDept({ ...newDept, code: e.target.value })}
+                onChange={(e) => setNewDept({ ...newDept, code: e.target.value })} {...FIELD_RULES.code}
               />
               <label>Department Name</label>
               <input
                 type="text"
                 required
                 value={newDept.name}
-                onChange={(e) => setNewDept({ ...newDept, name: e.target.value })}
+                onChange={(e) => setNewDept({ ...newDept, name: e.target.value })} {...FIELD_RULES.orgName}
               />
               <label>HOD / Department Chair</label>
               <input
                 type="text"
                 value={newDept.hod}
-                onChange={(e) => setNewDept({ ...newDept, hod: e.target.value })}
+                onChange={(e) => setNewDept({ ...newDept, hod: e.target.value })} {...FIELD_RULES.personName}
               />
               <div className="modal-actions">
                 <button type="button" className="modal-cancel-btn" onClick={() => setShowAddModal(false)}>

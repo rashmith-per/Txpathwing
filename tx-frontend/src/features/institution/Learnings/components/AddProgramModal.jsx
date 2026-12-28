@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X, CheckCircle2, BookPlus } from "lucide-react";
 import { PROGRAM_CATEGORIES, DEPARTMENTS } from "../learningsData.js";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const generateInitialCode = () => `PRG-${Math.floor(100 + Math.random() * 900)}`;
 
@@ -86,7 +87,7 @@ export default function AddProgramModal({ isOpen, onClose, onSuccess, showMessag
                 placeholder="e.g. Full Stack Engineering"
                 value={formData.name}
                 onChange={(e) => handleChange("name", e.target.value)}
-                className={errors.name ? "field-error-input" : ""}
+                className={errors.name ? "field-error-input" : ""} {...FIELD_RULES.title}
               />
               {errors.name && <span className="field-error-msg">{errors.name}</span>}
             </div>
@@ -99,7 +100,7 @@ export default function AddProgramModal({ isOpen, onClose, onSuccess, showMessag
                   placeholder="e.g. FSE-2026"
                   value={formData.code}
                   onChange={(e) => handleChange("code", e.target.value.toUpperCase())}
-                  className={errors.code ? "field-error-input" : ""}
+                  className={errors.code ? "field-error-input" : ""} {...FIELD_RULES.code}
                 />
                 {errors.code && <span className="field-error-msg">{errors.code}</span>}
               </div>
@@ -133,7 +134,7 @@ export default function AddProgramModal({ isOpen, onClose, onSuccess, showMessag
                   type="text"
                   placeholder="e.g. 14 weeks"
                   value={formData.duration}
-                  onChange={(e) => handleChange("duration", e.target.value)}
+                  onChange={(e) => handleChange("duration", e.target.value)} {...FIELD_RULES.duration}
                 />
               </div>
             </div>
@@ -146,7 +147,7 @@ export default function AddProgramModal({ isOpen, onClose, onSuccess, showMessag
                   placeholder="e.g. Meera Krishnan"
                   value={formData.instructor}
                   onChange={(e) => handleChange("instructor", e.target.value)}
-                  className={errors.instructor ? "field-error-input" : ""}
+                  className={errors.instructor ? "field-error-input" : ""} {...FIELD_RULES.personName}
                 />
                 {errors.instructor && <span className="field-error-msg">{errors.instructor}</span>}
               </div>

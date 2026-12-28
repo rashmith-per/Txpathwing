@@ -60,6 +60,8 @@ export class LearnerModel {
         errors.fullName = "Full name is required";
       } else if (data.fullName.trim().length < 2) {
         errors.fullName = "Full name must be at least 2 characters";
+      } else if (!/\p{L}/u.test(data.fullName)) {
+        errors.fullName = "Full name must include letters";
       }
     }
 

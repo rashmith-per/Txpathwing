@@ -1,5 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function AssessmentModals({
   // Modal 1: Create Assessment
@@ -81,7 +82,7 @@ export function AssessmentModals({
                     value={assessmentTitleInput}
                     onChange={onTitleInputChange}
                     placeholder="e.g., Core Java Mid-Module Assessment"
-                    autoFocus
+                    autoFocus {...FIELD_RULES.title}
                   />
                   {createFormError && (
                     <span className="asmt-field-error" role="alert">

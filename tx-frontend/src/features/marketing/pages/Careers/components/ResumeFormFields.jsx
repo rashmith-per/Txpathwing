@@ -1,5 +1,6 @@
 import React from "react";
 import { Upload, FileText, Send } from "lucide-react";
+import { FIELD_RULES } from "../../../../../shared/fieldRules";
 
 export const ResumeFormFields = ({
   formData,
@@ -24,7 +25,7 @@ export const ResumeFormFields = ({
             placeholder="e.g. Rahul Sharma"
             value={formData.name}
             onChange={handleChange}
-            required
+            required {...FIELD_RULES.personName}
           />
         </div>
 
@@ -39,7 +40,7 @@ export const ResumeFormFields = ({
             placeholder="e.g. rahul@example.com"
             value={formData.email}
             onChange={handleChange}
-            required
+            required {...FIELD_RULES.email}
           />
         </div>
       </div>
@@ -56,7 +57,7 @@ export const ResumeFormFields = ({
             placeholder="+91 98765 43210"
             value={formData.phone}
             onChange={handleChange}
-            required
+            required {...FIELD_RULES.phone}
           />
         </div>
 
@@ -106,7 +107,7 @@ export const ResumeFormFields = ({
             name="appliedRole"
             value={formData.appliedRole}
             onChange={handleChange}
-            placeholder="e.g. Full Stack Developer"
+            placeholder="e.g. Full Stack Developer" {...FIELD_RULES.title}
           />
         </div>
       </div>
@@ -120,7 +121,7 @@ export const ResumeFormFields = ({
             name="linkedin"
             placeholder="https://linkedin.com/in/..."
             value={formData.linkedin}
-            onChange={handleChange}
+            onChange={handleChange} {...FIELD_RULES.linkedin}
           />
         </div>
 
@@ -132,7 +133,7 @@ export const ResumeFormFields = ({
             name="github"
             placeholder="https://github.com/..."
             value={formData.github}
-            onChange={handleChange}
+            onChange={handleChange} {...FIELD_RULES.github}
           />
         </div>
 
@@ -144,7 +145,7 @@ export const ResumeFormFields = ({
             name="portfolio"
             placeholder="https://yourportfolio.com"
             value={formData.portfolio}
-            onChange={handleChange}
+            onChange={handleChange} {...FIELD_RULES.url}
           />
         </div>
       </div>

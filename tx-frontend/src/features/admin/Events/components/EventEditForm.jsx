@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const MODE_OPTIONS = ["Online", "Onsite", "Hybrid"];
 const TYPE_OPTIONS = ["Hackathon", "Workshop", "Bootcamp", "Webinar"];
@@ -50,11 +51,11 @@ export function EventEditForm({ event, initial, onSave, onCancel }) {
 
       <label className="form-field span-full">
         Event title
-        <input value={form.title} onChange={set("title")} placeholder="e.g. AI Hackathon 2026" />
+        <input value={form.title} onChange={set("title")} placeholder="e.g. AI Hackathon 2026" {...FIELD_RULES.title} />
       </label>
       <label className="form-field">
         Host organization
-        <input value={form.organization} onChange={set("organization")} placeholder="e.g. Tech Academy" />
+        <input value={form.organization} onChange={set("organization")} placeholder="e.g. Tech Academy" {...FIELD_RULES.orgName} />
       </label>
       <label className="form-field">
         Venue / stream link
@@ -78,7 +79,7 @@ export function EventEditForm({ event, initial, onSave, onCancel }) {
       </label>
       <label className="form-field">
         Date & schedule
-        <input value={form.date} onChange={set("date")} placeholder="e.g. 25 Nov 2026, 10:00 AM" />
+        <input value={form.date} onChange={set("date")} placeholder="e.g. 25 Nov 2026, 10:00 AM" {...FIELD_RULES.dateText} />
       </label>
       <label className="form-field">
         Capacity

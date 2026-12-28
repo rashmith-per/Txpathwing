@@ -2,6 +2,7 @@ import React from "react";
 import { BookOpen, Calendar, Clock, Edit3, Trash2, Users, X } from "lucide-react";
 import { Badge } from "../../common/Badge";
 import { CATEGORY_META } from "../batchUtils.js";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 export function ManageBatchModal({
   selectedBatch,
@@ -194,7 +195,7 @@ export function ManageBatchModal({
                   value={editSchedule}
                   onChange={(e) => setEditSchedule(e.target.value)}
                   className="cohort-form-input"
-                  style={{ marginTop: "4px" }}
+                  style={{ marginTop: "4px" }} {...FIELD_RULES.schedule}
                 />
               </label>
 
@@ -202,7 +203,7 @@ export function ManageBatchModal({
                 type="button"
                 className="btn-modal-publish"
                 style={{ alignSelf: "flex-end", marginTop: "6px" }}
-                onClick={onSaveEdits}
+                onClick={(e) => fieldsAreValid(e.currentTarget.parentElement) && onSaveEdits(e)}
               >
                 Save Changes
               </button>

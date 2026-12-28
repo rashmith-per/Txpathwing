@@ -5,6 +5,7 @@ import {
   COURSE_LEVELS,
   COURSE_STATUSES
 } from "../../MyCourses/validation/courseValidation.js";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 export function CourseBuilderForm({
   topic,
@@ -44,7 +45,7 @@ export function CourseBuilderForm({
           type="text"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          placeholder="e.g. Full Stack Microservices with Spring Boot & Docker"
+          placeholder="e.g. Full Stack Microservices with Spring Boot & Docker" {...FIELD_RULES.title}
         />
       </div>
 
@@ -56,7 +57,7 @@ export function CourseBuilderForm({
             type="text"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="e.g. MICRO-ARCH"
+            placeholder="e.g. MICRO-ARCH" {...FIELD_RULES.code}
           />
         </div>
 
@@ -165,7 +166,7 @@ export function CourseBuilderForm({
         <button
           type="button"
           className="btn-generate-ai"
-          onClick={handleGenerate}
+          onClick={(e) => fieldsAreValid(e.currentTarget.closest(".builder-input-card")) && handleGenerate(e)}
           disabled={isGenerating || !topic.trim()}
         >
           {isGenerating ? (
@@ -188,7 +189,7 @@ export function CourseBuilderForm({
         <button
           type="button"
           className="btn-generate-ai"
-          onClick={generatedSyllabus ? openAddModule : handleInitializeManual}
+          onClick={(e) => fieldsAreValid(e.currentTarget.closest(".builder-input-card")) && (generatedSyllabus ? openAddModule : handleInitializeManual)(e)}
           disabled={!topic.trim()}
         >
           <FolderPlus size={16} />

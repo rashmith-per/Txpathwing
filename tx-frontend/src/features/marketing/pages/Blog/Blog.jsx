@@ -17,6 +17,7 @@ import BlogOverview from "./BlogOverview";
 import BlogStories from "./BlogStories";
 import BlogWriteForUs from "./BlogWriteForUs";
 import "./Blog.css";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -186,9 +187,9 @@ const Blog = () => {
                 <input
                   type="email"
                   placeholder="Enter your work email"
-                  className="blog-newsletter-input"
+                  className="blog-newsletter-input" {...FIELD_RULES.email} required
                 />
-                <button className="blog-newsletter-btn">Subscribe</button>
+                <button className="blog-newsletter-btn" onClick={(e) => fieldsAreValid(e.currentTarget.parentElement)}>Subscribe</button>
               </div>
             </div>
           </div>

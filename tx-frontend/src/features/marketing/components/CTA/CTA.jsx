@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./CTA.css";
 import txIcon from "../../../../../assets/logos/tx-icon.jpg";
+import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 const VALID_ID = "PW-2026-4F19-AK73";
 
@@ -9,7 +10,8 @@ export default function VerificationSection() {
   const [status, setStatus] = useState("verified"); // verified | invalid | idle
   const [showCert, setShowCert] = useState(false);
 
-  const handleVerify = () => {
+  const handleVerify = (e) => {
+    if (!fieldsAreValid(e.currentTarget.parentElement)) return;
     const val = inputId.trim().toUpperCase();
     if (!val) {
       setStatus("idle");
@@ -89,7 +91,7 @@ export default function VerificationSection() {
                 className="text-input"
                 value={inputId}
                 onChange={(e) => setInputId(e.target.value)}
-                placeholder="Enter certificate ID (e.g. PW-2026-4F19-AK73)"
+                placeholder="Enter certificate ID (e.g. PW-2026-4F19-AK73)" {...FIELD_RULES.certificateId}
               />
             </div>
             <button className="verify-btn mono-font" onClick={handleVerify}>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { UserPlus, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function AddUserForm({ tenants = [], onAdd, onClose }) {
   const [newName, setNewName] = useState("");
@@ -48,7 +49,7 @@ export function AddUserForm({ tenants = [], onAdd, onClose }) {
             value={newName}
             onChange={e => setNewName(e.target.value)}
             required
-            placeholder="e.g. Harini Krishnan"
+            placeholder="e.g. Harini Krishnan" {...FIELD_RULES.personName}
           />
         </label>
         <label>
@@ -58,7 +59,7 @@ export function AddUserForm({ tenants = [], onAdd, onClose }) {
             value={newEmail}
             onChange={e => setNewEmail(e.target.value)}
             required
-            placeholder="user@domain.com"
+            placeholder="user@domain.com" {...FIELD_RULES.email}
           />
         </label>
         <label>
@@ -85,7 +86,7 @@ export function AddUserForm({ tenants = [], onAdd, onClose }) {
           <input
             value={newPhone}
             onChange={e => setNewPhone(e.target.value)}
-            placeholder="+91 98765 00000"
+            placeholder="+91 98765 00000" {...FIELD_RULES.phone}
           />
         </label>
       </div>

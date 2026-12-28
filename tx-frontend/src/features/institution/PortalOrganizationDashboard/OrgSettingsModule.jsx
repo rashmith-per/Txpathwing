@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Settings, CheckCircle2 } from "lucide-react";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export default function OrgSettingsModule({ user }) {
   const [name, setName] = useState(user?.entityName || "Global Tech Foundation");
@@ -29,7 +30,7 @@ export default function OrgSettingsModule({ user }) {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              required
+              required {...FIELD_RULES.orgName}
             />
           </div>
           <div className="settings-field">
@@ -41,7 +42,7 @@ export default function OrgSettingsModule({ user }) {
             <input
               type="text"
               value={domain}
-              onChange={(e) => setDomain(e.target.value)}
+              onChange={(e) => setDomain(e.target.value)} {...FIELD_RULES.title}
             />
           </div>
           <div className="settings-field">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Bell, CheckCircle2, Save, User } from "lucide-react";
 import { ActionButton } from "../common/ActionButton.jsx";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export function Settings({ instructorProfile = {}, onUpdateProfile }) {
   const [name, setName] = useState(instructorProfile.name || "Dr. R. Ramana");
@@ -62,7 +63,7 @@ export function Settings({ instructorProfile = {}, onUpdateProfile }) {
                 type="text"
                 required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => setName(e.target.value)} {...FIELD_RULES.personName}
               />
             </label>
 
@@ -82,7 +83,7 @@ export function Settings({ instructorProfile = {}, onUpdateProfile }) {
                 type="text"
                 required
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => setTitle(e.target.value)} {...FIELD_RULES.title}
               />
             </label>
 
@@ -92,7 +93,7 @@ export function Settings({ instructorProfile = {}, onUpdateProfile }) {
                 type="text"
                 required
                 value={department}
-                onChange={(e) => setDepartment(e.target.value)}
+                onChange={(e) => setDepartment(e.target.value)} {...FIELD_RULES.orgName}
               />
             </label>
 
@@ -102,7 +103,7 @@ export function Settings({ instructorProfile = {}, onUpdateProfile }) {
                 type="text"
                 required
                 value={organization}
-                onChange={(e) => setOrganization(e.target.value)}
+                onChange={(e) => setOrganization(e.target.value)} {...FIELD_RULES.orgName}
               />
             </label>
           </div>

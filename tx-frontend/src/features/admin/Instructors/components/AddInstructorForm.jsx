@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function AddInstructorForm({ onAdd, onClose }) {
   const [name, setName] = useState("");
@@ -55,7 +56,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
             value={name}
             onChange={e => setName(e.target.value)}
             required
-            placeholder="e.g. Dr. A. Sharma"
+            placeholder="e.g. Dr. A. Sharma" {...FIELD_RULES.personName}
           />
         </label>
         <label>
@@ -65,7 +66,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
-            placeholder="faculty@academy.edu.in"
+            placeholder="faculty@academy.edu.in" {...FIELD_RULES.email}
           />
         </label>
         <label>
@@ -86,7 +87,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
             value={organization}
             onChange={e => setOrganization(e.target.value)}
             required
-            placeholder="e.g. Tech Academy or KITS Warangal"
+            placeholder="e.g. Tech Academy or KITS Warangal" {...FIELD_RULES.orgName}
           />
         </label>
         <label>
@@ -113,7 +114,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
           <input
             value={phone}
             onChange={e => setPhone(e.target.value)}
-            placeholder="+91 98450 12345"
+            placeholder="+91 98450 12345" {...FIELD_RULES.phone}
           />
         </label>
         <label>
@@ -121,7 +122,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
           <input
             value={city}
             onChange={e => setCity(e.target.value)}
-            placeholder="e.g. Hyderabad, Telangana"
+            placeholder="e.g. Hyderabad, Telangana" {...FIELD_RULES.place}
           />
         </label>
       </div>

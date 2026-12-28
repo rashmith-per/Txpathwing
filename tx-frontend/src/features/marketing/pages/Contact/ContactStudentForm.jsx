@@ -1,5 +1,6 @@
 import React from "react";
 import "./ContactStudentForm.css";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const StudentForm = ({ onSuccess }) => {
   const handleSubmit = (event) => {
@@ -22,7 +23,7 @@ const StudentForm = ({ onSuccess }) => {
           <input
             type="text"
             placeholder="Enter your full name"
-            required
+            required {...FIELD_RULES.personName}
           />
         </div>
 
@@ -31,7 +32,7 @@ const StudentForm = ({ onSuccess }) => {
           <input
             type="email"
             placeholder="Enter your email"
-            required
+            required {...FIELD_RULES.email}
           />
         </div>
 
@@ -40,7 +41,7 @@ const StudentForm = ({ onSuccess }) => {
           <input
             type="tel"
             placeholder="Enter your phone number"
-            required
+            required {...FIELD_RULES.phone}
           />
         </div>
 
@@ -77,7 +78,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Instution Name</label>
             <input
               type="text"
-              placeholder="Instution Name"
+              placeholder="Instution Name" {...FIELD_RULES.orgName}
             />
           </div>
 
@@ -85,7 +86,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Streem</label>
             <input
               type="text"
-              placeholder="Enter Your Streem"
+              placeholder="Enter Your Streem" {...FIELD_RULES.orgName}
             />
           </div>
 
@@ -93,7 +94,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Pass Out Year</label>
             <input
               type="text"
-              placeholder="Pass Out year"
+              placeholder="Pass Out year" {...FIELD_RULES.passOutYear}
             />
           </div>
 
@@ -101,7 +102,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>CGPA/Parsentage</label>
             <input
               type="text"
-              placeholder="CGPA/Parsentage"
+              placeholder="CGPA/Parsentage" {...FIELD_RULES.score}
             />
           </div>
 

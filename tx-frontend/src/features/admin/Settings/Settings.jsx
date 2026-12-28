@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Badge } from "../common/Badge";
 import { Metric } from "../common/Metric";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export function Settings({
   settings,
@@ -66,7 +67,7 @@ export function Settings({
                 <input
                   value={formData.platformName}
                   onChange={e => handleChange("platformName", e.target.value)}
-                  required
+                  required {...FIELD_RULES.orgName}
                 />
               </label>
               <label>
@@ -75,14 +76,14 @@ export function Settings({
                   type="email"
                   value={formData.supportEmail}
                   onChange={e => handleChange("supportEmail", e.target.value)}
-                  required
+                  required {...FIELD_RULES.email}
                 />
               </label>
               <label>
                 Support Phone Line
                 <input
                   value={formData.supportPhone}
-                  onChange={e => handleChange("supportPhone", e.target.value)}
+                  onChange={e => handleChange("supportPhone", e.target.value)} {...FIELD_RULES.phone}
                 />
               </label>
               <label>

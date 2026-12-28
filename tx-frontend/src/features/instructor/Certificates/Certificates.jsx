@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Award, ExternalLink, Search, Send, ShieldCheck, X } from "lucide-react";
 import { Badge } from "../common/Badge";
 import { ActionButton, IconButton } from "../common/ActionButton.jsx";
+import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export function Certificates({ certificates = [], onIssueCertificate }) {
   const [search, setSearch] = useState("");
@@ -167,7 +168,7 @@ export function Certificates({ certificates = [], onIssueCertificate }) {
                   required
                   placeholder="e.g. Meera Krishnan"
                   value={student}
-                  onChange={(e) => setStudent(e.target.value)}
+                  onChange={(e) => setStudent(e.target.value)} {...FIELD_RULES.personName}
                 />
               </label>
 

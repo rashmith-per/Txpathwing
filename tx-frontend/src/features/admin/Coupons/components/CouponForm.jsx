@@ -29,6 +29,7 @@ export function CouponForm({ existing, initial, onSave, onCancel }) {
     const code = f.code.trim().toUpperCase();
     const value = Number(f.value), limit = Number(f.limit);
     if (!code) return setErr("Enter a coupon code.");
+    if (!/^[A-Z0-9-]{2,20}$/.test(code)) return setErr("Use 2 to 20 letters, numbers or hyphens, e.g. NEWYEAR25.");
     if (existing.includes(code)) return setErr("That code already exists.");
     if (!(value > 0) || (f.type === "Percentage" && value > 100)) return setErr("Enter a valid discount value.");
     if (!f.date) return setErr("Choose a validity date.");

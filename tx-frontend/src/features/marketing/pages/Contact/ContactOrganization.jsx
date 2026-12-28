@@ -1,5 +1,6 @@
 import React from "react";
 import "./ContactOrganization.css";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const OrganizationForm = ({ onSuccess }) => {
   const handleSubmit = (event) => {
@@ -25,7 +26,7 @@ const OrganizationForm = ({ onSuccess }) => {
             type="text"
             name="organizationName"
             placeholder="Enter organization name"
-            required
+            required {...FIELD_RULES.orgName}
           />
         </div>
 
@@ -39,7 +40,7 @@ const OrganizationForm = ({ onSuccess }) => {
             type="text"
             name="contactPerson"
             placeholder="Enter contact person"
-            required
+            required {...FIELD_RULES.personName}
           />
         </div>
 
@@ -53,7 +54,7 @@ const OrganizationForm = ({ onSuccess }) => {
             type="email"
             name="email"
             placeholder="Enter organization email"
-            required
+            required {...FIELD_RULES.email}
           />
         </div>
 
@@ -67,7 +68,7 @@ const OrganizationForm = ({ onSuccess }) => {
             type="tel"
             name="phone"
             placeholder="Enter phone number"
-            required
+            required {...FIELD_RULES.phone}
           />
         </div>
 
@@ -106,7 +107,7 @@ const OrganizationForm = ({ onSuccess }) => {
             id="organization-website"
             type="url"
             name="website"
-            placeholder="https://example.com"
+            placeholder="https://example.com" {...FIELD_RULES.url}
           />
         </div>
 
@@ -193,7 +194,7 @@ const OrganizationForm = ({ onSuccess }) => {
             id="organization-district"
             type="text"
             name="district"
-            placeholder="Enter district"
+            placeholder="Enter district" {...FIELD_RULES.place}
           />
         </div>
 
@@ -206,7 +207,7 @@ const OrganizationForm = ({ onSuccess }) => {
             id="organization-state"
             type="text"
             name="state"
-            placeholder="Enter state"
+            placeholder="Enter state" {...FIELD_RULES.place}
           />
         </div>
 

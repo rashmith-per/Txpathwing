@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CheckCircle2, X } from "lucide-react";
+import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 export function AddTenantForm({ onAdd, onClose }) {
   const [name, setName] = useState("");
@@ -56,7 +57,7 @@ export function AddTenantForm({ onAdd, onClose }) {
             value={name}
             onChange={e => setName(e.target.value)}
             required
-            placeholder="e.g. Osmania University or Wipro Tech"
+            placeholder="e.g. Osmania University or Wipro Tech" {...FIELD_RULES.orgName}
           />
         </label>
         <label>
@@ -91,7 +92,7 @@ export function AddTenantForm({ onAdd, onClose }) {
           <input
             value={contactName}
             onChange={e => setContactName(e.target.value)}
-            placeholder="e.g. Dr. K. Sharma"
+            placeholder="e.g. Dr. K. Sharma" {...FIELD_RULES.personName}
           />
         </label>
         <label>
@@ -100,7 +101,7 @@ export function AddTenantForm({ onAdd, onClose }) {
             type="email"
             value={contactEmail}
             onChange={e => setContactEmail(e.target.value)}
-            placeholder="admin@institution.edu.in"
+            placeholder="admin@institution.edu.in" {...FIELD_RULES.email}
           />
         </label>
         <label>
@@ -108,7 +109,7 @@ export function AddTenantForm({ onAdd, onClose }) {
           <input
             value={city}
             onChange={e => setCity(e.target.value)}
-            placeholder="e.g. Hyderabad, Telangana"
+            placeholder="e.g. Hyderabad, Telangana" {...FIELD_RULES.place}
           />
         </label>
       </div>
