@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../../../services/authContext";
 import {
+  verifyCredentials,
   normalizeRole,
-  getDashboardRouteForRole,
+  getRoleDisplayName,
+  registerCustomUser,
+  setAuthenticatedSession,
 } from "../../../../services/authService";
 
 export function useLoginForm({
@@ -17,12 +19,7 @@ export function useLoginForm({
   onAdminLogin,
 }) {
   const navigate = useNavigate();
-  const { login, register } = useAuth();
-
-  const normalizedRole = normalizeRole(selectedRole);
-  const canSignUp = normalizedRole !== "admin";
-
-  const [isLogin, setIsLogin] = useState(!canSignUp || initialView === "login");
+  const [isLogin, setIsLogin] = useState(initialView === "login");
   const [form, setForm] = useState({
     full_name: "",
     email: "",
@@ -35,20 +32,18 @@ export function useLoginForm({
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-      setIsLogin(!canSignUp || initialView === "login");
+      setIsLogin(initialView === "login");
       setErrors({});
       setMessage("");
       setShowPassword(false);
       setShowConfirmPassword(false);
     }
-  }, [isOpen, initialView, selectedRole, canSignUp]);
+  }, [isOpen, initialView, selectedRole]);
 
   const changeView = () => {
-    if (!canSignUp) return;
     setIsLogin((prev) => {
       const next = !prev;
       if (onSwitchView) onSwitchView(next ? "login" : "signup");
@@ -72,7 +67,7 @@ export function useLoginForm({
     if (!isLogin) {
       if (!form.full_name.trim()) {
         newErrors.full_name = "Full name is required";
-      } else if (form.full_name.trim().length < 2) {
+      } else if (form.full_name.trim().length < 3) {
         newErrors.full_name = "Please enter a valid full name";
       }
     }
@@ -95,8 +90,10 @@ export function useLoginForm({
 
     if (!form.password) {
       newErrors.password = "Password is required";
-    } else if (!isLogin && form.password.length < 8) {
-      newErrors.password = "Password must be at least 8 characters";
+    } else if (isLogin && selectedRole === "student") {
+      // Any password accepted for student login
+    } else if (form.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
     }
 
     if (!isLogin) {
@@ -111,91 +108,72 @@ export function useLoginForm({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    if (isSubmitting || !validateForm()) return;
+    if (!validateForm()) return;
 
     const email = form.email.trim().toLowerCase();
-    setIsSubmitting(true);
-    setErrors({});
-    setMessage("");
+    const password = form.password;
 
-    try {
-      if (isLogin) {
-        const result = await login({
-          email,
-          password: form.password,
-          portalRole: normalizedRole,
-        });
-
-        if (!result.success) {
-          setErrors({
-            general:
-              result.error ||
-              "Invalid email or password. Please verify your credentials.",
-          });
-          return;
-        }
-
-        const userRole = normalizeRole(result.user?.role);
-        if (onClose) onClose();
-        if (onLoginSuccess) onLoginSuccess(result.user);
-        if (onAdminLogin && userRole === "admin") onAdminLogin();
-
-        const targetRoute =
-          result.targetDashboard ||
-          roleConfig.route ||
-          getDashboardRouteForRole(userRole);
-        navigate(targetRoute, { replace: true });
-        return;
-      }
-
-      const regResult = await register({
-        full_name: form.full_name.trim(),
-        email,
-        phone: form.phone.trim(),
-        password: form.password,
-        confirm_password: form.confirm_password,
-        role: normalizedRole,
-      });
-
-      if (!regResult.success) {
+    if (isLogin) {
+      const authResult = verifyCredentials(email, password, selectedRole);
+      if (!authResult.success) {
         setErrors({
-          ...(regResult.fieldErrors || {}),
           general:
-            regResult.error ||
-            "Could not create account. Please verify your details.",
+            authResult.error ||
+            "Invalid email or password. Please verify your credentials.",
         });
         return;
       }
 
-      setMessage(
-        regResult.message ||
-          "Account created successfully! Please sign in with your credentials."
-      );
-      setMessageType("success");
-      setIsLogin(true);
-      if (onSwitchView) onSwitchView("login");
+      const authenticatedUser = authResult.user;
+      const normalizedUserRole = normalizeRole(authenticatedUser.role);
+      const normalizedSelectedRole = normalizeRole(selectedRole);
 
-      setForm((prev) => ({
-        ...prev,
-        password: "",
-        confirm_password: "",
-      }));
-    } catch {
-      setErrors({
-        general:
-          "Cannot reach the backend server. Make sure Django is running on port 8000.",
-      });
-    } finally {
-      setIsSubmitting(false);
+      if (normalizedUserRole !== normalizedSelectedRole) {
+        const actualRoleName = getRoleDisplayName(normalizedUserRole);
+        const selectedDashboardName = roleConfig.displayName;
+        setErrors({
+          general: `Role mismatch: This account has the role of ${actualRoleName}, but you are attempting to log in to ${selectedDashboardName}. Please return to dashboard selection and choose ${actualRoleName} Dashboard.`,
+        });
+        return;
+      }
+
+      setAuthenticatedSession(authenticatedUser);
+      if (onClose) onClose();
+      if (onLoginSuccess) onLoginSuccess();
+      if (onAdminLogin && normalizedUserRole === "admin") onAdminLogin();
+
+      const targetRoute =
+        roleConfig.route ||
+        authenticatedUser.targetDashboard ||
+        "/dashboard";
+      navigate(targetRoute);
+      return;
     }
+
+    registerCustomUser({
+      email,
+      password: form.password,
+      full_name: form.full_name,
+      phone: form.phone,
+      role: selectedRole,
+    });
+
+    setMessage("Account created successfully! Please sign in with your credentials.");
+    setMessageType("success");
+    setIsLogin(true);
+    if (onSwitchView) onSwitchView("login");
+
+    setForm((prev) => ({
+      ...prev,
+      password: "",
+      confirm_password: "",
+    }));
   };
 
   return {
     isLogin,
-    canSignUp,
-    isSubmitting,
     form,
     showPassword,
     setShowPassword,

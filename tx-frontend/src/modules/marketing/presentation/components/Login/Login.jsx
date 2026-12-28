@@ -47,8 +47,6 @@ const Login = ({
 
   const {
     isLogin,
-    canSignUp,
-    isSubmitting,
     form,
     showPassword,
     setShowPassword,
@@ -146,7 +144,6 @@ const Login = ({
 
           <LoginFormFields
             isLogin={isLogin}
-            isSubmitting={isSubmitting}
             form={form}
             errors={errors}
             showPassword={showPassword}
@@ -157,16 +154,14 @@ const Login = ({
             handleSubmit={handleSubmit}
           />
 
-          {canSignUp && (
-            <div className="login-switch">
-              <span>
-                {isLogin ? "Don't have an account?" : "Already have an account?"}
-              </span>
-              <button type="button" onClick={changeView} disabled={isSubmitting}>
-                {isLogin ? "Create account" : "Sign in"}
-              </button>
-            </div>
-          )}
+          <div className="login-switch">
+            <span>
+              {isLogin ? "Don't have an account?" : "Already have an account?"}
+            </span>
+            <button type="button" onClick={changeView}>
+              {isLogin ? "Create account" : "Sign in"}
+            </button>
+          </div>
 
           <p className="login-security">
             <ShieldCheck size={14} />

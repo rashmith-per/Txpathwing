@@ -12,7 +12,6 @@ import {
 
 export function LoginFormFields({
   isLogin,
-  isSubmitting = false,
   form,
   errors,
   showPassword,
@@ -133,14 +132,8 @@ export function LoginFormFields({
         </div>
       )}
 
-      <button type="submit" className="login-button" disabled={isSubmitting}>
-        <span>
-          {isSubmitting
-            ? "Please wait..."
-            : isLogin
-            ? "Sign in"
-            : "Create account"}
-        </span>
+      <button type="submit" className="login-button">
+        <span>{isLogin ? "Sign in" : "Create account"}</span>
         <span className="button-arrow">
           <ArrowRight size={17} />
         </span>

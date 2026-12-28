@@ -3,6 +3,7 @@
  */
 
 import { findPortalUserByEmail } from "./portalStorage.js";
+import { findUserByEmail } from "../authService.js";
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -73,7 +74,8 @@ export function validateRegistrationForm({
   } else {
     // Uniqueness validation
     const existingPortalUser = findPortalUserByEmail(normalizedEmail);
-    if (existingPortalUser) {
+    const existingLegacyUser = findUserByEmail(normalizedEmail);
+    if (existingPortalUser || (existingLegacyUser && existingLegacyUser.passwords)) {
       errors.email = "An account with this email address already exists. Please login instead.";
     }
   }

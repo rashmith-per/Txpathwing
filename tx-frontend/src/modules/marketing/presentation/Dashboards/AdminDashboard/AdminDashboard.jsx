@@ -9,11 +9,9 @@ import { AdminPageRouter } from "./components/AdminPageRouter";
 import { Badge } from "./common/Badge";
 import { Sidebar } from "./common/Sidebar";
 import { useAdminDashboardState } from "./hooks/useAdminDashboardState";
-import { useAuth } from "../../../services/authContext";
 
 function AdminDashboard() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
   const state = useAdminDashboardState();
 
   const {
@@ -101,9 +99,18 @@ function AdminDashboard() {
     setShowRoleMenu(false);
   }
 
-  const handleLogout = async () => {
-    await logout();
-    navigate("/", { replace: true });
+  const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userPhone");
+    localStorage.removeItem("isAdmin");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("isPlatformAdmin");
+    localStorage.removeItem("isHackathonAdmin");
+
+    window.dispatchEvent(new Event("authChanged"));
+    navigate("/");
   };
 
   const activeRecordName = useMemo(() => {

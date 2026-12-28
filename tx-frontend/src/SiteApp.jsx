@@ -13,8 +13,9 @@ import {
 import Header from "./modules/marketing/presentation/components/Header/Header";
 import Footer from "./modules/marketing/presentation/components/Footer/Footer";
 import PortalAuthFlow from "./modules/marketing/presentation/components/PortalAuth/PortalAuthFlow";
-import ProtectedRoute from "./modules/marketing/routes/ProtectedRoute";
-import { AuthProvider } from "./modules/marketing/services/authContext";
+
+import { getActivePortalUser } from "./modules/marketing/services/portalAuth/portalStorage";
+import { seedDemoAccountsIfEmpty } from "./modules/marketing/services/portalAuth/portalAuthService";
 
 const InstitutionDashboard = lazy(() =>
   import(
@@ -182,11 +183,27 @@ function LoginPage() {
 }
 
 function InstitutionDashboardRoute() {
-  return (
-    <ProtectedRoute allowedRole="institution">
-      <InstitutionDashboard />
-    </ProtectedRoute>
-  );
+  const userRole = localStorage.getItem("userRole") || "";
+
+  const isInstitutionSession =
+    localStorage.getItem("institutionLoggedIn") === "true" ||
+    (localStorage.getItem("isLoggedIn") === "true" &&
+      (userRole === "institution" ||
+        userRole === "institution_admin" ||
+        userRole === "organization" ||
+        userRole === "company"));
+
+  if (!isInstitutionSession) {
+    return <Navigate to="/login?portal=institution" replace />;
+  }
+
+  const activePortalUser = getActivePortalUser();
+
+  if (activePortalUser) {
+    return <PortalInstitutionDashboard />;
+  }
+
+  return <InstitutionDashboard />;
 }
 
 function OrganizationDashboardRoute() {
@@ -199,6 +216,10 @@ function CompanyDashboardRoute() {
 
 function AppRoutes() {
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    seedDemoAccountsIfEmpty();
+  }, []);
 
   const isConsole =
     pathname === "/institution" ||
@@ -380,91 +401,91 @@ function AppRoutes() {
 
           <Route
             path="/dashboard/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/student/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/student-dashboard/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/studentdashboard/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Student/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Student-dashboard/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Dashboard/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
 
           <Route
             path="/assessments/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Assessments/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/certificates/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Certificates/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
 
           <Route
             path="/coding-lab/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/codinglab/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/CodingLab/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
           <Route
             path="/Coding-lab/*"
-            element={<ProtectedRoute allowedRole="student"><StudentDashboard /></ProtectedRoute>}
+            element={<StudentDashboard />}
           />
 
           <Route
             path="/admin/*"
-            element={<ProtectedRoute allowedRole="admin"><AdminDashboard /></ProtectedRoute>}
+            element={<AdminDashboard />}
           />
           <Route
             path="/admin-dashboard/*"
-            element={<ProtectedRoute allowedRole="admin"><AdminDashboard /></ProtectedRoute>}
+            element={<AdminDashboard />}
           />
 
           <Route
             path="/instructor/*"
-            element={<ProtectedRoute allowedRole="instructor"><InstructorDashboard /></ProtectedRoute>}
+            element={<InstructorDashboard />}
           />
           <Route
             path="/instructor-dashboard/*"
-            element={<ProtectedRoute allowedRole="instructor"><InstructorDashboard /></ProtectedRoute>}
+            element={<InstructorDashboard />}
           />
           <Route
             path="/Instructor/*"
-            element={<ProtectedRoute allowedRole="instructor"><InstructorDashboard /></ProtectedRoute>}
+            element={<InstructorDashboard />}
           />
           <Route
             path="/Instructor-dashboard/*"
-            element={<ProtectedRoute allowedRole="instructor"><InstructorDashboard /></ProtectedRoute>}
+            element={<InstructorDashboard />}
           />
 
           {/* Keep the wildcard route last */}
@@ -483,9 +504,7 @@ function AppRoutes() {
 export default function SiteApp() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
