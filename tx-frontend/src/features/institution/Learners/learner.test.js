@@ -2,12 +2,13 @@ import { describe, it, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { LearnerModel } from "./backend/models/LearnerModel.js";
 import { learnerDatabase } from "./backend/db/learnerDatabase.js";
+import { INITIAL_LEARNERS } from "./backend/db/learnerFixtures.js";
 import { LearnerApiController } from "./backend/api/learnerApiController.js";
 import { LearnerApiRouter } from "./backend/api/learnerApiRouter.js";
 
 describe("Learner Management Module — Comprehensive Suite", () => {
   beforeEach(async () => {
-    await learnerDatabase.resetToSeed();
+    await learnerDatabase.resetToSeed(INITIAL_LEARNERS);
   });
 
   describe("1. Learner Model Validation & Sanitization", () => {

@@ -2,8 +2,6 @@ import React from "react";
 import WelcomeHero from "./WelcomeHero";
 import StatsCards from "./StatsCards";
 import ContinueLearning from "./ContinueLearning";
-import RecommendedSection from "./RecommendedSection";
-import SkillProfileSection from "./SkillProfileSection";
 import ComingUpSection from "./ComingUpSection";
 import AchievementsSection from "./AchievementsSection";
 
@@ -14,13 +12,10 @@ export default function DashboardOverviewTab({
   activeCoursesCount,
   enrollments,
   filteredEnrollments,
-  recommendedCourses,
   courseFilter,
   onCourseFilterChange,
   onResumeLesson,
   onOpenLearningDetails,
-  onQuickEnroll,
-  onOpenRecommendedDetails,
 }) {
   return (
     <>
@@ -48,16 +43,9 @@ export default function DashboardOverviewTab({
             onResume={onResumeLesson}
             onOpenDetails={onOpenLearningDetails}
           />
-
-          <RecommendedSection
-            recommendedCourses={recommendedCourses}
-            onEnroll={onQuickEnroll}
-            onViewDetails={onOpenRecommendedDetails}
-          />
         </div>
 
         <div className="sidebar-column">
-          <SkillProfileSection />
           <ComingUpSection />
           <AchievementsSection />
         </div>

@@ -9,8 +9,10 @@ const SECTION_BY_TAB = {
   academic: AcademicSection,
   account: AccountSection,
 };
+import { useAuth } from "../../../../shared/authContext.jsx";
 
 export default function AddLearnerModal({ isOpen, onClose, onSuccess, showMessage }) {
+  const { profile } = useAuth();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -19,9 +21,9 @@ export default function AddLearnerModal({ isOpen, onClose, onSuccess, showMessag
     gender: "Male",
     address: "",
     learnerId: LearnerModel.generateLearnerId(),
-    institution: "KITS Warangal",
+    institution: profile?.entity_name ?? "",
     department: "CSE",
-    course: "Full Stack Engineering",
+    course: "",
     batch: "2026–27",
     enrollmentDate: new Date().toISOString().split("T")[0],
     learningStatus: "On track",
@@ -105,7 +107,7 @@ export default function AddLearnerModal({ isOpen, onClose, onSuccess, showMessag
             <span className="modal-header-icon"><UserPlus size={18} /></span>
             <div>
               <h2>Add New Learner</h2>
-              <p>Enroll a new student into the institution database.</p>
+              <p>Enroll a new student into your organization.</p>
             </div>
           </div>
           <button className="icon-button modal-close-btn" type="button" onClick={onClose} aria-label="Close modal">

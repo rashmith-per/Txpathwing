@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
 import "./Courses.css";
 import { BookOpen, Plus, Search } from "lucide-react";
-import { SAMPLE_COURSES_DATA, INITIAL_FORM } from "./coursesData";
+import { INITIAL_FORM } from "./coursesData";
+import { coursesApi } from "../catalogApi";
 import { CourseCardGrid } from "./components/CourseCardGrid";
 import { CourseTableView } from "./components/CourseTableView";
 import { CourseDetailView } from "./components/CourseDetailView";
@@ -9,20 +10,18 @@ import { CourseModal } from "./components/CourseModal";
 import { CoursesToolbar } from "./components/CoursesToolbar";
 import { CourseDeleteModal } from "./components/CourseDeleteModal";
 
-export { SAMPLE_COURSES_DATA };
-
 export function Courses({
   courses,
   setCourses,
+  instructors,
   selectedCourse,
   setSelectedCourse,
-  setNotice,
-  setPage
+  setNotice
 }) {
   const [search, setSearch] = useState("");
   const [selectedOrg, setSelectedOrg] = useState("all");
   const [selectedStatus, setSelectedStatus] = useState("all");
-  const [sortBy, setSortBy] = useState("popular");
+  const [sortBy, setSortBy] = useState("newest");
   const [viewMode, setViewMode] = useState("grid");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -53,117 +52,66 @@ export function Courses({
         return matchesSearch && matchesOrg && matchesStatus;
       })
       .sort((a, b) => {
-        if (sortBy === "popular") return (b.enrollments || 0) - (a.enrollments || 0);
-        if (sortBy === "rating") return (b.rating || 0) - (a.rating || 0);
         if (sortBy === "title") return a.title.localeCompare(b.title);
-        return 0;
+        return 0; // the server already sends newest first
       });
   }, [courses, search, selectedOrg, selectedStatus, sortBy]);
 
   function openAddModal() {
     setModalMode("add");
-    setFormData({ ...INITIAL_FORM, id: `crs-${Date.now()}` });
+    setFormData(INITIAL_FORM);
     setIsModalOpen(true);
   }
 
   function openEditModal(course) {
     setModalMode("edit");
-    setFormData({
-      id: course.id,
-      title: course.title,
-      instructor: course.instructor,
-      organization: course.organization,
-      category: course.category,
-      level: course.level || "Beginner",
-      duration: course.duration || "12 Weeks",
-      enrollments: course.enrollments || 0,
-      rating: course.rating || 4.8,
-      status: course.status || "Published",
-      imageType: course.imageType || "auto",
-      imageUrl: course.imageUrl || course.image || "",
-      price: course.price || "₹4,999",
-      description: course.description || "",
-      prerequisites: course.prerequisites || "",
-      modulesCount: course.modulesCount || 12,
-      syllabus: course.syllabus || []
-    });
+    setFormData({ ...INITIAL_FORM, ...course });
     setIsModalOpen(true);
   }
 
-  function handleFormSubmit(e) {
-    e.preventDefault();
-    if (modalMode === "add") {
-      const newCourse = {
-        ...formData,
-        id: `crs-${Date.now()}`,
-        enrollments: Number(formData.enrollments) || 0,
-        rating: Number(formData.rating) || 4.8,
-        submittedDate: "Today",
-        slaWindow: "48 Hours",
-        slaStatus: "Approved",
-        syllabus: [
-          "1. Core Concepts & Foundations",
-          "2. Architecture & Design Patterns",
-          "3. Advanced Implementation & Testing",
-          "4. Real-World Capstone Project"
-        ]
-      };
-      setCourses((prev) => [newCourse, ...prev]);
-      if (setNotice) setNotice(`Course "${newCourse.title}" has been successfully added.`);
-    } else {
-      setCourses((prev) =>
-        prev.map((c) =>
-          c.id === formData.id
-            ? { ...c, ...formData, enrollments: Number(formData.enrollments) || c.enrollments, rating: Number(formData.rating) || c.rating }
-            : c
-        )
-      );
-      if (selectedCourse && selectedCourse.id === formData.id) {
-        setSelectedCourse((prev) => ({ ...prev, ...formData }));
-      }
-      if (setNotice) setNotice(`Course "${formData.title}" updated successfully.`);
-    }
-    setIsModalOpen(false);
+  function replaceCourse(saved) {
+    setCourses((prev) => prev.map((c) => (c.id === saved.id ? saved : c)));
+    if (selectedCourse?.id === saved.id) setSelectedCourse(saved);
   }
 
-  function handleConfirmDelete() {
-    if (!courseToDelete) return;
-    setCourses((prev) => prev.filter((c) => c.id !== courseToDelete.id));
-    if (selectedCourse && selectedCourse.id === courseToDelete.id) {
-      setSelectedCourse(null);
+  async function handleFormSubmit(e) {
+    e.preventDefault();
+    try {
+      if (modalMode === "add") {
+        const saved = await coursesApi.create(formData);
+        setCourses((prev) => [saved, ...prev]);
+        setNotice(`Course "${saved.title}" has been added.`);
+      } else {
+        replaceCourse(await coursesApi.update(formData.id, formData));
+        setNotice(`Course "${formData.title}" updated.`);
+      }
+      setIsModalOpen(false);
+    } catch (error) {
+      setNotice(`Could not save the course. ${error.message}`);
     }
-    if (setNotice) setNotice(`Course "${courseToDelete.title}" deleted.`);
+  }
+
+  async function handleConfirmDelete() {
+    if (!courseToDelete) return;
+    const { id, title } = courseToDelete;
+    try {
+      await coursesApi.remove(id);
+      setCourses((prev) => prev.filter((c) => c.id !== id));
+      if (selectedCourse?.id === id) setSelectedCourse(null);
+      setNotice(`Course "${title}" deleted.`);
+    } catch (error) {
+      setNotice(`Could not delete the course. ${error.message}`);
+    }
     setCourseToDelete(null);
   }
 
-  function handlePublish(courseId) {
-    setCourses((prev) =>
-      prev.map((c) => (c.id === courseId ? { ...c, status: "Published", slaStatus: "Approved" } : c))
-    );
-    if (selectedCourse && selectedCourse.id === courseId) {
-      setSelectedCourse((prev) => ({ ...prev, status: "Published", slaStatus: "Approved" }));
+  async function handleSetStatus(courseId, status) {
+    try {
+      replaceCourse(await coursesApi.update(courseId, { status }));
+      setNotice(`Course is now ${status.toLowerCase()}.`);
+    } catch (error) {
+      setNotice(`Could not update the course. ${error.message}`);
     }
-    if (setNotice) setNotice("Course approved and published to catalog.");
-  }
-
-  function handleUnpublish(courseId) {
-    setCourses((prev) =>
-      prev.map((c) => (c.id === courseId ? { ...c, status: "Upcoming", slaStatus: "Unpublished" } : c))
-    );
-    if (selectedCourse && selectedCourse.id === courseId) {
-      setSelectedCourse((prev) => ({ ...prev, status: "Upcoming", slaStatus: "Unpublished" }));
-    }
-    if (setNotice) setNotice("Course moved to Upcoming.");
-  }
-
-  function handleAssignReviewer(courseId, reviewer) {
-    setCourses((prev) =>
-      prev.map((c) => (c.id === courseId ? { ...c, assignedReviewer: reviewer } : c))
-    );
-    if (selectedCourse && selectedCourse.id === courseId) {
-      setSelectedCourse((prev) => ({ ...prev, assignedReviewer: reviewer }));
-    }
-    if (setNotice) setNotice(`Reviewer "${reviewer}" assigned to course.`);
   }
 
   if (selectedCourse) {
@@ -174,10 +122,8 @@ export function Courses({
           onBack={() => setSelectedCourse(null)}
           onEdit={openEditModal}
           onDelete={setCourseToDelete}
-          onPublish={handlePublish}
-          onUnpublish={handleUnpublish}
-          onOpenModeration={() => setPage("Moderation")}
-          onAssignReviewer={handleAssignReviewer}
+          onPublish={(id) => handleSetStatus(id, "Published")}
+          onUnpublish={(id) => handleSetStatus(id, "Upcoming")}
         />
         <CourseDeleteModal
           course={courseToDelete}
@@ -189,6 +135,7 @@ export function Courses({
             mode={modalMode}
             formData={formData}
             setFormData={setFormData}
+            instructors={instructors}
             onClose={() => setIsModalOpen(false)}
             onSubmit={handleFormSubmit}
           />
@@ -277,6 +224,7 @@ export function Courses({
           mode={modalMode}
           formData={formData}
           setFormData={setFormData}
+          instructors={instructors}
           onClose={() => setIsModalOpen(false)}
           onSubmit={handleFormSubmit}
         />

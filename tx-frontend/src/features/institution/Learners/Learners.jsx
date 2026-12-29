@@ -11,7 +11,7 @@ import {
 import PageHeading from "../Layout/PageHeading.jsx";
 import DataTable from "../Layout/DataTable.jsx";
 import SummaryStrip from "../Layout/SummaryStrip.jsx";
-import { departments } from "../Overview/overviewData.js";
+import { DEPARTMENTS } from "../Learnings/learningsData.js";
 import { BATCHES, LEARNER_STATUSES } from "./backend/models/LearnerModel.js";
 import { learnerApi } from "./services/learnerApi.js";
 import { parseLearnerCsv, exportLearnersCsv } from "./utils/learnersCsv.js";
@@ -217,7 +217,7 @@ export default function Learners({ search = "", showMessage }) {
                 }}
               >
                 <option>All departments</option>
-                {departments.map((dept) => <option key={dept.name} value={dept.name}>{dept.name}</option>)}
+                {DEPARTMENTS.map((dept) => <option key={dept} value={dept}>{dept}</option>)}
               </select>
             </label>
 
@@ -268,7 +268,7 @@ export default function Learners({ search = "", showMessage }) {
 
         {!isLoading && learnersList.length === 0 && (
           <div className="panel table-empty" style={{ padding: "32px", textAlign: "center", color: "var(--muted)" }}>
-            No learners found matching your criteria. Click "Add Learner" to register one.
+            No learners yet. Click "Add Learner" to register one.
           </div>
         )}
 

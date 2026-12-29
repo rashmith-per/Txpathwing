@@ -8,9 +8,9 @@ const emptyEvent = {
   day: "15",
   month: "Sep",
   time: "10:00 – 13:00",
-  place: "Campus Auditorium",
-  owner: "Academic Office",
-  detail: "All departments · registered learners",
+  place: "",
+  owner: "",
+  detail: "",
   urgent: false
 };
 

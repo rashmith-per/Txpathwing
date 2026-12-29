@@ -77,7 +77,7 @@ export function InstructorGridView({
                   <BookOpen size={14} />
                 </div>
                 <div className="inst-metric-info">
-                  <strong className="inst-metric-val">{inst.coursesCount || 1}</strong>
+                  <strong className="inst-metric-val">{inst.coursesCount || 0}</strong>
                   <span className="inst-metric-lbl">Course{inst.coursesCount !== 1 ? "s" : ""}</span>
                 </div>
               </div>
@@ -97,7 +97,7 @@ export function InstructorGridView({
                   <Star size={14} className="star-filled" />
                 </div>
                 <div className="inst-metric-info">
-                  <strong className="inst-metric-val">{inst.rating || 4.8}</strong>
+                  <strong className="inst-metric-val">{inst.rating || "—"}</strong>
                   <span className="inst-metric-lbl">Rating</span>
                 </div>
               </div>

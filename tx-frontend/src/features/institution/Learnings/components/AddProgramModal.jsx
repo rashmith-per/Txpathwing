@@ -144,7 +144,7 @@ export default function AddProgramModal({ isOpen, onClose, onSuccess, showMessag
                 <label>Lead Instructor / Faculty <span className="req-star">*</span></label>
                 <input
                   type="text"
-                  placeholder="e.g. Meera Krishnan"
+                  placeholder="Instructor's full name"
                   value={formData.instructor}
                   onChange={(e) => handleChange("instructor", e.target.value)}
                   className={errors.instructor ? "field-error-input" : ""} {...FIELD_RULES.personName}

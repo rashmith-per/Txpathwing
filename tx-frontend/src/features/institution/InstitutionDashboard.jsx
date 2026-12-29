@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Layout from "./Layout/Layout.jsx";
 import Overview from "./Overview/Overview.jsx";
 import Learners from "./Learners/Learners.jsx";
-import StaffManagement from "./Staff/StaffManagement.jsx";
+import StaffPlaceholder from "./Staff/StaffPlaceholder.jsx";
 import Learnings from "./Learnings/Learnings.jsx";
 import Programmes from "./Programmes/Programmes.jsx";
 import Events from "./Events/Events.jsx";
@@ -13,6 +13,7 @@ import Reports from "./Reports/Reports.jsx";
 import ErrorBoundary from "./Layout/ErrorBoundary.jsx";
 
 import "./InstitutionDashboard.css";
+import { useAuth } from "../../shared/authContext.jsx";
 
 function getNavFromPath(pathname) {
   const p = (pathname || "").toLowerCase();
@@ -27,6 +28,7 @@ function getNavFromPath(pathname) {
 }
 
 export default function InstitutionDashboard() {
+  const { logout } = useAuth();
   const navigateTo = useNavigate();
   const location = useLocation();
 
@@ -43,28 +45,7 @@ export default function InstitutionDashboard() {
   const toastTimer = useRef(null);
 
   // Logout: Clear authentication credentials and return to Home
-  const handleLogout = useCallback(() => {
-    const authKeys = [
-      "isLoggedIn",
-      "userEmail",
-      "userName",
-      "userPhone",
-      "isAdmin",
-      "userRole",
-      "isPlatformAdmin",
-      "isHackathonAdmin",
-    ];
-
-    authKeys.forEach((key) => {
-      localStorage.removeItem(key);
-    });
-
-    // Notify the application that authentication has changed
-    window.dispatchEvent(new Event("authChanged"));
-
-    // Navigate to the main website Home page
-    navigateTo("/", { replace: true });
-  }, [navigateTo]);
+  const handleLogout = useCallback(() => logout("/"), [logout]);
 
   // Toast helper
   const showMessage = useCallback((text) => {
@@ -135,12 +116,7 @@ export default function InstitutionDashboard() {
       />
     ),
 
-    "Staff Management": (
-      <StaffManagement
-        search={search}
-        showMessage={showMessage}
-      />
-    ),
+    "Staff Management": <StaffPlaceholder />,
 
     Learning: (
       <Learnings

@@ -3,8 +3,8 @@ import { useMemo } from "react";
 export function useStudentStats(enrollments = []) {
   return useMemo(() => {
     const activeCoursesCount = enrollments.length;
-    const streakDays = 5;
-    const learningHours = Math.round(activeCoursesCount * 14);
+    const streakDays = 0; // not tracked yet
+    const learningHours = 0; // not tracked yet
 
     return {
       activeCoursesCount,

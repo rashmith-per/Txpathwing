@@ -44,16 +44,18 @@ export default function EventRow({ event, onSelect, onEdit }) {
         </div>
         <ArrowUpRight className="event-arrow" size={17} />
       </button>
-      <div className="event-card-actions">
-        <button
-          className="event-edit-button"
-          type="button"
-          onClick={() => onEdit(event)}
-          aria-label={`Edit ${event.title}`}
-        >
-          <Pencil size={13} />Edit event
-        </button>
-      </div>
+      {onEdit && (
+        <div className="event-card-actions">
+          <button
+            className="event-edit-button"
+            type="button"
+            onClick={() => onEdit(event)}
+            aria-label={`Edit ${event.title}`}
+          >
+            <Pencil size={13} />Edit event
+          </button>
+        </div>
+      )}
     </article>
   );
 }

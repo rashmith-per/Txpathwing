@@ -3,7 +3,6 @@ import {
   GraduationCap,
   Settings,
   Building2,
-  BookOpen,
   X,
 } from "lucide-react";
 import "./DashboardSelectionModal.css";
@@ -17,25 +16,18 @@ const DASHBOARDS = [
     description: "Access your dashboard, courses, payments & clearance.",
   },
   {
-    key: "instructor",
-    icon: BookOpen,
-    title: "Instructor",
-    roleName: "Instructor",
-    description: "Manage class schedules, curriculum, and student attendance.",
-  },
-  {
     key: "institution",
     icon: Building2,
-    title: "Institution",
-    roleName: "Institution",
-    description: "Oversee campus, compliance, and department records.",
+    title: "Organization",
+    roleName: "Organization",
+    description: "Colleges and organizations: register and manage your account.",
   },
   {
-    key: "admin",
+    key: "management",
     icon: Settings,
-    title: "Admin",
-    roleName: "Administrator",
-    description: "Control users, payments, platform security, and reports.",
+    title: "Management",
+    roleName: "Management",
+    description: "Instructors and administrators: courses, users and platform controls.",
   },
 ];
 

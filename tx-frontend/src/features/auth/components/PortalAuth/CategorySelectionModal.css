@@ -292,3 +292,48 @@
     min-height: auto;
   }
 }
+
+/* Categories that are not open yet: frosted glass over a soft colour wash. */
+.cat-card.cat-card-locked,
+.cat-card.cat-card-locked:hover {
+  cursor: not-allowed;
+  transform: none;
+  border-color: rgba(147, 197, 253, 0.55);
+  box-shadow: 0 10px 30px -14px rgba(37, 99, 235, 0.35);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(96, 165, 250, 0.55), transparent 45%),
+    radial-gradient(circle at 88% 45%, rgba(167, 139, 250, 0.45), transparent 48%),
+    radial-gradient(circle at 30% 92%, rgba(34, 211, 238, 0.4), transparent 45%),
+    #f8fbff;
+}
+
+.cat-card-locked:hover .cat-icon-container {
+  transform: none;
+}
+
+.cat-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(5px) saturate(160%);
+}
+
+.cat-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.18);
+  color: #1e3a8a;
+  font-size: 12.5px;
+  font-weight: 700;
+}

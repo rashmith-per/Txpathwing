@@ -50,8 +50,8 @@ export default function MyCourses({ onResumeCourse, onOpenCourseDetails }) {
           </p>
         </div>
 
-        <Link to="/marketplace" className="my-courses-explore-btn">
-          Explore Marketplace <ArrowRight size={16} />
+        <Link to="/student/explore" className="my-courses-explore-btn">
+          Explore Courses <ArrowRight size={16} />
         </Link>
       </div>
 
@@ -89,11 +89,11 @@ export default function MyCourses({ onResumeCourse, onOpenCourseDetails }) {
           <h3 className="my-courses-empty-title">No courses found</h3>
           <p className="my-courses-empty-desc">
             {enrollments.length === 0
-              ? "You haven't enrolled in any courses yet. Browse our marketplace catalogue to enroll."
+              ? "You haven't enrolled in any courses yet. Browse the available courses."
               : "No courses matched your search criteria."}
           </p>
-          <Link to="/marketplace" className="my-courses-browse-link">
-            Browse Marketplace
+          <Link to="/student/explore" className="my-courses-browse-link">
+            Browse Courses
           </Link>
         </div>
       ) : (

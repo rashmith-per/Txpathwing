@@ -4,11 +4,11 @@ import { ActionButton } from "../common/ActionButton.jsx";
 import { FIELD_RULES } from "../../../shared/fieldRules";
 
 export function Settings({ instructorProfile = {}, onUpdateProfile }) {
-  const [name, setName] = useState(instructorProfile.name || "Dr. R. Ramana");
-  const [title, setTitle] = useState(instructorProfile.title || "Professor & Lead Technical Instructor");
-  const [department, setDepartment] = useState(instructorProfile.department || "Computer Science & Engineering");
-  const [organization, setOrganization] = useState(instructorProfile.organization || "KITS Warangal · Pathwing Partner");
-  const [email] = useState(instructorProfile.email || "ramana.r@kitsw.ac.in");
+  const [name, setName] = useState(instructorProfile.name || "");
+  const [title, setTitle] = useState(instructorProfile.title || "");
+  const [department, setDepartment] = useState(instructorProfile.department || "");
+  const [organization, setOrganization] = useState(instructorProfile.organization || "");
+  const [email] = useState(instructorProfile.email || "");
   const [savedNotice, setSavedNotice] = useState(false);
 
   const handleSubmit = (e) => {

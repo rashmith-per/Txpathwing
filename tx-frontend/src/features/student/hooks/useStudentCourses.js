@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { studentStorage } from "../services/studentStorage";
 import { studentApi } from "../services/studentApi";
-import { COURSE_CATALOGUE } from "../services/courseCatalogue.data.js";
 
 export function useStudentCourses() {
   const [enrollments, setEnrollments] = useState(() => studentStorage.getEnrolledCourses());
@@ -38,17 +37,6 @@ export function useStudentCourses() {
     });
   }, [enrollments, searchQuery, courseFilter]);
 
-  const recommendedCourses = useMemo(() => {
-    const enrolledIds = new Set(
-      enrollments.map((e) => (e.courseId || e.id || e.courseCode || "").toLowerCase())
-    );
-    return COURSE_CATALOGUE.filter(
-      (c) =>
-        !enrolledIds.has((c.id || "").toLowerCase()) &&
-        !enrolledIds.has((c.code || "").toLowerCase())
-    ).slice(0, 6);
-  }, [enrollments]);
-
   const enrollInCourse = useCallback((course) => {
     const res = studentStorage.enrollCourse(course);
     if (res.success) {
@@ -71,7 +59,6 @@ export function useStudentCourses() {
   return {
     enrollments,
     filteredEnrollments,
-    recommendedCourses,
     searchQuery,
     setSearchQuery,
     courseFilter,

@@ -4,7 +4,7 @@ import { BookOpen, Clock, Flame } from "lucide-react";
 export default function StatsCards({
   activeCoursesCount = 0,
   learningHours = 0,
-  streakDays = 5,
+  streakDays = 0,
 }) {
   return (
     <section className="stats-grid-container stats-grid-3">

@@ -27,8 +27,8 @@ test("extractStudentNameFromEmail extracts name and surname without numbers or s
   assert.equal(extractStudentNameFromEmail("johnDoe@example.com"), "John Doe");
   assert.equal(extractStudentNameFromEmail("praveen.kumar.reddy12@gmail.com"), "Praveen Kumar Reddy");
   assert.equal(extractStudentNameFromEmail("alice99@gmail.com"), "Alice");
-  assert.equal(extractStudentNameFromEmail("student@pathwing.com"), "Aditya Reddy");
-  assert.equal(extractStudentNameFromEmail(""), "Aditya Reddy");
+  assert.equal(extractStudentNameFromEmail("student@pathwing.com"), "Student Learner");
+  assert.equal(extractStudentNameFromEmail(""), "Student Learner");
 });
 
 test("resolveStudentCertificateName prioritizes name from Create your account page", () => {

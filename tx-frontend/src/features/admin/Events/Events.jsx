@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import "./Events.css";
 import "./EventModals.css";
 import {
-  Activity, Calendar, CheckCircle2, Plus,
+  Calendar, Plus,
   Search, SearchX, X, Users
 } from "lucide-react";
 import { Badge } from "../common/Badge";
@@ -12,9 +12,9 @@ import { EventModal } from "./components/EventModal";
 import { EventEditForm } from "./components/EventEditForm";
 import { AddAttendeesForm } from "./components/AddAttendeesForm";
 import { EventDetailView } from "./components/EventDetailView";
+import { eventsApi } from "../catalogApi";
 
 const BLANK_EVENT = {
-  id: null,
   title: "",
   organization: "",
   venue: "",
@@ -56,39 +56,51 @@ export function Events({ events, setEvents, setNotice }) {
   const totalRegistrations = events.reduce((sum, e) => sum + (e.registrations || 0), 0);
   const upcomingCount = events.filter((e) => e.status !== "Draft").length;
 
-  const updateEvent = (id, patch) =>
-    setEvents((prev) => prev.map((e) => (e.id === id ? { ...e, ...patch } : e)));
+  // Resolves to true only when the server accepted the change.
+  async function attempt(action, done) {
+    try {
+      await action();
+      closeModal();
+      setNotice(done);
+    } catch (error) {
+      setNotice(`Could not save the event. ${error.message}`);
+    }
+  }
+
+  const updateEvent = async (id, patch) => {
+    const saved = await eventsApi.update(id, patch);
+    setEvents((prev) => prev.map((e) => (e.id === id ? saved : e)));
+  };
 
   function handleToggleStatus(event) {
     const next = event.status === "Upcoming" ? "Registration open" : "Upcoming";
-    updateEvent(event.id, { status: next });
-    setNotice(`"${event.title}" is now ${next.toLowerCase()}.`);
+    attempt(() => updateEvent(event.id, { status: next }), `"${event.title}" is now ${next.toLowerCase()}.`);
   }
 
   function handleCreateEvent(data) {
-    const nextId = Math.max(0, ...events.map((e) => e.id)) + 1;
-    setEvents((prev) => [...prev, { ...data, id: nextId, registrations: 0 }]);
-    closeModal();
-    setNotice(`"${data.title}" was created.`);
+    attempt(async () => {
+      const saved = await eventsApi.create(data);
+      setEvents((prev) => [saved, ...prev]);
+    }, `"${data.title}" was created.`);
   }
 
   function handleSaveEvent(updated) {
-    updateEvent(updated.id, updated);
-    closeModal();
-    setNotice(`"${updated.title}" was updated.`);
+    attempt(() => updateEvent(updated.id, updated), `"${updated.title}" was updated.`);
   }
 
   function handleAddAttendees(count) {
-    updateEvent(modalEvent.id, { registrations: modalEvent.registrations + count });
-    closeModal();
-    setNotice(`Added ${count} attendee${count > 1 ? "s" : ""} to "${modalEvent.title}".`);
+    attempt(
+      () => updateEvent(modalEvent.id, { registrations: modalEvent.registrations + count }),
+      `Added ${count} attendee${count > 1 ? "s" : ""} to "${modalEvent.title}".`,
+    );
   }
 
   function handleDelete(event) {
-    setEvents((prev) => prev.filter((e) => e.id !== event.id));
-    if (selectedId === event.id) setSelectedId(null);
-    closeModal();
-    setNotice(`"${event.title}" was deleted.`);
+    attempt(async () => {
+      await eventsApi.remove(event.id);
+      setEvents((prev) => prev.filter((e) => e.id !== event.id));
+      if (selectedId === event.id) setSelectedId(null);
+    }, `"${event.title}" was deleted.`);
   }
 
   function handleExportRoster(event) {
@@ -113,11 +125,9 @@ export function Events({ events, setEvents, setNotice }) {
 
   return (
     <>
-      <div className="metrics-grid four">
+      <div className="metrics-grid">
         <Metric label="UPCOMING EVENTS" value={String(upcomingCount)} foot="Hackathons & workshops" icon={Calendar} />
         <Metric label="REGISTRATIONS" value={totalRegistrations.toLocaleString("en-IN")} foot="Student attendees" icon={Users} />
-        <Metric label="DELIVERY MODES" value="Online & Onsite" foot="Hybrid infrastructure" icon={Activity} />
-        <Metric label="CERTIFICATES" value="428" foot="Participation credentials" icon={CheckCircle2} />
       </div>
 
       {selectedEvent ? (

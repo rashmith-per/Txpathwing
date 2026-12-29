@@ -114,6 +114,11 @@
   gap: 16px 22px;
 }
 
+/* Three portals: the last card takes the full row instead of leaving a gap. */
+.selection-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .selection-card {
   background: #ffffff;
   border-radius: 20px;

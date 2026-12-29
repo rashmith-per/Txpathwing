@@ -15,13 +15,13 @@ import "./PortalRegistrationModal.css";
 
 export default function PortalRegistrationModal({
   isOpen = false,
-  category = "institution",
+  category = "organization",
   onClose,
   onBack,
   onRegistrationSuccess,
   onSwitchToLogin,
 }) {
-  const config = CATEGORY_CONFIGS[category] || CATEGORY_CONFIGS.institution;
+  const config = CATEGORY_CONFIGS[category] || CATEGORY_CONFIGS.organization;
 
   const [form, setForm] = useState({
     username: "",

@@ -1,88 +1,30 @@
-import { useState, useEffect, useMemo } from "react";
-import { instructorProfile as initialProfile } from "../data/mockData";
+import { useState } from "react";
+import { useAuth } from "../../../shared/authContext.jsx";
+
+const initialsOf = (name) =>
+  name
+    .replace(/Dr\.\s*/i, "")
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 export function useInstructorProfile() {
-  const [profile, setProfile] = useState(() => {
-    const storedEmail = localStorage.getItem("userEmail");
-    const storedName = localStorage.getItem("userName");
-
-    const effectiveEmail = storedEmail || initialProfile.email;
-    const effectiveName = storedName
-      ? storedName.replace(" (Lead Instructor)", "")
-      : (
-          storedEmail && !storedEmail.includes("ramana")
-            ? storedEmail.split("@")[0]
-            : initialProfile.name
-        );
-
-    const initials = effectiveName
-      .replace(/Dr\.\s*/i, "")
-      .split(" ")
-      .filter(Boolean)
-      .map((name) => name[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "RR";
-
-    return {
-      ...initialProfile,
-      email: effectiveEmail,
-      name: effectiveName,
-      avatarInitials: initials
-    };
-  });
-
-  useEffect(() => {
-    const handleStorageUpdate = () => {
-      const storedEmail = localStorage.getItem("userEmail");
-      const storedName = localStorage.getItem("userName");
-
-      if (storedEmail || storedName) {
-        const effectiveName = storedName
-          ? storedName.replace(" (Lead Instructor)", "")
-          : storedEmail?.split("@")[0];
-
-        setProfile((prev) => ({
-          ...prev,
-          email: storedEmail || prev.email,
-          name: effectiveName || prev.name,
-          avatarInitials: (effectiveName || storedEmail || prev.name)
-            .replace(/Dr\.\s*/i, "")
-            .split(" ")
-            .filter(Boolean)
-            .map((name) => name[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase() || "RR"
-        }));
-      }
-    };
-
-    window.addEventListener("storage", handleStorageUpdate);
-    window.addEventListener("authChanged", handleStorageUpdate);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageUpdate);
-      window.removeEventListener("authChanged", handleStorageUpdate);
-    };
-  }, []);
-
-  const instructorIdentity = useMemo(
-    () => ({ id: profile.id || "inst-ramana-1", email: profile.email }),
-    [profile.id, profile.email]
-  );
-
-  const handleUpdateProfile = (updatedFields) => {
-    setProfile((prev) => ({
-      ...prev,
-      ...updatedFields
-    }));
+  const { user, profile: account } = useAuth();
+  // Edits made on the Settings screen; they are not saved to the server yet.
+  const [edits, setEdits] = useState({});
+  const name = account?.full_name || user?.email.split("@")[0] || "";
+  const profile = {
+    name,
+    email: user?.email ?? "",
+    title: account?.designation || "Instructor",
+    department: account?.department || "",
+    organization: account?.organization || "",
+    avatarInitials: initialsOf(name),
+    ...edits,
   };
 
-  return {
-    profile,
-    setProfile,
-    instructorIdentity,
-    handleUpdateProfile
-  };
+  return { profile, handleUpdateProfile: (fields) => setEdits((prev) => ({ ...prev, ...fields })) };
 }

@@ -7,6 +7,7 @@ import { InstructorDetailView } from "./components/InstructorDetailView";
 import { InstructorToolbar } from "./components/InstructorToolbar";
 import { InstructorGridView } from "./components/InstructorGridView";
 import { InstructorTableView } from "./components/InstructorTableView";
+import { createInstructor, deleteInstructor, setInstructorActive } from "./instructorsApi";
 
 export function Instructors({
   instructors,
@@ -35,38 +36,37 @@ export function Instructors({
     });
   }, [instructors, search, domainFilter, statusFilter]);
 
-  function handleAddInstructor(newInst) {
+  // Throws on failure so the form stays open and shows why.
+  async function handleAddInstructor(account) {
+    const newInst = await createInstructor(account);
     setInstructors(prev => [newInst, ...prev]);
     setShowAddForm(false);
     if (setNotice) setNotice(`Instructor "${newInst.name}" has been successfully added.`);
   }
 
-  function handleToggleStatus(instId) {
-    setInstructors(prev =>
-      prev.map(i => {
-        if (i.id === instId) {
-          const updated = {
-            ...i,
-            status: i.status === "Active" ? "Inactive" : "Active"
-          };
-          if (selectedInstructor && selectedInstructor.id === instId) {
-            setSelectedInstructor(updated);
-          }
-          return updated;
-        }
-        return i;
-      })
-    );
-    if (setNotice) setNotice("Instructor status updated.");
+  async function handleToggleStatus(instId) {
+    const current = instructors.find(i => i.id === instId);
+    try {
+      const saved = await setInstructorActive(instId, current.status !== "Active");
+      setInstructors(prev => prev.map(i => (i.id === instId ? saved : i)));
+      if (selectedInstructor?.id === instId) setSelectedInstructor(saved);
+      if (setNotice) setNotice("Instructor status updated.");
+    } catch (error) {
+      setNotice?.(`Could not update the instructor. ${error.message}`);
+    }
   }
 
-  function handleDeleteInstructor(instId) {
+  async function handleDeleteInstructor(instId) {
     const inst = instructors.find(i => i.id === instId);
-    setInstructors(prev => prev.filter(i => i.id !== instId));
-    if (selectedInstructor && selectedInstructor.id === instId) {
-      setSelectedInstructor(null);
+    if (!window.confirm(`Permanently delete the account for ${inst.name}?`)) return;
+    try {
+      await deleteInstructor(instId);
+      setInstructors(prev => prev.filter(i => i.id !== instId));
+      if (selectedInstructor?.id === instId) setSelectedInstructor(null);
+      if (setNotice) setNotice(`Instructor "${inst.name}" has been deleted.`);
+    } catch (error) {
+      setNotice?.(`Could not delete the instructor. ${error.message}`);
     }
-    if (setNotice) setNotice(`Instructor "${inst?.name || "record"}" has been deleted.`);
   }
 
   return (

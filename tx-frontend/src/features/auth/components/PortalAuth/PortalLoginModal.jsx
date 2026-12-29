@@ -12,14 +12,15 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
-import { loginPortalAccount } from "../../services/portalAuth/portalAuthService";
+import { useAuth } from "../../../../shared/authContext.jsx";
+import { validateLoginForm } from "../../services/portalAuth/portalValidation";
 import { CATEGORY_CONFIGS } from "../../services/portalAuth/portalStorage";
 import ForgotPasswordModal from "./ForgotPasswordModal";
 import "./PortalLoginModal.css";
 
 export default function PortalLoginModal({
   isOpen = false,
-  initialCategory = "institution",
+  initialCategory = "organization",
   initialEmail = "",
   onClose,
   onBack,
@@ -27,7 +28,8 @@ export default function PortalLoginModal({
   onLoginSuccess,
 }) {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory || "institution");
+  const { login } = useAuth();
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || "organization");
   const [email, setEmail] = useState(initialEmail || "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -46,33 +48,33 @@ export default function PortalLoginModal({
     setError("");
   }, [initialCategory, initialEmail, isOpen]);
 
-  const config = CATEGORY_CONFIGS[selectedCategory] || CATEGORY_CONFIGS.institution;
+  const config = CATEGORY_CONFIGS[selectedCategory] || CATEGORY_CONFIGS.organization;
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setIsLoading(true);
 
-    const result = await loginPortalAccount({
-      email,
-      password,
-      rememberMe,
-    });
-
-    setIsLoading(false);
-
-    if (!result.success) {
-      setError(result.error || "Authentication failed. Please check your credentials.");
+    const { isValid, errors } = validateLoginForm({ email, password });
+    if (!isValid) {
+      setError(Object.values(errors)[0]);
       return;
     }
 
-    if (onLoginSuccess) {
-      onLoginSuccess(result.user);
-    } else {
-      if (onClose) onClose();
-      navigate(result.dashboardRoute || "/institution-dashboard", { replace: true });
+    setIsLoading(true);
+    try {
+      const data = await login({ email: email.trim(), password, portal: "institution", remember: rememberMe });
+      if (onLoginSuccess) {
+        onLoginSuccess(data);
+      } else {
+        if (onClose) onClose();
+        navigate(data.target_dashboard, { replace: true });
+      }
+    } catch (loginError) {
+      setError(loginError.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 

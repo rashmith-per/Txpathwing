@@ -61,6 +61,7 @@ export default function EnrollLearnerModal({ isOpen, programs = INITIAL_PROGRAMS
                 value={selectedLearnerId}
                 onChange={(e) => setSelectedLearnerId(e.target.value)}
               >
+                {!SAMPLE_LEARNERS.length && <option value="">No learners yet</option>}
                 {SAMPLE_LEARNERS.map((lrn) => (
                   <option key={lrn.learnerId} value={lrn.learnerId}>
                     {lrn.fullName || lrn.name} ({lrn.learnerId}) — {lrn.department}
@@ -75,6 +76,7 @@ export default function EnrollLearnerModal({ isOpen, programs = INITIAL_PROGRAMS
                 value={selectedProgramId}
                 onChange={(e) => setSelectedProgramId(e.target.value)}
               >
+                {!programs.length && <option value="">No programs yet</option>}
                 {programs.map((prog) => (
                   <option key={prog.id} value={prog.id}>
                     {prog.name || prog.title} ({prog.code})
@@ -100,7 +102,7 @@ export default function EnrollLearnerModal({ isOpen, programs = INITIAL_PROGRAMS
             <button type="button" className="secondary-action" onClick={onClose}>
               Cancel
             </button>
-            <button type="submit" className="primary-action btn-submit">
+            <button type="submit" className="primary-action btn-submit" disabled={!SAMPLE_LEARNERS.length || !programs.length}>
               <CheckCircle2 size={16} /> Confirm Enrollment
             </button>
           </div>

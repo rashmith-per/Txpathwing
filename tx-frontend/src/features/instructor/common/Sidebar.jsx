@@ -121,7 +121,7 @@ export function Sidebar({
             className="avatar inst-avatar"
             title={`${instructorProfile.name} · ${instructorProfile.title}`}
           >
-            {instructorProfile.avatarInitials || "RR"}
+            {instructorProfile.avatarInitials}
           </div>
 
           {!sidebarCollapsed && (

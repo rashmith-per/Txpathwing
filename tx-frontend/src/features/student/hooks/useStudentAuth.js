@@ -1,16 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import { studentStorage } from "../services/studentStorage";
+import { useAuth } from "../../../shared/authContext.jsx";
 
 export function useStudentAuth() {
-  const navigate = useNavigate();
+  const { logout } = useAuth();
   const [userProfile, setUserProfile] = useState(() => studentStorage.getSession());
-
-  // Ensure session is initialized so dashboard is always functional
-  useEffect(() => {
-    studentStorage.initDemoSession();
-    setUserProfile(studentStorage.getSession());
-  }, []);
 
   // Reactive listener to auth changes across tabs/windows
   const syncProfile = useCallback(() => {
@@ -26,10 +20,7 @@ export function useStudentAuth() {
     };
   }, [syncProfile]);
 
-  const handleLogout = useCallback(() => {
-    studentStorage.logout();
-    navigate("/login");
-  }, [navigate]);
+  const handleLogout = useCallback(() => logout("/login"), [logout]);
 
   return {
     userProfile,

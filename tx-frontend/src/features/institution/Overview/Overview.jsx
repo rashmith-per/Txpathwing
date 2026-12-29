@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, FileUp, Users, TrendingUp, Award, BriefcaseBusiness, UserCheck } from "lucide-react";
+import { ArrowRight, FileUp, Users, TrendingUp, Award, BriefcaseBusiness } from "lucide-react";
 import PageHeading from "../Layout/PageHeading.jsx";
 import EventRow from "../Events/EventRow.jsx";
 import { departments } from "./overviewData.js";
@@ -7,123 +7,54 @@ import { initialEvents } from "../Events/eventsData.js";
 import { navigation } from "../sidebarData.js";
 import { matchesSearch } from "../utils.js";
 import { learnerApi } from "../Learners/services/learnerApi.js";
-import { staffApi } from "../Staff/services/staffApi.js";
 import { learningApi } from "../Learnings/services/learningApi.js";
+import { useAuth } from "../../../shared/authContext.jsx";
 import "./Overview.css";
 
 export default function Overview({ search, onNavigate, onSelectEvent }) {
-  const [learnerStats, setLearnerStats] = useState({ total: 12, placementReady: 4, averageProgress: 76 });
-  const [staffStats, setStaffStats] = useState({ activeStaff: 10, totalStaff: 12 });
-  const [learningStats, setLearningStats] = useState({ totalPrograms: 5, activePrograms: 4 });
+  const { profile } = useAuth();
+  const [learnerStats, setLearnerStats] = useState({});
+  const [learningStats, setLearningStats] = useState({});
 
   useEffect(() => {
     let isCurrent = true;
 
-    const fetchAllStats = () => {
-      const getLearnerStatsPromise = typeof learnerApi?.getStatistics === "function"
-        ? learnerApi.getStatistics().catch(() => ({}))
-        : Promise.resolve({});
-
-      const getStaffStatsPromise = typeof staffApi?.getStatistics === "function"
-        ? staffApi.getStatistics().catch(() => ({}))
-        : typeof staffApi?.getStaffStatistics === "function"
-        ? staffApi.getStaffStatistics().then((res) => (res && res.data ? res.data : res)).catch(() => ({}))
-        : Promise.resolve({});
-
-      const getLearningStatsPromise = typeof learningApi?.getStatistics === "function"
-        ? learningApi.getStatistics().catch(() => ({}))
-        : Promise.resolve({});
-
-      Promise.all([getLearnerStatsPromise, getStaffStatsPromise, getLearningStatsPromise])
-        .then(([lStats, sStats, progStats]) => {
+    const fetchStats = () =>
+      Promise.all([learnerApi.getStatistics(), learningApi.getStatistics()])
+        .then(([learners, programmes]) => {
           if (!isCurrent) return;
-          if (lStats && lStats.total !== undefined) setLearnerStats(lStats);
-          if (sStats && sStats.activeStaff !== undefined) setStaffStats(sStats);
-          if (progStats && progStats.totalPrograms !== undefined) setLearningStats(progStats);
+          setLearnerStats(learners);
+          setLearningStats(programmes);
         })
         .catch(() => {});
-    };
 
-    fetchAllStats();
-
-    const handleUpdate = () => {
-      if (isCurrent) fetchAllStats();
-    };
-
-    window.addEventListener("institution_learning_updated", handleUpdate);
-    window.addEventListener("institution_learners_updated", handleUpdate);
-    window.addEventListener("staff_record_created", handleUpdate);
-    window.addEventListener("staff_record_updated", handleUpdate);
-    window.addEventListener("staff_record_deleted", handleUpdate);
-    window.addEventListener("staff_status_changed", handleUpdate);
+    fetchStats();
+    window.addEventListener("institution_learning_updated", fetchStats);
+    window.addEventListener("institution_learners_updated", fetchStats);
 
     return () => {
       isCurrent = false;
-      window.removeEventListener("institution_learning_updated", handleUpdate);
-      window.removeEventListener("institution_learners_updated", handleUpdate);
-      window.removeEventListener("staff_record_created", handleUpdate);
-      window.removeEventListener("staff_record_updated", handleUpdate);
-      window.removeEventListener("staff_record_deleted", handleUpdate);
-      window.removeEventListener("staff_status_changed", handleUpdate);
+      window.removeEventListener("institution_learning_updated", fetchStats);
+      window.removeEventListener("institution_learners_updated", fetchStats);
     };
   }, []);
 
   const visibleEvents = initialEvents.filter((event) => matchesSearch(event, search));
+  const totalLearners = learnerStats.total || 0;
 
   const dynamicMetrics = [
-    {
-      label: "ENROLLED LEARNERS",
-      value: learnerStats.total ? learnerStats.total.toLocaleString() : "12",
-      note: `${learnerStats.activeThisTerm || 0} active this term`,
-      page: "Learners",
-      positive: true,
-      icon: Users,
-      tone: "blue"
-    },
-    {
-      label: "ACTIVE FACULTY & STAFF",
-      value: staffStats.activeStaff ? staffStats.activeStaff.toString() : "10",
-      note: `${staffStats.teachingStaff || 0} teaching faculty`,
-      page: "Staff Management",
-      positive: true,
-      icon: UserCheck,
-      tone: "indigo"
-    },
-    {
-      label: "PROGRAMME COMPLETION",
-      value: `${learnerStats.averageProgress || 76}%`,
-      note: "Cohort 2026–27",
-      page: "Programmes",
-      positive: true,
-      icon: TrendingUp,
-      tone: "green"
-    },
-    {
-      label: "PLACEMENT-READY",
-      value: learnerStats.placementReady ? learnerStats.placementReady.toString() : "4",
-      note: "Interview eligible",
-      page: "Learners",
-      positive: true,
-      icon: BriefcaseBusiness,
-      tone: "teal"
-    },
-    {
-      label: "ACTIVE PROGRAMMES",
-      value: learningStats.activePrograms ? learningStats.activePrograms.toString() : "4",
-      note: `${learningStats.totalPrograms || 5} pathways total`,
-      page: "Learning",
-      positive: false,
-      icon: Award,
-      tone: "amber"
-    }
+    { label: "ENROLLED LEARNERS", value: totalLearners.toLocaleString(), note: `${learnerStats.activeThisTerm || 0} active this term`, page: "Learners", icon: Users, tone: "blue" },
+    { label: "PROGRAMME COMPLETION", value: `${learnerStats.averageProgress || 0}%`, note: "Average learner progress", page: "Programmes", icon: TrendingUp, tone: "green" },
+    { label: "PLACEMENT-READY", value: String(learnerStats.placementReady || 0), note: "Interview eligible", page: "Learners", icon: BriefcaseBusiness, tone: "teal" },
+    { label: "ACTIVE PROGRAMMES", value: String(learningStats.activePrograms || 0), note: `${learningStats.totalPrograms || 0} pathways total`, page: "Learning", icon: Award, tone: "amber" }
   ];
 
   return (
     <>
       <PageHeading
-        eyebrow="INSTITUTION OVERVIEW"
-        title="KITS Warangal"
-        description={`${learnerStats.total || 12} enrolled learners across 6 departments · industry-academia programme, batch 2026–27`}
+        eyebrow="ORGANIZATION OVERVIEW"
+        title={profile?.entity_name || "Your organization"}
+        description={`${totalLearners.toLocaleString()} enrolled ${totalLearners === 1 ? "learner" : "learners"}`}
       >
         <button className="primary-action" type="button" onClick={() => onNavigate("Learners")}>
           <FileUp size={16} />Learners Directory
@@ -145,8 +76,7 @@ export default function Overview({ search, onNavigate, onSelectEvent }) {
                 <span className={`metric-icon metric-icon-${metric.tone}`}><Icon size={17} /></span>
               </div>
               <strong className="metric-value">{metric.value}</strong>
-              <div className={`metric-note${metric.positive ? " metric-positive" : ""}`}>
-                {metric.positive && <span aria-hidden="true">↑</span>}
+              <div className="metric-note">
                 {metric.note}
                 <ArrowRight size={13} />
               </div>
@@ -162,6 +92,7 @@ export default function Overview({ search, onNavigate, onSelectEvent }) {
             <span>Current term</span>
           </header>
           <div className="department-chart" role="img" aria-label="Programme completion by department">
+            {!departments.length && <p className="empty-events">No completion data yet.</p>}
             {departments.map((department) => (
               <div className="department-row" key={department.name}>
                 <span className="department-name">{department.name}</span>
@@ -184,14 +115,14 @@ export default function Overview({ search, onNavigate, onSelectEvent }) {
           <div className="event-list">
             {visibleEvents.length
               ? visibleEvents.map((event) => <EventRow key={event.title} event={event} onSelect={onSelectEvent} />)
-              : <p className="empty-events">No matching events.</p>}
+              : <p className="empty-events">{search ? "No matching events." : "No events yet."}</p>}
           </div>
         </section>
       </div>
 
       <section className="panel overview-shortcuts">
         <header className="panel-header">
-          <h2>Institution workspace</h2>
+          <h2>Organization workspace</h2>
           <span>Quick access</span>
         </header>
         <div className="shortcut-grid">

@@ -5,16 +5,15 @@ import Login from "../Login/Login";
 import CategorySelectionModal from "./CategorySelectionModal";
 import PortalRegistrationModal from "./PortalRegistrationModal";
 import PortalLoginModal from "./PortalLoginModal";
-import { CATEGORY_CONFIGS } from "../../services/portalAuth/portalStorage";
 
 /**
  * Unified Portal Authentication Coordinator
- * Orchestrates: 4-role selection -> 3-category selection -> Dynamic Registration -> Login -> Dashboards
+ * Orchestrates: 3-portal selection -> 3-category selection -> Dynamic Registration -> Login -> Dashboards
  */
 export default function PortalAuthFlow({
   isOpen = false,
   initialView = "role-selection", // "role-selection" | "category-selection" | "register" | "login" | "standard-login"
-  initialCategory = "institution",
+  initialCategory = "organization",
   initialRole = "student",
   onClose,
 }) {
@@ -28,13 +27,13 @@ export default function PortalAuthFlow({
 
   if (!isOpen) return null;
 
-  // Step 2: Handle 4-role selection
+  // Step 2: Handle portal selection
   const handleSelectRole = (roleKey) => {
     if (roleKey === "institution") {
       // Step 3 & 4: Open 3-category selection (Institution, Organization, Company)
       setCurrentView("category-selection");
     } else {
-      // Standard student, instructor, admin login
+      // Student and Management login
       setSelectedRole(roleKey);
       setCurrentView("standard-login");
     }
@@ -65,24 +64,22 @@ export default function PortalAuthFlow({
     setCurrentView("login");
   };
 
-  // Step 14: After successful login, redirect to dashboard based on category
-  const handleLoginSuccess = (user) => {
+  // Step 14: After successful login, open the dashboard the server chose
+  const handleLoginSuccess = (session) => {
     if (onClose) onClose();
-    const targetRoute =
-      CATEGORY_CONFIGS[user.category]?.dashboardPath || "/institution-dashboard";
-    navigate(targetRoute, { replace: true });
+    navigate(session.target_dashboard, { replace: true });
   };
 
   return (
     <>
-      {/* 1. Welcome to Pathwing Portal (4 Roles) */}
+      {/* 1. Welcome to Pathwing Portal (3 portals) */}
       <DashboardSelectionModal
         isOpen={currentView === "role-selection"}
         onClose={onClose}
         onSelectRole={handleSelectRole}
       />
 
-      {/* 2. Standard Login (Student, Instructor, Admin) */}
+      {/* 2. Standard Login (Student, Management) */}
       <Login
         isOpen={currentView === "standard-login"}
         selectedRole={selectedRole}
@@ -96,7 +93,7 @@ export default function PortalAuthFlow({
         onClose={onClose}
         onBack={() => setCurrentView("role-selection")}
         onSelectCategory={handleSelectCategory}
-        onSwitchToLogin={() => handleSwitchToLogin("institution")}
+        onSwitchToLogin={() => handleSwitchToLogin("organization")}
       />
 
       {/* 4. Dynamic Registration Form */}

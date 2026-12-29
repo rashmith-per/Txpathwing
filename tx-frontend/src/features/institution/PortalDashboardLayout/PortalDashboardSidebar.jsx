@@ -123,7 +123,7 @@ export default function PortalDashboardSidebar({
           </div>
           <div className="pdb-profile-details">
             <strong>{user?.username || "Admin"}</strong>
-            <span>{user?.email || "admin@workspace.com"}</span>
+            <span>{user?.email}</span>
           </div>
         </div>
 

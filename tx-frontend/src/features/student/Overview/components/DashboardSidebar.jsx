@@ -12,13 +12,14 @@ import {
   ClipboardCheck,
   Award,
   Trophy,
+  Compass,
 } from "lucide-react";
 
 export default function DashboardSidebar({
   userProfile,
   activeTab,
   onTabClick,
-  enrollmentsCount = 2,
+  enrollmentsCount = 0,
   mobileOpen = false,
   onCloseMobile,
   onLogout,
@@ -28,23 +29,24 @@ export default function DashboardSidebar({
       section: "LEARN",
       items: [
         { name: "Dashboard", icon: LayoutDashboard },
-        { name: "My courses", icon: BookOpen, count: enrollmentsCount || 2 },
+        { name: "My courses", icon: BookOpen, count: enrollmentsCount },
+        { name: "Explore courses", icon: Compass },
         { name: "Chat Instructor", icon: MessageSquare },
-        { name: "Coding lab", icon: Code2, count: 3 },
+        { name: "Coding lab", icon: Code2 },
       ],
     },
     {
       section: "PROGRESS",
       items: [
-        { name: "Assessments", icon: ClipboardCheck, count: 6 },
-        { name: "Certificates", icon: Award, count: 3 },
+        { name: "Assessments", icon: ClipboardCheck },
+        { name: "Certificates", icon: Award },
       ],
     },
     {
       section: "NEXT",
       items: [
         { name: "Careers", icon: Briefcase },
-        { name: "Leaderboard", icon: Trophy, count: "Top 5%" },
+        { name: "Leaderboard", icon: Trophy },
       ],
     },
   ];
@@ -53,7 +55,7 @@ export default function DashboardSidebar({
     <aside className={`dashboard-sidebar ${mobileOpen ? "open" : ""}`}>
       {/* Brand */}
       <div className="sidebar-brand">
-        <Link to="/" className="brand-link" title="Return to Home">
+        <Link to="/student/dashboard" className="brand-link" title="Dashboard">
           <img src={txIcon} alt="TX Pathwing" className="brand-logo-img" />
           <span className="brand-name">Pathwing</span>
         </Link>
@@ -73,7 +75,7 @@ export default function DashboardSidebar({
         <div className="sidebar-student-badge">
           <span className="sidebar-student-dot" />
           <span className="sidebar-student-email">
-            {userProfile?.email || "student@pathwing.com"}
+            {userProfile?.email}
           </span>
         </div>
       </div>

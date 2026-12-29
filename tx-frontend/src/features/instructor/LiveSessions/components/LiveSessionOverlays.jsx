@@ -118,8 +118,7 @@ export function Empty({ onCreate }) {
       </span>
       <h2>No live sessions yet</h2>
       <p>
-        Schedule your first live class and it will appear here. Your learners are
-        notified the moment you publish a session.
+        Schedule your first live class and it will appear here.
       </p>
       <button className="ls-btn primary big" onClick={onCreate}>
         <Icon n="plus" s={18} />

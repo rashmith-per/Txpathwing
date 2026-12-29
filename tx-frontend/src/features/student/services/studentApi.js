@@ -4,21 +4,15 @@
  * syllabus topic progress, and dynamic skill profiles.
  */
 
-import { COURSE_CATALOGUE, getCourseByIdOrCode } from "./courseCatalogue.data.js";
+import { getCourseByIdOrCode } from "./courseCatalogue.data.js";
 import { learningProgressService } from "./learningProgress.service.js";
-import { skillProfileService } from "./skillProfile.service.js";
 import {
   STORAGE_KEYS,
-  ensureDemoProgressSeeded,
   getAllTopicProgress,
   saveAllTopicProgress,
 } from "./studentStorage.service.js";
 
 export const studentApi = {
-  init() {
-    ensureDemoProgressSeeded();
-  },
-
   getAllTopicProgress() {
     return getAllTopicProgress();
   },
@@ -28,7 +22,6 @@ export const studentApi = {
   },
 
   async getEnrollments() {
-    ensureDemoProgressSeeded();
     const allProgress = this.getAllTopicProgress();
 
     let rawList = [];
@@ -39,12 +32,7 @@ export const studentApi = {
       rawList = [];
     }
 
-    if (!Array.isArray(rawList) || rawList.length === 0) {
-      rawList = [
-        { courseId: "aws-dop", code: "AWS-DOP" },
-        { courseId: "java-fs", code: "JAVA-FS" },
-      ];
-    }
+    if (!Array.isArray(rawList)) rawList = [];
 
     return rawList
       .map((item) => {
@@ -86,7 +74,6 @@ export const studentApi = {
   },
 
   async getCourseLearningDetails(courseId) {
-    ensureDemoProgressSeeded();
     const course = getCourseByIdOrCode(courseId);
     if (!course) throw new Error(`Course not found: ${courseId}`);
 
@@ -107,7 +94,6 @@ export const studentApi = {
   },
 
   async enrollCourse(courseInput) {
-    ensureDemoProgressSeeded();
     const rawId = typeof courseInput === "string" ? courseInput : courseInput?.id || courseInput?.code;
     const course = getCourseByIdOrCode(rawId);
 
@@ -155,7 +141,6 @@ export const studentApi = {
   },
 
   async updateTopicProgress({ courseId, topicId, status }) {
-    ensureDemoProgressSeeded();
     const course = getCourseByIdOrCode(courseId);
     if (!course) throw new Error(`Course not found: ${courseId}`);
 
@@ -222,22 +207,5 @@ export const studentApi = {
     }
 
     this.saveAllTopicProgress(allProgress);
-  },
-
-  async getSkillProfile() {
-    const enrollments = await this.getEnrollments();
-    const allProgress = this.getAllTopicProgress();
-    return skillProfileService.calculateSkillProfile(enrollments, allProgress);
-  },
-
-  async getRecommendedCourses() {
-    const enrollments = await this.getEnrollments();
-    const enrolledIds = new Set(
-      enrollments.map((e) => (e.courseId || e.id || e.code || "").toLowerCase())
-    );
-
-    return COURSE_CATALOGUE.filter(
-      (c) => !enrolledIds.has(c.id.toLowerCase()) && !enrolledIds.has(c.code.toLowerCase())
-    );
   },
 };

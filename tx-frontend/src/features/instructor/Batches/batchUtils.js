@@ -1,15 +1,5 @@
 // Helper function to resolve category from course name
 export function getCategoryForCourse(courseTitle = "") {
-  const map = {
-    "Java Full Stack Development": "Software Development",
-    "AWS DevOps Engineer Professional": "Cloud & DevOps",
-    "AWS DevOps Spring Intensive 2027": "Cloud & DevOps",
-    "React 19 & Next.js Full Stack Engineering": "Web Development",
-    "Distributed Microservices & Kubernetes Architecture": "System Architecture"
-  };
-
-  if (map[courseTitle]) return map[courseTitle];
-
   const lower = (courseTitle || "").toLowerCase();
   if (lower.includes("aws") || lower.includes("cloud") || lower.includes("devops") || lower.includes("azure")) {
     return "Cloud & DevOps";

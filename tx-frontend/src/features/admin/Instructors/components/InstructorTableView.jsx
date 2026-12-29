@@ -60,7 +60,7 @@ export function InstructorTableView({
                   </td>
                   <td>
                     <span className="inst-stat-chip">
-                      <BookOpen size={13} style={{ color: "#4f46e5" }} /> {inst.coursesCount || 1}
+                      <BookOpen size={13} style={{ color: "#4f46e5" }} /> {inst.coursesCount || 0}
                     </span>
                   </td>
                   <td>
@@ -70,7 +70,7 @@ export function InstructorTableView({
                   </td>
                   <td>
                     <span className="inst-rating-cell">
-                      <Star size={13} className="text-warning fill-warning" /> {inst.rating || 4.8}
+                      <Star size={13} className="text-warning fill-warning" /> {inst.rating || "—"}
                     </span>
                   </td>
                   <td>

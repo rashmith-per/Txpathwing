@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, ArrowDownToLine, ArrowRight, Clock3, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, ArrowRight } from "lucide-react";
 import PageHeading from "../Layout/PageHeading.jsx";
 import StatusTag from "../Layout/StatusTag.jsx";
 import DataTable from "../Layout/DataTable.jsx";
@@ -50,7 +50,7 @@ export default function Compliance({ search, showMessage }) {
     }));
 
   const exportRegister = () => {
-    downloadCsv("kits-compliance.csv", [
+    downloadCsv("compliance.csv", [
       ["Requirement", "Category", "Due", "Owner", "Status"],
       ...reqsList.map((item) => [item.name, item.category, item.due, item.owner, item.state])
     ]);
@@ -62,9 +62,9 @@ export default function Compliance({ search, showMessage }) {
       <PageHeading
         eyebrow="GOVERNANCE · COMPLIANCE"
         title="Compliance"
-        description="Track institutional requirements, owners, due dates, and review status."
+        description="Track organization requirements, owners, due dates, and review status."
       >
-        <button className="secondary-action" type="button" onClick={exportRegister}>
+        <button className="secondary-action" type="button" onClick={exportRegister} disabled={!reqsList.length}>
           <ArrowDownToLine size={16} />Export register
         </button>
       </PageHeading>
@@ -75,26 +75,10 @@ export default function Compliance({ search, showMessage }) {
         <div className="table-toolbar">
           <div>
             <h2>Compliance register</h2>
-            <p>Current term · 2026–27</p>
+            <p>Requirements and their review status.</p>
           </div>
-          <div className="compliance-callout"><Clock3 size={15} />Next deadline: 12 Sep 2026</div>
         </div>
-        <DataTable columns={["REQUIREMENT", "DUE DATE", "OWNER", "STATUS", "ACTIONS"]} rows={rows} />
-      </section>
-
-      <section className="panel compliance-note">
-        <ShieldCheck size={18} />
-        <div>
-          <strong>Institutional data is up to date</strong>
-          <p>Last register update: 08 Sep 2026 · 09:40 IST</p>
-        </div>
-        <button
-          className="text-action"
-          type="button"
-          onClick={() => showMessage("Compliance register checked and refreshed.")}
-        >
-          Refresh <Activity size={14} />
-        </button>
+        <DataTable columns={["REQUIREMENT", "DUE DATE", "OWNER", "STATUS", "ACTIONS"]} rows={rows} emptyText="No requirements yet." />
       </section>
 
       <ComplianceReviewModal

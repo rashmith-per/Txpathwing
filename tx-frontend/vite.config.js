@@ -14,6 +14,10 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    // Django in development. Production can set VITE_API_BASE_URL instead.
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+    },
     watch: {
       ignored: ['**/*.zip'],
     },

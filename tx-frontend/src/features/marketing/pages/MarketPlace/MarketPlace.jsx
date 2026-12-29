@@ -1,78 +1,33 @@
 import React, { useMemo, useState } from "react";
+import { useAuth } from "../../../../shared/authContext.jsx";
 import { useNavigate } from "react-router-dom";
 import { Clock, Calendar, Users } from "lucide-react";
 
 import "./MarketPlace.css";
 import MarketHeroSec from "./MarketHeroSec";
-import { courses } from "./coursesList";
+import { usePublicCourses } from "../../../../shared/courses/publicCourses.js";
+import { COURSE_CATEGORIES } from "../../../../shared/courses/courseCategories.js";
 import Login from "../../../auth/components/Login/Login";
 
 
 export default function Marketplace() {
+  const { user } = useAuth();
   const navigate = useNavigate();
 
+  const { data, error } = usePublicCourses();
   const [activeCategory, setActiveCategory] = useState("All");
-  const [activeLevel, setActiveLevel] = useState("All levels");
-  const [activePrice, setActivePrice] = useState("All");
 
   const [loginOpen, setLoginOpen] = useState(false);
-  const [redirectTo, setRedirectTo] = useState("/");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
 
-  const categoryMap = {
-    All: "All",
-    "Software Development": "Software Development",
-    Testing: "Testing",
-    "UI/UX Design": "UI/UX Design",
-    DevOps: "Cloud & DevOps",
-    "AI/ML": "AI & Data",
-    "Data Science": "Data Science",
-    "Soft Skills": "Soft Skills",
-  };
-
-  const filtered = useMemo(() => {
-    const selectedCategory =
-      categoryMap[activeCategory] || activeCategory;
-
-    return courses.filter((course) => {
-      if (
-        selectedCategory !== "All" &&
-        course.category !== selectedCategory
-      ){
-        return false;
-      }
-
-      if (
-        activeLevel !== "All levels" &&
-        course.level !== activeLevel
-      ) {
-        return false;
-      }
-
-      if (
-        activePrice === "Free" &&
-        course.price !== "₹0"
-      ) {
-        return false;
-      }
-
-      if (
-        activePrice === "Paid" &&
-        course.price === "₹0"
-      ) {
-        return false;
-      }
-
-      return true;
-    });
-  }, [activeCategory, activeLevel, activePrice]);
-
+  const filtered = useMemo(
+    () => (data ?? []).filter((course) => activeCategory === "All" || course.category === activeCategory),
+    [data, activeCategory],
+  );
 
   const handleCourseClick = (course) => {
-    const coursePath = `/course/${course.id.toLowerCase()}`;
-    const loggedIn = localStorage.getItem("isLoggedIn") === "true";
-    if (loggedIn) {
+    const coursePath = `/course/${course.id}`;
+    if (user) {
       navigate(coursePath);
     } else {
       setSelectedCourse(coursePath);
@@ -130,7 +85,6 @@ export default function Marketplace() {
         initialView="signup"
         onClose={() => setLoginOpen(false)}
         onLoginSuccess={() => {
-          setIsLoggedIn(true);
           setLoginOpen(false);
 
           if (selectedCourse) {
@@ -168,16 +122,7 @@ export default function Marketplace() {
             </div>
 
             <div className="category-list">
-              {[
-                "All",
-                "Software Development",
-                "Testing",
-                "UI/UX Design",
-                "DevOps",
-                "AI/ML",
-                "Data Science",
-                "Soft Skills",
-              ].map((category) => (
+              {["All", ...COURSE_CATEGORIES].map((category) => (
                 <button
                   key={category}
                   type="button"
@@ -219,11 +164,7 @@ export default function Marketplace() {
                   }
                 >
                   <div className="course-image-wrapper">
-                    <img
-                      src={course.image}
-                      alt={course.title}
-                      className="course-image"
-                    />
+                    <div className="course-image course-image-placeholder">{course.title}</div>
                   </div>
 
                   <div className="course-card-content">
@@ -242,16 +183,16 @@ export default function Marketplace() {
                           <span>Duration: {course.duration}</span>
                         </div>
                       )}
-                      {course.lessons && (
-                        <div className="course-meta-row">
-                          <Calendar size={16} className="course-meta-icon" />
-                          <span>Schedule: {course.lessons}</span>
-                        </div>
-                      )}
-                      {course.students && (
+                      {course.instructor && (
                         <div className="course-meta-row">
                           <Users size={16} className="course-meta-icon" />
-                          <span>{course.students}</span>
+                          <span>{course.instructor}</span>
+                        </div>
+                      )}
+                      {course.level && (
+                        <div className="course-meta-row">
+                          <Calendar size={16} className="course-meta-icon" />
+                          <span>{course.level} · {course.status}</span>
                         </div>
                       )}
                     </div>
@@ -260,13 +201,6 @@ export default function Marketplace() {
                       <span className="current-price">
                         {course.price}
                       </span>
-
-                      {course.oldPrice &&
-                        course.oldPrice !== "₹0" && (
-                          <span className="previous-price">
-                            {course.oldPrice}
-                          </span>
-                        )}
                     </div>
 
                     <div className="course-actions">
@@ -311,17 +245,11 @@ export default function Marketplace() {
                 </h3>
 
                 <p>
-                  Try changing your category,
-                  level or price filter.
+                  {error || (data === null ? "Loading courses..." : "No courses have been published here yet.")}
                 </p>
               </div>
             )}
           </main>
-        </div>
-
-        <div className="mp-footer">
-          Showing {filtered.length} of 14 sample courses · full
-          catalogue lists 148.
         </div>
       </div>
     </div>

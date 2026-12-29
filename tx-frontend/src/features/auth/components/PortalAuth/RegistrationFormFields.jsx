@@ -91,7 +91,7 @@ export default function RegistrationFormFields({
             <input
               id="reg-password"
               type={showPassword ? "text" : "password"}
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 8 characters"
               value={form.password}
               onChange={(e) => handleChange("password", e.target.value)}
               required

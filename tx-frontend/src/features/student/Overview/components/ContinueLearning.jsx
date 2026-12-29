@@ -39,10 +39,10 @@ export default function ContinueLearning({
             <BookOpen size={40} color="#94a3b8" />
             <h4>No courses found</h4>
             <p>
-              No enrolled courses match your current search or filter. Explore our marketplace catalogue to begin!
+              No enrolled courses match your current search or filter. Explore the available courses.
             </p>
-            <Link to="/marketplace" className="empty-browse-btn">
-              Explore Marketplace Courses
+            <Link to="/student/explore" className="empty-browse-btn">
+              Explore Courses
             </Link>
           </div>
         ) : (

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -18,13 +17,14 @@ import Reports from "./Reports";
 import { HackathonSidebar } from "./components/HackathonSidebar";
 import { getRound1Teams, getRound2Teams, getRound3Teams } from "./hackathonApi";
 import "./HackathonDashboard.css";
+import { useAuth } from "../../shared/authContext.jsx";
 
 const HackathonDashboard = () => {
+  const { logout } = useAuth();
   const [active, setActive] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [badges, setBadges] = useState({ round1: 0, round2: 0, round3: 0 });
 
-  const navigate = useNavigate();
 
   const updateBadges = async () => {
     try {
@@ -107,7 +107,7 @@ const HackathonDashboard = () => {
         navItems={navItems}
         active={active}
         setActive={setActive}
-        onLogout={() => navigate("/")}
+        onLogout={() => logout("/")}
       />
 
       <div className="hd-main">

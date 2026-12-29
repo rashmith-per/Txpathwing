@@ -1,8 +1,14 @@
 import React from "react";
 import { Plus, Pencil, X } from "lucide-react";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
+import { COURSE_CATEGORIES } from "../../../../shared/courses/courseCategories.js";
 
-export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) {
+export function CourseModal({ mode, formData, setFormData, instructors = [], onClose, onSubmit }) {
+  // A category saved before these choices existed stays selectable until changed.
+  const categories = [...new Set([...COURSE_CATEGORIES, formData.category].filter(Boolean))];
+  // Active accounts, plus whoever already holds this course.
+  const options = instructors.filter(i => i.status === "Active" || i.id === formData.instructor_id);
+
   function handleChange(field, value) {
     setFormData(prev => ({ ...prev, [field]: value }));
   }
@@ -45,13 +51,18 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
 
               <div className="adm-form-field">
                 <label>Lead Instructor *</label>
-                <input
-                  type="text"
+                <select
                   required
-                  placeholder="e.g. Dr. R. Sharma"
-                  value={formData.instructor}
-                  onChange={e => handleChange("instructor", e.target.value)} {...FIELD_RULES.personName}
-                />
+                  value={formData.instructor_id || ""}
+                  onChange={e => handleChange("instructor_id", e.target.value)}
+                >
+                  <option value="" disabled>
+                    {options.length ? "Select an instructor" : "No instructors yet: add one first"}
+                  </option>
+                  {options.map(i => (
+                    <option key={i.id} value={i.id}>{i.name} ({i.email})</option>
+                  ))}
+                </select>
               </div>
 
               <div className="adm-form-field">
@@ -71,12 +82,9 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   value={formData.category}
                   onChange={e => handleChange("category", e.target.value)}
                 >
-                  <option value="Programming">Programming</option>
-                  <option value="Data Science">Data Science</option>
-                  <option value="Cloud Computing">Cloud Computing</option>
-                  <option value="Cybersecurity">Cybersecurity</option>
-                  <option value="Design">Design</option>
-                  <option value="Business">Business</option>
+                  {categories.map(name => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
                 </select>
               </div>
 
@@ -89,7 +97,6 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   <option value="Published">Published</option>
                   <option value="Upcoming">Upcoming</option>
                   <option value="Ongoing">Ongoing</option>
-                  <option value="Pending Review">Pending Review</option>
                 </select>
               </div>
 
@@ -113,30 +120,6 @@ export function CourseModal({ mode, formData, setFormData, onClose, onSubmit }) 
                   <option value="Intermediate">Intermediate</option>
                   <option value="Advanced">Advanced</option>
                 </select>
-              </div>
-
-              <div className="adm-form-field">
-                <label>Enrollments Count</label>
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="e.g. 420"
-                  value={formData.enrollments}
-                  onChange={e => handleChange("enrollments", e.target.value)}
-                />
-              </div>
-
-              <div className="adm-form-field">
-                <label>Rating (1.0 - 5.0)</label>
-                <input
-                  type="number"
-                  step="0.1"
-                  min="1"
-                  max="5"
-                  placeholder="e.g. 4.8"
-                  value={formData.rating}
-                  onChange={e => handleChange("rating", e.target.value)}
-                />
               </div>
 
               <div className="adm-form-field">

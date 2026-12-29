@@ -7,7 +7,6 @@ import {
   clock,
   labelOf,
   whenText,
-  NAMES,
   Icon
 } from "../liveSessionsData.js";
 
@@ -47,8 +46,6 @@ export function SessionCard({
       : `Ended ${rel(now - b)} ago`;
 
   const seat = Math.min(100, Math.round((s.registered / s.capacity) * 100));
-  const shown = Math.min(4, s.registered);
-  const extra = s.registered - shown;
 
   const tilt = (e) => {
     const el = e.currentTarget;
@@ -132,22 +129,7 @@ export function SessionCard({
       )}
       <div className="ls-seats">
         <div className="ls-seatrow">
-          {s.registered > 0 ? (
-            <div className="ls-avs">
-              {Array.from({ length: shown }, (_, k) => (
-                <span key={k} style={{ "--k": k }}>
-                  {NAMES[(s.id + k) % NAMES.length]}
-                </span>
-              ))}
-              {extra > 0 && (
-                <span className="more" style={{ "--k": shown }}>
-                  +{Math.min(extra, 99)}
-                </span>
-              )}
-            </div>
-          ) : (
-            <span className="ls-faint">No registrations yet</span>
-          )}
+          <span className="ls-faint">{s.registered > 0 ? "Registrations" : "No registrations yet"}</span>
           <b>
             {s.registered}
             <small> / {s.capacity} seats</small>

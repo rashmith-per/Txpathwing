@@ -1,29 +1,19 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import "./LiveSessions.css";
 import {
-  makeSamples,
   load,
   save,
   startOf,
   statusOf,
   whenText,
-  LIFETIME_ATTENDEES,
-  AVG_RATING,
-  SEED_DEMO,
-  DEMO_CONTROLS,
   Icon
 } from "./liveSessionsData.js";
 import { SessionCard } from "./components/SessionCard.jsx";
 import { ScheduleSessionPage } from "./components/ScheduleSessionPage.jsx";
 import { Stat, Empty, Toast, Leave } from "./components/LiveSessionOverlays.jsx";
 
-export default function LiveSessions({ sessions: propSessions, onAddSession }) {
-  const [sessions, setSessions] = useState(() => {
-    const loaded = load();
-    if (loaded && loaded.length) return loaded;
-    if (propSessions && propSessions.length) return propSessions;
-    return makeSamples(new Date());
-  });
+export default function LiveSessions({ courses = [] }) {
+  const [sessions, setSessions] = useState(load);
 
   const [view, setView] = useState("overview");
   const [filter, setFilter] = useState("all");
@@ -76,14 +66,7 @@ export default function LiveSessions({ sessions: propSessions, onAddSession }) {
   const goBack = () => (dirty ? setLeaveAsk(true) : leave());
 
   const handleSave = (s) => {
-    setSessions((p) => (!p.length && SEED_DEMO ? [s, ...makeSamples(new Date())] : [s, ...p]));
-    if (typeof onAddSession === "function") {
-      try {
-        onAddSession(s);
-      } catch {
-        /* ignore */
-      }
-    }
+    setSessions((p) => [s, ...p]);
     setDirty(false);
     setView("overview");
     setFilter("all");
@@ -129,7 +112,7 @@ export default function LiveSessions({ sessions: propSessions, onAddSession }) {
           <p>
             {scheduling
               ? "Fill in the details. The preview on the right updates as you type."
-              : "Host live engineering sessions, teach in real time and keep every learner engaged — all from one calm, focused classroom."}
+              : "Host live engineering sessions, teach in real time and keep every learner engaged."}
           </p>
         </div>
         {!scheduling && (
@@ -141,7 +124,7 @@ export default function LiveSessions({ sessions: propSessions, onAddSession }) {
       </div>
 
       {scheduling ? (
-        <ScheduleSessionPage onBack={goBack} onDirty={setDirty} onSave={handleSave} />
+        <ScheduleSessionPage courses={courses.map((c) => c.title)} onBack={goBack} onDirty={setDirty} onSave={handleSave} />
       ) : (
         <>
           <div className="ls-stats">
@@ -158,54 +141,7 @@ export default function LiveSessions({ sessions: propSessions, onAddSession }) {
                   : "Ready when you are"
               }
             />
-            <Stat
-              i={1}
-              icon="users"
-              label="Total live attendees"
-              val={LIFETIME_ATTENDEES}
-              sub="Learners joined live classrooms"
-            />
-            <Stat
-              i={2}
-              icon="star"
-              label="Session engagement"
-              val={AVG_RATING}
-              dec={2}
-              unit="stars"
-              sub="Average learner rating"
-            />
           </div>
-          {DEMO_CONTROLS && (
-            <div className="ls-demo">
-              <div>
-                <b>Live demo controls</b>
-                <p>Preview the empty state first, then switch to a classroom with sessions.</p>
-              </div>
-              <div className="ls-toggle" role="group" aria-label="Demo mode">
-                <button
-                  className={sessions.length ? "on" : ""}
-                  onClick={() => {
-                    if (!sessions.length) {
-                      setSessions(makeSamples(new Date()));
-                      setFilter("all");
-                      setQ("");
-                    }
-                  }}
-                >
-                  Show Demo: With Sessions
-                </button>
-                <button
-                  className={!sessions.length ? "on" : ""}
-                  onClick={() => {
-                    setSessions([]);
-                    setQ("");
-                  }}
-                >
-                  Show Demo: No Sessions
-                </button>
-              </div>
-            </div>
-          )}
           {!sessions.length ? (
             <Empty onCreate={() => setView("schedule")} />
           ) : (

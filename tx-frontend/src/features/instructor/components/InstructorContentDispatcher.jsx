@@ -1,177 +1,66 @@
 import React from "react";
+import { Activity, Award, HelpCircle, Star, Users } from "lucide-react";
 import { Overview } from "../Overview/Overview";
 import { MyCourses } from "../MyCourses/MyCourses";
-import { AICourseBuilder } from "../AICourseBuilder/AICourseBuilder";
 import { Batches } from "../Batches/Batches";
 import { AssessmentEvaluationModule } from "../Evaluation/AssessmentEvaluationModule";
-import { Assignments } from "../Assignments/Assignments";
-import { Learners } from "../Learners/Learners";
 import { LiveSessions } from "../LiveSessions/LiveSessions";
-import { Certificates } from "../Certificates/Certificates";
-import { QnA } from "../QnA/QnA";
-import { Reviews } from "../Reviews/Reviews";
-import { Analytics } from "../Analytics/Analytics";
-import { RevenueAnalytics } from "../RevenueAnalytics";
 import { Settings } from "../Settings/Settings";
+import { EmptyModule } from "../common/EmptyModule";
 
-export function InstructorContentDispatcher({
-  page,
-  profile,
-  courses,
-  earnings,
-  attentionItems,
-  learners,
-  reviews,
-  assignments,
-  batches,
-  batchAssessments,
-  assessmentAssignments,
-  studentEvaluations,
-  liveSessions,
-  qna,
-  certificates,
-  analytics,
-  assessmentSubView,
-  setAssessmentSubView,
-  pendingOpenCreateCourse,
-  setPendingOpenCreateCourse,
-  handleNavigate,
-  handleCreateCourse,
-  handleUpdateCourse,
-  handleDeleteOrArchiveCourse,
-  handleRestoreCourse,
-  handleSyncCourseSyllabus,
-  handleAddBatch,
-  handleDeleteBatch,
-  handleUpdateBatch,
-  handleGradeAssignment,
-  handleCreateBatchAssessment,
-  handleAssignAssessmentStudents,
-  handleSaveStudentEvaluation,
-  handleAddLiveSession,
-  handleIssueCertificate,
-  handleAnswerQnA,
-  handleResolveAttentionItem,
-  handleUpdateProfile
-}) {
+const EMPTY_PAGES = {
+  Learners: [Users, "No learners yet"],
+  Certificates: [Award, "No certificates issued yet"],
+  "Q&A Forum": [HelpCircle, "No questions yet"],
+  Reviews: [Star, "No reviews yet"],
+  Analytics: [Activity, "No analytics to show yet"],
+};
+
+export function InstructorContentDispatcher(props) {
+  const { page, profile, courses, batches, handleNavigate } = props;
+
   return (
     <main className="instructor-main">
-      {page === "Dashboard" && (
-        <Overview
-          instructorProfile={profile}
-          earningsData={earnings}
-          attentionItems={attentionItems}
-          reviews={reviews}
-          onNavigate={handleNavigate}
-          onCreateCourse={() => {
-            setPendingOpenCreateCourse(true);
-            handleNavigate("My Courses");
-          }}
-          onResolveItem={handleResolveAttentionItem}
-        />
-      )}
+      {page === "Dashboard" && <Overview instructorProfile={profile} />}
 
-      {page === "My Courses" && (
-        <MyCourses
-          courses={courses}
-          learners={learners}
-          batches={batches}
-          instructorProfile={profile}
-          initialOpenCreate={pendingOpenCreateCourse}
-          onConsumeOpenCreate={() => setPendingOpenCreateCourse(false)}
-          onCreateCourse={handleCreateCourse}
-          onUpdateCourse={handleUpdateCourse}
-          onDeleteOrArchiveCourse={handleDeleteOrArchiveCourse}
-          onRestoreCourse={handleRestoreCourse}
-          onSyncSyllabus={handleSyncCourseSyllabus}
-          onNavigate={handleNavigate}
-          onSelectCourse={() => handleNavigate("AI Course Builder")}
-        />
-      )}
-
-      {page === "AI Course Builder" && (
-        <AICourseBuilder
-          instructorProfile={profile}
-          learners={learners}
-          batches={batches}
-          onSaveCourse={handleCreateCourse}
-          onNavigate={handleNavigate}
-          onCloseBuilder={() => handleNavigate("My Courses")}
-        />
-      )}
+      {page === "My Courses" && <MyCourses courses={courses} />}
 
       {page === "Batches" && (
         <Batches
           batches={batches}
-          onAddBatch={handleAddBatch}
-          onDeleteBatch={handleDeleteBatch}
-          onUpdateBatch={handleUpdateBatch}
+          onAddBatch={props.handleAddBatch}
+          onDeleteBatch={props.handleDeleteBatch}
+          onUpdateBatch={props.handleUpdateBatch}
           courses={courses}
           onNavigate={handleNavigate}
         />
       )}
-
-      {page === "Learners" && <Learners learners={learners} />}
 
       {page === "Assessment & Evaluation" && (
         <AssessmentEvaluationModule
           batches={batches}
           courses={courses}
-          learners={learners}
-          batchAssessments={batchAssessments}
-          assessmentAssignments={assessmentAssignments}
-          onCreateAssessment={handleCreateBatchAssessment}
-          onAssignAssessmentStudents={handleAssignAssessmentStudents}
-          studentEvaluations={studentEvaluations}
-          onSaveEvaluation={handleSaveStudentEvaluation}
-          subView={assessmentSubView}
-          onChangeSubView={setAssessmentSubView}
+          learners={[]}
+          batchAssessments={props.batchAssessments}
+          assessmentAssignments={props.assessmentAssignments}
+          onCreateAssessment={props.handleCreateBatchAssessment}
+          onAssignAssessmentStudents={props.handleAssignAssessmentStudents}
+          studentEvaluations={props.studentEvaluations}
+          onSaveEvaluation={props.handleSaveStudentEvaluation}
+          subView={props.assessmentSubView}
+          onChangeSubView={props.setAssessmentSubView}
           onNavigate={handleNavigate}
         />
       )}
 
-      {page === "Assignments" && (
-        <Assignments
-          assignments={assignments}
-          onGradeAssignment={handleGradeAssignment}
-        />
-      )}
+      {page === "Live Sessions" && <LiveSessions courses={courses} />}
 
-      {page === "Live Sessions" && (
-        <LiveSessions
-          sessions={liveSessions}
-          onAddSession={handleAddLiveSession}
-        />
-      )}
-
-      {page === "Certificates" && (
-        <Certificates
-          certificates={certificates}
-          onIssueCertificate={handleIssueCertificate}
-        />
-      )}
-
-      {(page === "Q&A Forum" || page === "QnA Forum") && (
-        <QnA questions={qna} onAnswerQuestion={handleAnswerQnA} />
-      )}
-
-      {page === "Reviews" && <Reviews reviews={reviews} />}
-
-      {page === "Analytics" && <Analytics analytics={analytics} />}
-
-      {page === "Revenue Analytics" && (
-        <RevenueAnalytics
-          instructorProfile={profile}
-          courses={courses}
-          batches={batches}
-        />
+      {Object.hasOwn(EMPTY_PAGES, page) && (
+        <EmptyModule icon={EMPTY_PAGES[page][0]} title={page} message={EMPTY_PAGES[page][1]} />
       )}
 
       {page === "Settings" && (
-        <Settings
-          instructorProfile={profile}
-          onUpdateProfile={handleUpdateProfile}
-        />
+        <Settings instructorProfile={profile} onUpdateProfile={props.handleUpdateProfile} />
       )}
     </main>
   );

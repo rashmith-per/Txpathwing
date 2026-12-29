@@ -7,12 +7,14 @@ import {
   ArrowLeft,
   X,
   ShieldCheck,
+  Lock,
 } from "lucide-react";
 import "./CategorySelectionModal.css";
 
 const CATEGORIES = [
   {
     key: "institution",
+    locked: true,
     title: "Institution",
     tagline: "Academic Campuses & Universities",
     icon: GraduationCap,
@@ -37,6 +39,7 @@ const CATEGORIES = [
   },
   {
     key: "company",
+    locked: true,
     title: "Company",
     tagline: "Corporate Enterprises & Startups",
     icon: Building2,
@@ -104,18 +107,29 @@ export default function CategorySelectionModal({
             return (
               <div
                 key={cat.key}
-                className={`cat-card cat-card-${cat.key}`}
-                onClick={() => onSelectCategory(cat.key)}
-                tabIndex={0}
-                role="button"
-                aria-label={`Select ${cat.title} category`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectCategory(cat.key);
-                  }
-                }}
+                className={`cat-card cat-card-${cat.key} ${cat.locked ? "cat-card-locked" : ""}`}
+                {...(cat.locked
+                  ? { "aria-disabled": true, "aria-label": `${cat.title}: coming soon` }
+                  : {
+                      onClick: () => onSelectCategory(cat.key),
+                      onKeyDown: (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onSelectCategory(cat.key);
+                        }
+                      },
+                      tabIndex: 0,
+                      role: "button",
+                      "aria-label": `Select ${cat.title} category`,
+                    })}
               >
+                {cat.locked && (
+                  <div className="cat-glass">
+                    <span className="cat-glass-pill">
+                      <Lock size={13} /> Coming soon
+                    </span>
+                  </div>
+                )}
                 <div
                   className="cat-icon-container"
                   style={{ background: cat.lightTint, color: cat.badgeColor }}
@@ -146,20 +160,22 @@ export default function CategorySelectionModal({
                   </ul>
                 </div>
 
-                <div className="cat-card-action">
-                  <button
-                    type="button"
-                    className="cat-get-started-btn"
-                    style={{ background: cat.accentGrad }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectCategory(cat.key);
-                    }}
-                  >
-                    <span>Get Started</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
+                {!cat.locked && (
+                  <div className="cat-card-action">
+                    <button
+                      type="button"
+                      className="cat-get-started-btn"
+                      style={{ background: cat.accentGrad }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectCategory(cat.key);
+                      }}
+                    >
+                      <span>Get Started</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                )}
               </div>
             );
           })}

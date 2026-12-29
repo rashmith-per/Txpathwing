@@ -5,36 +5,38 @@ import { FIELD_RULES } from "../../../../shared/fieldRules";
 export function AddInstructorForm({ onAdd, onClose }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const [role, setRole] = useState("Lead Instructor");
-  const [organization, setOrganization] = useState("Tech Academy");
+  const [organization, setOrganization] = useState("");
   const [domain, setDomain] = useState("Software Development");
   const [specialization, setSpecialization] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("Hyderabad, Telangana");
+  const [city, setCity] = useState("");
   const [bio, setBio] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (!name.trim()) return;
-
-    onAdd({
-      id: `inst-${Date.now()}`,
-      name: name.trim(),
-      email: email.trim() || `${name.toLowerCase().replace(/[^a-z0-9]/g, "")}@pathwing.in`,
-      role,
-      organization: organization.trim() || "Tech Academy",
-      domain,
-      specialization: specialization.trim() || domain,
-      rating: 4.8,
-      studentsCount: 0,
-      coursesCount: 1,
-      status: "Active",
-      joinedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-      phone: phone.trim() || "+91 98000 12345",
-      city: city.trim() || "Hyderabad, Telangana",
-      bio: bio.trim() || "Faculty instructor teaching specialized technical curricula on the platform.",
-      qualifications: ["Industry Verified Faculty", "Pedagogical Specialist"]
-    });
+    setError("");
+    setIsSaving(true);
+    try {
+      await onAdd({
+        email: email.trim(),
+        password,
+        full_name: name.trim(),
+        phone: phone.trim(),
+        department: domain,
+        designation: role,
+        organization: organization.trim(),
+        specialization: specialization.trim(),
+        city: city.trim(),
+        bio: bio.trim(),
+      });
+    } catch (saveError) {
+      setError(saveError.message);
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -67,6 +69,18 @@ export function AddInstructorForm({ onAdd, onClose }) {
             onChange={e => setEmail(e.target.value)}
             required
             placeholder="faculty@academy.edu.in" {...FIELD_RULES.email}
+          />
+        </label>
+        <label>
+          Temporary Password *
+          <input
+            type="password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+            minLength={8}
+            autoComplete="new-password"
+            placeholder="Minimum 8 characters"
           />
         </label>
         <label>
@@ -127,8 +141,10 @@ export function AddInstructorForm({ onAdd, onClose }) {
         </label>
       </div>
 
+      {error && <p role="alert" style={{ color: "#b91c1c" }}>{error}</p>}
+
       <div className="form-actions">
-        <button className="primary" type="submit">
+        <button className="primary" type="submit" disabled={isSaving}>
           <CheckCircle2 size={16} /> Complete Instructor Registration
         </button>
         <button type="button" className="secondary" onClick={onClose}>

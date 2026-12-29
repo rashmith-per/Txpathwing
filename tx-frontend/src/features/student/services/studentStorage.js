@@ -6,37 +6,15 @@
 
 import { studentApi } from "./studentApi.js";
 import { getCourseByIdOrCode } from "./courseCatalogue.data.js";
+import { STORAGE_KEYS } from "./studentStorage.service.js";
 
-const STORAGE_KEYS = {
+const SESSION_KEYS = {
   IS_LOGGED_IN: "isLoggedIn",
   USER_EMAIL: "userEmail",
   USER_NAME: "userName",
   USER_PHONE: "userPhone",
   IS_ADMIN: "isAdmin",
-  ENROLLED_COURSES: "enrolledCourses",
-  COURSE_PROGRESS: "courseProgress",
 };
-
-export const DEFAULT_ENROLLMENTS = [
-  {
-    courseId: "aws-dop",
-    courseCode: "AWS-DOP",
-    title: "AWS DevOps Engineer",
-    category: "Cloud & DevOps",
-    instructor: "Meera Krishnan",
-    currentModule: "Module 1",
-    progressPercent: 0,
-  },
-  {
-    courseId: "java-fs",
-    courseCode: "JAVA-FS",
-    title: "Java Full Stack Development",
-    category: "Software Development",
-    instructor: "Naveen Kulkarni",
-    currentModule: "Module 1",
-    progressPercent: 0,
-  },
-];
 
 const KNOWN_CODES = {
   "aws-dop": "AWS-DOP",
@@ -47,26 +25,14 @@ const KNOWN_CODES = {
 };
 
 export const studentStorage = {
-  initDemoSession() {
-    if (localStorage.getItem(STORAGE_KEYS.IS_LOGGED_IN) === "true") {
-
-      if (!localStorage.getItem(STORAGE_KEYS.USER_EMAIL)) {
-        localStorage.setItem(STORAGE_KEYS.USER_EMAIL, "student@pathwing.com");
-      }
-      if (!localStorage.getItem(STORAGE_KEYS.USER_NAME)) {
-        localStorage.setItem(STORAGE_KEYS.USER_NAME, "Aditya Reddy");
-      }
-    }
-  },
-
   // Session & Profile
   getSession() {
-    const isExplicitlyLoggedIn = localStorage.getItem(STORAGE_KEYS.IS_LOGGED_IN) === "true";
-    const email = localStorage.getItem(STORAGE_KEYS.USER_EMAIL) || "";
-    const storedName = localStorage.getItem(STORAGE_KEYS.USER_NAME);
+    const isExplicitlyLoggedIn = localStorage.getItem(SESSION_KEYS.IS_LOGGED_IN) === "true";
+    const email = localStorage.getItem(SESSION_KEYS.USER_EMAIL) || "";
+    const storedName = localStorage.getItem(SESSION_KEYS.USER_NAME);
     const name = storedName || (email && email.includes("@") ? email.split("@")[0] : "Student Learner");
-    const phone = localStorage.getItem(STORAGE_KEYS.USER_PHONE) || "";
-    const isAdmin = localStorage.getItem(STORAGE_KEYS.IS_ADMIN) === "true";
+    const phone = localStorage.getItem(SESSION_KEYS.USER_PHONE) || "";
+    const isAdmin = localStorage.getItem(SESSION_KEYS.IS_ADMIN) === "true";
     const initials =
       name
         .split(" ")
@@ -79,32 +45,16 @@ export const studentStorage = {
     return { isLoggedIn: isExplicitlyLoggedIn, isExplicitlyLoggedIn, email, name, phone, isAdmin, initials };
   },
 
-  logout() {
-    localStorage.removeItem(STORAGE_KEYS.IS_LOGGED_IN);
-    localStorage.removeItem(STORAGE_KEYS.USER_EMAIL);
-    localStorage.removeItem(STORAGE_KEYS.USER_NAME);
-    localStorage.removeItem(STORAGE_KEYS.USER_PHONE);
-    localStorage.removeItem(STORAGE_KEYS.IS_ADMIN);
-
-    window.dispatchEvent(new Event("authChanged"));
-    window.dispatchEvent(new Event("storage"));
-  },
-
   // Enrollments
   getEnrolledCourses() {
-    studentApi.init();
     const allProgress = studentApi.getAllTopicProgress();
     let rawList = [];
 
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.ENROLLED_COURSES) || "[]");
-      if (Array.isArray(stored) && stored.length > 0) {
-        rawList = stored;
-      } else {
-        rawList = DEFAULT_ENROLLMENTS;
-      }
+      if (Array.isArray(stored)) rawList = stored;
     } catch {
-      rawList = DEFAULT_ENROLLMENTS;
+      rawList = [];
     }
 
     return rawList

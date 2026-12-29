@@ -136,7 +136,7 @@ export class LearnerModel {
       dob: data.dob || "",
       gender: data.gender || "Prefer not to say",
       address: (data.address || "").trim(),
-      institution: (data.institution || "KITS Warangal").trim(),
+      institution: (data.institution || "").trim(),
       department: (data.department || "CSE").trim(),
       course: courseName,
       programme: courseName,

@@ -240,3 +240,8 @@
     font-size: 15px;
   }
 }
+
+/* Courses have no uploaded picture yet, so the card shows the title on a colour. */
+.course-image-placeholder { display: flex; align-items: center; justify-content: center; min-height: 120px; padding: 16px; text-align: center; font-size: 17px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb 55%, #4f46e5); }
+.course-actions { flex-wrap: wrap; }
+.course-actions .enroll-button, .course-actions .cart-button { white-space: nowrap; }

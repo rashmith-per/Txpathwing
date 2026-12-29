@@ -1,61 +1,29 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { readCartCount } from "./navLinks";
+import { useAuth } from "../../../../shared/authContext.jsx";
+
+const DESTINATIONS = {
+  admin: { path: "/admin-dashboard", label: "Admin Console" },
+  institution: { path: "/institution-dashboard", label: "Institution Portal" },
+  organization: { path: "/organization-dashboard", label: "Organization Portal" },
+  company: { path: "/company-dashboard", label: "Company Portal" },
+  instructor: { path: "/instructor-dashboard", label: "Instructor Portal" },
+};
 
 export function useHeaderAuth() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(readCartCount);
-  const [isInstitutionLoggedIn, setIsInstitutionLoggedIn] = useState(
-    () => localStorage.getItem("institutionLoggedIn") === "true"
-  );
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => localStorage.getItem("isLoggedIn") === "true"
-  );
-  const [isAdmin, setIsAdmin] = useState(
-    () => localStorage.getItem("isAdmin") === "true"
-  );
-  const [userRole, setUserRole] = useState(
-    () => localStorage.getItem("userRole") || ""
-  );
+  const { user, profile } = useAuth();
 
-  const getDashboardDestination = () => {
-    const isPlatformAdmin = localStorage.getItem("isPlatformAdmin") === "true";
-    if (userRole === "platform_admin" || isPlatformAdmin) return "/admin-dashboard";
-    if (userRole === "institution" || userRole === "institution_admin") return "/institution-dashboard";
-    if (userRole === "organization") return "/organization-dashboard";
-    if (userRole === "company") return "/company-dashboard";
-    if (userRole === "instructor") return "/instructor-dashboard";
-    if (userRole === "hackathon_admin" || isAdmin) return "/hackathon-dashboard";
-    return "/dashboard";
-  };
+  const isLoggedIn = Boolean(user);
+  // Institution accounts are labelled by category: institution, organization or company.
+  const userRole = (user?.role === "institution" ? profile?.category : user?.role) ?? "";
+  const isInstitutionLoggedIn = userRole === "institution";
 
-  const getDashboardText = () => {
-    const isPlatformAdmin = localStorage.getItem("isPlatformAdmin") === "true";
-    if (userRole === "platform_admin" || isPlatformAdmin) return "Admin Console";
-    if (userRole === "institution" || userRole === "institution_admin") return "Institution Portal";
-    if (userRole === "organization") return "Organization Portal";
-    if (userRole === "company") return "Company Portal";
-    if (userRole === "instructor") return "Instructor Portal";
-    if (userRole === "hackathon_admin" || isAdmin) return "Hackathon Portal";
-    return "Dashboard";
-  };
-
-  useEffect(() => {
-    const syncAuth = () => {
-      setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
-      setIsAdmin(localStorage.getItem("isAdmin") === "true");
-      setIsInstitutionLoggedIn(localStorage.getItem("institutionLoggedIn") === "true");
-      setUserRole(localStorage.getItem("userRole") || "");
-    };
-    window.addEventListener("authChanged", syncAuth);
-    syncAuth();
-    window.addEventListener("storage", syncAuth);
-    return () => {
-      window.removeEventListener("authChanged", syncAuth);
-      window.removeEventListener("storage", syncAuth);
-    };
-  }, [location.pathname]);
+  const getDashboardDestination = () => DESTINATIONS[userRole]?.path ?? "/dashboard";
+  const getDashboardText = () => DESTINATIONS[userRole]?.label ?? "Dashboard";
 
   useEffect(() => {
     const handleScroll = () => {

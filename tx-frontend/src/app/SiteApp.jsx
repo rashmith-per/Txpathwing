@@ -1,9 +1,11 @@
-import { Suspense, useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import Header from "../features/marketing/components/Header/Header";
 import Footer from "../features/marketing/components/Footer/Footer";
-import { seedDemoAccountsIfEmpty } from "../features/auth/services/portalAuth/portalAuthService";
+import { AuthProvider, useAuth } from "../shared/authContext.jsx";
+import { signedInPath } from "./signedInHome.js";
+import { hasTabSession } from "../shared/tabSession.js";
 import ScrollToTop from "./ScrollToTop.jsx";
 import { ROUTES } from "./routeRegistry.js";
 import { showsWebsiteChrome } from "./routeMeta.js";
@@ -11,11 +13,14 @@ import { showsWebsiteChrome } from "./routeMeta.js";
 function AppRoutes() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    seedDemoAccountsIfEmpty();
-  }, []);
-
   const showWebsiteChrome = showsWebsiteChrome(pathname);
+  const { status, user, targetDashboard } = useAuth();
+
+  // Once signed in, the public website is never shown: not even while the session is restored.
+  if (showWebsiteChrome && status === "loading" && hasTabSession()) return null;
+  if (showWebsiteChrome && user && targetDashboard) {
+    return <Navigate to={signedInPath(user, targetDashboard, pathname)} replace />;
+  }
 
   return (
     <>
@@ -45,7 +50,9 @@ function AppRoutes() {
 export default function SiteApp() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   );
 }

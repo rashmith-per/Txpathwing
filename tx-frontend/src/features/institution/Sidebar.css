@@ -305,3 +305,7 @@
     height: 32px;
   }
 }
+
+/* Long organization names stay inside the box. */
+.institution-context > div { min-width: 0; }
+.institution-context strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,5 +1,5 @@
 import React from "react";
-import { Eye, Pencil, Star, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 import { CourseBanner } from "../CourseBanners";
 
 export function CourseTableView({
@@ -24,8 +24,6 @@ export function CourseTableView({
             <th>Category</th>
             <th>Instructor & Organization</th>
             <th>Duration</th>
-            <th>Enrollments</th>
-            <th>Rating</th>
             <th>Status</th>
             <th>Actions</th>
           </tr>
@@ -41,15 +39,13 @@ export function CourseTableView({
                 <div className="adm-table-cell-course">
                   <div className="adm-table-thumb">
                     <CourseBanner
-                      type={course.imageType}
                       title={course.title}
                       category={course.category}
-                      imageUrl={course.imageUrl || course.image}
                     />
                   </div>
                   <div>
                     <strong>{course.title}</strong>
-                    <div className="adm-table-sub">{course.level || "Certificate Track"}</div>
+                    <div className="adm-table-sub">{course.level}</div>
                   </div>
                 </div>
               </td>
@@ -59,12 +55,6 @@ export function CourseTableView({
                 <div className="adm-table-sub">{course.organization}</div>
               </td>
               <td>{course.duration}</td>
-              <td>{course.enrollments?.toLocaleString() || 0}</td>
-              <td>
-                <span className="rating-pill">
-                  <Star size={12} className="adm-star-filled" /> {course.rating}
-                </span>
-              </td>
               <td>
                 <div className={`adm-card-badge status-${(course.status || "").toLowerCase().replace(/\s+/g, "-")}`}>
                   <span className="adm-badge-dot" />

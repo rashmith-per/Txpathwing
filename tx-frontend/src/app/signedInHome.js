@@ -1,0 +1,9 @@
+/** Where a signed-in account is sent when it asks for a public website page. */
+export function signedInPath(user, targetDashboard, pathname) {
+  if (user.role !== "student") return targetDashboard;
+  const course = pathname.match(/^\/course\/([\w-]+)/i);
+  if (course) return `/student/explore/${course[1]}`;
+  return /^\/(marketplace|ai-layer|resources\/corporate-catalogue)/i.test(pathname)
+    ? "/student/explore"
+    : "/student/dashboard";
+}

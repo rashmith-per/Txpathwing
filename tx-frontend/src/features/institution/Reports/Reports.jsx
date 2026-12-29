@@ -7,17 +7,17 @@ import { downloadCsv, matchesSearch } from "../utils.js";
 import "./Reports.css";
 
 const SUMMARY = [
-  { value: "72%", label: "Programme completion" },
-  { value: "614", label: "Certified this term" },
-  { value: "418", label: "Placement-ready" },
-  { value: "+6 pts", label: "Vs last term" }
+  { value: "0%", label: "Programme completion" },
+  { value: "0", label: "Certified this term" },
+  { value: "0", label: "Placement-ready" },
+  { value: "—", label: "Vs last term" }
 ];
 
 export default function Reports({ search }) {
   const visibleReports = reports.filter((report) => matchesSearch(report, search));
 
   const downloadSummary = () =>
-    downloadCsv("kits-term-summary.csv", [
+    downloadCsv("term-summary.csv", [
       ["Department", "Completion"],
       ...departments.map((department) => [department.name, `${department.completion}%`])
     ]);
@@ -33,9 +33,9 @@ export default function Reports({ search }) {
       <PageHeading
         eyebrow="INSIGHTS · REPORTS"
         title="Reports"
-        description="Review institutional outcomes and export term data for your teams."
+        description="Review your organization's outcomes and export term data for your teams."
       >
-        <button className="primary-action" type="button" onClick={downloadSummary}>
+        <button className="primary-action" type="button" onClick={downloadSummary} disabled={!departments.length}>
           <ArrowDownToLine size={16} />Download summary
         </button>
       </PageHeading>
@@ -48,9 +48,9 @@ export default function Reports({ search }) {
             <h2>Completion by department</h2>
             <p>Current academic term</p>
           </div>
-          <span>2026–27</span>
         </header>
         <div className="report-bars">
+          {!departments.length && <p className="empty-events">No completion data yet.</p>}
           {departments.map((department) => (
             <div className="report-bar-row" key={department.name}>
               <span>{department.name}</span>
@@ -91,7 +91,7 @@ export default function Reports({ search }) {
             </article>
           ))}
         </div>
-        {!visibleReports.length && <p className="empty-events">No matching reports.</p>}
+        {!visibleReports.length && <p className="empty-events">{search ? "No matching reports." : "No reports yet."}</p>}
       </section>
     </>
   );

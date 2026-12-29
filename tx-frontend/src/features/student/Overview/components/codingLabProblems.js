@@ -1,2 +1,2 @@
-export { JAVA, PY, AWS } from "./codingLabLangProblems.js";
-export { SQL, REACT, DSA, COURSES } from "./codingLabWebProblems.js";
+// Practice courses and their problems will come from the backend.
+export const COURSES = [];

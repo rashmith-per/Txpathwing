@@ -25,27 +25,11 @@ export function useBatchesState({
   const [editStatus, setEditStatus] = useState("Active");
 
   const [newBatchName, setNewBatchName] = useState("");
-  const [newCourseName, setNewCourseName] = useState("Java Full Stack Development");
-  const [newSchedule, setNewSchedule] = useState("Mon, Wed, Fri · 6:00 PM – 8:00 PM");
-  const [newCapacity, setNewCapacity] = useState("120");
+  const [newCourseName, setNewCourseName] = useState("");
+  const [newSchedule, setNewSchedule] = useState("");
+  const [newCapacity, setNewCapacity] = useState("");
 
-  const availableCourses = useMemo(() => {
-    const list = [
-      "Java Full Stack Development",
-      "AWS DevOps Engineer Professional",
-      "React 19 & Next.js Full Stack Engineering",
-      "Distributed Microservices & Kubernetes Architecture"
-    ];
-    if (courses && courses.length > 0) {
-      courses.forEach((c) => {
-        const title = c.title || c.name;
-        if (title && !list.includes(title)) {
-          list.push(title);
-        }
-      });
-    }
-    return list;
-  }, [courses]);
+  const availableCourses = useMemo(() => courses.map((c) => c.title).filter(Boolean), [courses]);
 
   const processedBatches = useMemo(() => {
     const uniqueMap = new Map();
@@ -179,7 +163,7 @@ export function useBatchesState({
     }
 
     setNewBatchName("");
-    setNewCourseName("Java Full Stack Development");
+    setNewCourseName("");
     setNewSchedule("Mon, Wed, Fri · 6:00 PM – 8:00 PM");
     setNewCapacity("120");
     setShowCreateModal(false);

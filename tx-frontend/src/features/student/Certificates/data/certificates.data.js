@@ -29,7 +29,7 @@ export function sanitizeName(name) {
  */
 export function extractStudentNameFromEmail(email) {
   if (!email || typeof email !== "string") {
-    return "Aditya Reddy";
+    return "Student Learner";
   }
 
   // 1. Get portion before '@' (and strip any plus tags)
@@ -43,7 +43,7 @@ export function extractStudentNameFromEmail(email) {
   const lettersOnly = splitCamel.replace(/[^a-zA-Z]+/g, " ").trim();
 
   if (!lettersOnly) {
-    return "Aditya Reddy";
+    return "Student Learner";
   }
 
   // 4. Split into words and capitalize each word (Name and Surname)
@@ -53,11 +53,11 @@ export function extractStudentNameFromEmail(email) {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
 
   if (words.length === 0) {
-    return "Aditya Reddy";
+    return "Student Learner";
   }
 
   if (words.length === 1 && words[0].toLowerCase() === "student") {
-    return "Aditya Reddy";
+    return "Student Learner";
   }
 
   return words.join(" ");
@@ -67,9 +67,8 @@ export function extractStudentNameFromEmail(email) {
  * Resolves the final certificate student name using:
  * 1. Explicit name from "Create your account" page / form
  * 2. Active session userName in localStorage (saved during account creation or login)
- * 3. Registered custom user name in localStorage (tx_custom_users)
- * 4. Dynamic extraction from active user email (name and surname, no numbers/symbols)
- * 5. Default fallback: "Aditya Reddy"
+ * 3. Dynamic extraction from active user email (name and surname, no numbers/symbols)
+ * 4. Default fallback: "Student Learner"
  */
 export function resolveStudentCertificateName(email, explicitName) {
   // 1. Check explicit name provided (e.g. from props or signup form)
@@ -93,77 +92,18 @@ export function resolveStudentCertificateName(email, explicitName) {
 
   const activeEmail = (email || (typeof localStorage !== "undefined" ? localStorage.getItem("userEmail") : "") || "").trim().toLowerCase();
 
-  // 3. Check if this email was registered via "Create your account" in tx_custom_users
-  if (typeof localStorage !== "undefined" && activeEmail) {
-    try {
-      const rawUsers = localStorage.getItem("tx_custom_users");
-      if (rawUsers) {
-        const customUsers = JSON.parse(rawUsers);
-        const matched = customUsers.find(
-          (u) => u.email && u.email.toLowerCase() === activeEmail
-        );
-        if (matched && matched.name) {
-          const cleaned = sanitizeName(matched.name);
-          if (cleaned) return cleaned;
-        }
-      }
-    } catch {
-      // Ignore parse errors and fallback
-    }
-  }
-
-  // 4. Derive from user's email: extract name and surname, omitting numbers & symbols
+  // 3. Derive from user's email: extract name and surname, omitting numbers & symbols
   if (activeEmail) {
     const fromEmail = extractStudentNameFromEmail(activeEmail);
-    if (fromEmail && fromEmail !== "Student Learner") {
+    if (fromEmail) {
       return fromEmail;
     }
   }
 
-  return "Aditya Reddy";
+  return "Student Learner";
 }
 
-export const CERTIFICATES_DATA = [
-  {
-    id: "PW-IAC-2026-8831",
-    title: "Infrastructure as Code (Terraform) Associate",
-    course: "IaC Fundamentals & Cloud Automation",
-    studentName: "Aditya Reddy",
-    tenant: "KITSW · Learner Pro",
-    issuer: "Pathwing & HashiCorp Partner Track",
-    issuedDate: "12 Oct 2026",
-    grade: "94% (Distinction)",
-    skills: ["Terraform", "AWS S3 Backend", "DynamoDB State Locking", "HCL"],
-    color: "#2563eb",
-    badgeText: "Verified Credential"
-  },
-  {
-    id: "PW-CLOUD-2026-9948",
-    title: "Cloud Architecture & DevOps Specialist",
-    course: "AWS Solutions Architect Fundamentals",
-    studentName: "Aditya Reddy",
-    tenant: "KITSW · Learner Pro",
-    issuer: "Pathwing Cloud Academy",
-    issuedDate: "18 Sep 2026",
-    grade: "91% (Distinction)",
-    skills: ["AWS EC2 & VPC", "CI/CD Pipelines", "Docker", "IAM Security"],
-    color: "#7c3aed",
-    badgeText: "Verified Credential"
-  },
-  {
-    id: "PW-MERN-2026-7729",
-    title: "Full Stack React & Node.js Engineer",
-    course: "Modern Web & Microservices Track",
-    studentName: "Aditya Reddy",
-    tenant: "KITSW · Learner Pro",
-    issuer: "Pathwing Engineering",
-    issuedDate: "05 Aug 2026",
-    grade: "89% (Merit)",
-    skills: ["React 19", "Node.js", "REST APIs", "MongoDB"],
-    color: "#16a34a",
-    badgeText: "Verified Credential"
-  }
-];
+export const CERTIFICATES_DATA = [];
 
 export function getCertificatesForUser(email, explicitName) {
   const studentName = resolveStudentCertificateName(email, explicitName);

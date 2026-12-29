@@ -86,7 +86,7 @@ export default function Header() {
 
             {isInstitutionLoggedIn ? (
               <Link to="/institution-dashboard" className="btn-signin">
-                Institution dashboard
+                Organization dashboard
               </Link>
             ) : isLoggedIn ? (
               <Link to={getDashboardDestination()} className="btn-signin">

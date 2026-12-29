@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { initialBatches } from "../data/mockData";
 import {
   ASSESSMENT_STORAGE_KEYS,
   assignStudentsToAssessment,
@@ -29,7 +28,7 @@ export function useInstructorBatches() {
     } catch (e) {
       console.warn("Failed to load batches from localStorage", e);
     }
-    return initialBatches || [];
+    return [];
   });
 
   useEffect(() => {

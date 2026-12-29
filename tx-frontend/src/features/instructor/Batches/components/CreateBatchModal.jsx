@@ -81,9 +81,11 @@ export function CreateBatchModal({
             <div className="cohort-select-wrapper">
               <select
                 className="cohort-form-select"
+                required
                 value={newCourseName}
                 onChange={(e) => setNewCourseName(e.target.value)}
               >
+                <option value="" disabled>{availableCourses.length ? "Select a course" : "No courses assigned yet"}</option>
                 {availableCourses.map((c) => (
                   <option key={c} value={c}>
                     {c}

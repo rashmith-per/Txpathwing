@@ -3,8 +3,8 @@ import { Sparkles, Play, Clock } from "lucide-react";
 
 export default function WelcomeHero({
   userName = "Learner",
-  streakDays = 5,
-  learningHours = 28,
+  streakDays = 0,
+  learningHours = 0,
   activeCoursesCount = 0,
   lastCourse,
   onResume,
@@ -22,20 +22,18 @@ export default function WelcomeHero({
         </p>
       </div>
 
-      <div className="welcome-action-box">
-        <button
-          type="button"
-          className="resume-hero-btn"
-          onClick={() => onResume && onResume(lastCourse)}
-        >
-          <Play size={16} fill="#2563eb" />
-          <span>Resume Last Lesson</span>
-        </button>
-        <span className="last-lesson-meta">
-          <Clock size={12} />
-          {lastCourse?.title || "Full Stack Development"}
-        </span>
-      </div>
+      {lastCourse && (
+        <div className="welcome-action-box">
+          <button type="button" className="resume-hero-btn" onClick={() => onResume && onResume(lastCourse)}>
+            <Play size={16} fill="#2563eb" />
+            <span>Resume Last Lesson</span>
+          </button>
+          <span className="last-lesson-meta">
+            <Clock size={12} />
+            {lastCourse.title}
+          </span>
+        </div>
+      )}
     </section>
   );
 }

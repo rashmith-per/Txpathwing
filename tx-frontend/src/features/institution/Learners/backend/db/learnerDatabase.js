@@ -3,12 +3,9 @@
  * Transactional IndexedDB persistence with memory caching and broadcast events.
  */
 
-import { INITIAL_LEARNERS } from "./initialLearnersData.js";
 import { LearnerModel } from "../models/LearnerModel.js";
 import * as indexedDbStore from "./learnerIndexedDb.js";
 import { queryLearners, computeStatistics } from "./learnerQueries.js";
-
-const seedRecords = () => INITIAL_LEARNERS.map((learner) => LearnerModel.sanitize(learner));
 
 class LearnerDatabase {
   constructor() {
@@ -16,9 +13,6 @@ class LearnerDatabase {
     this.isInitialized = false;
     this.initPromise = null;
     this.db = null;
-
-    // Load initial seed learners into memory cache immediately
-    this._cache(seedRecords());
   }
 
   _cache(records) {
@@ -44,14 +38,6 @@ class LearnerDatabase {
 
     const records = await indexedDbStore.readAllRecords(this.db);
     if (!records) return;
-
-    if (records.length === 0) {
-      // First run: seed IndexedDB with initial learners
-      const seeded = seedRecords();
-      this._cache(seeded);
-      await indexedDbStore.putRecords(this.db, seeded);
-      return;
-    }
 
     this.memoryStore.clear();
     this._cache(records);
@@ -219,14 +205,15 @@ class LearnerDatabase {
   }
 
   /**
-   * Resets database to initial seed data
+   * Replaces every record (tests load their fixtures this way)
    */
-  async resetToSeed() {
+  async resetToSeed(seed = []) {
+    const records = seed.map((learner) => LearnerModel.sanitize(learner));
     this.memoryStore.clear();
-    this._cache(seedRecords());
+    this._cache(records);
 
     if (this.db) {
-      indexedDbStore.replaceRecords(this.db, seedRecords());
+      indexedDbStore.replaceRecords(this.db, records);
     }
 
     this._notifyChange();

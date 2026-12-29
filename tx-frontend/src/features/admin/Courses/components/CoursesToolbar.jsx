@@ -90,9 +90,7 @@ export function CoursesToolbar({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >
-              <option value="popular">Sort By: Popular</option>
-              <option value="rating">Sort By: Highest Rated</option>
-              <option value="duration">Sort By: Duration</option>
+              <option value="newest">Sort By: Newest</option>
               <option value="title">Sort By: Title</option>
             </select>
             <ChevronDown size={14} className="adm-chevron" />

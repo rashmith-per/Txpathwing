@@ -40,7 +40,7 @@ function EventDetail({ event, onBack, onMarkReviewed, showMessage }) {
         <aside className="panel detail-aside">
           <CalendarDays size={20} />
           <h2>On the programme calendar</h2>
-          <p>This event is included in the institution schedule for the 2026–27 term.</p>
+          <p>This event is included in your organization's schedule.</p>
           <button
             className="secondary-action"
             type="button"
@@ -101,7 +101,7 @@ export default function Events({ search, selectedEvent, onSelectEvent, onBack, s
 
   const summary = [
     { value: eventsList.length.toString(), label: "Upcoming events" },
-    { value: "640", label: "Learners in assessments" },
+    { value: eventsList.filter((e) => e.type === "Assessment").length.toString(), label: "Assessments" },
     { value: placementCount.toString(), label: "Placement drives" },
     { value: urgentCount.toString(), label: "Needs attention" }
   ];
@@ -111,7 +111,7 @@ export default function Events({ search, selectedEvent, onSelectEvent, onBack, s
       <PageHeading
         eyebrow="SCHEDULE · EVENTS"
         title="Events"
-        description="Browse upcoming academic, placement, and industry events for your institution."
+        description="Browse upcoming academic, placement, and industry events for your organization."
       >
         <button className="primary-action" type="button" onClick={() => setIsAddOpen(true)}>
           <Plus size={16} />Add event
@@ -125,7 +125,7 @@ export default function Events({ search, selectedEvent, onSelectEvent, onBack, s
           <div className="events-month-icon"><CalendarDays size={19} /></div>
           <div>
             <span className="events-kicker">EVENT CALENDAR</span>
-            <h2>September 2026</h2>
+            <h2>Upcoming events</h2>
             <p>Select an event to view its schedule and details.</p>
           </div>
           <span className="events-total">{visibleEvents.length} {visibleEvents.length === 1 ? "event" : "events"}</span>

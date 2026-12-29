@@ -50,15 +50,12 @@ export function EventDetailView({
             <DetailField label="Date & Schedule" value={event.date} />
             <DetailField label="Delivery Mode" value={event.mode} />
             <DetailField label="Venue / Stream Link" value={event.venue} />
-            <DetailField label="Ticket Price" value={event.ticketPrice} />
           </div>
         </div>
 
         <div className="detail-col">
-          <h3>Capacity & Guest Speakers</h3>
+          <h3>Capacity & Registrations</h3>
           <div className="detail-fields-list">
-            <DetailField label="Keynote Speakers" value={event.speakers} />
-            <DetailField label="Prizes / Awards" value={event.prizes} />
             <DetailField label="Registration Status">
               <Badge tone={getStatusTone(event.status)}>{event.status}</Badge>
             </DetailField>

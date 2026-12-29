@@ -9,11 +9,7 @@ export default function DashboardHeader({
   onOpenMobile,
 }) {
   const [notifOpen, setNotifOpen] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, title: "Live Workshop: Agentic AI Systems", time: "This Saturday 4:00 PM", unread: true },
-    { id: 2, title: "5-Day Learning Streak achieved!", time: "Today", unread: false },
-    { id: 3, title: "New course recommendations added", time: "Yesterday", unread: false },
-  ]);
+  const [notifications, setNotifications] = useState([]);
 
   const handleMarkAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
@@ -72,6 +68,7 @@ export default function DashboardHeader({
                 </span>
               </div>
               <div className="notif-list">
+                {notifications.length === 0 && <div className="notif-item">No notifications yet.</div>}
                 {notifications.map((n) => (
                   <div key={n.id} className="notif-item">
                     <div className="notif-dot" />

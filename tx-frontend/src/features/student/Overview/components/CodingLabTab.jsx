@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Editor from "@monaco-editor/react";
-import { JAVA, PY, AWS, SQL, REACT, DSA, COURSES } from "./codingLabProblems.js";
+import { COURSES } from "./codingLabProblems.js";
 import "./CodingLabTab.css";
 
 // false = sends code to RUN_URL; your backend must return { stdout, stderr }
@@ -104,6 +104,7 @@ export default function CodingLabTab({ registeredCourseIds }) {
           <div className="cl-crumb"><b>Coding Lab</b></div>
           <h1 className="cl-h1">Interactive Coding Lab</h1>
           <p className="cl-sub">Practice problems for the courses you have registered for. Choose a course to begin.</p>
+          {courses.length === 0 && <p className="cl-sub">No practice problems yet.</p>}
           <div className="cl-grid">
             {courses.map((c) => {
               const n = c.P.length, s = c.P.filter((p) => solved[p.id]).length;

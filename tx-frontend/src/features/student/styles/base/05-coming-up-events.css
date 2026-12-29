@@ -48,125 +48,6 @@
 }
 
 /* =========================================================
-   RECOMMENDED FOR YOU
-   ========================================================= */
-
-.recommended-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.rec-course-card {
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 16px;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.2s ease;
-}
-
-.rec-course-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
-}
-
-.rec-card-top {
-  margin-bottom: 14px;
-}
-
-.rec-badge-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.rec-category-tag {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--primary-blue);
-  background: #eff6ff;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.rec-level-tag {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.rec-course-title {
-  margin: 0 0 6px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--brand-navy);
-  line-height: 1.4;
-}
-
-.rec-instructor {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-}
-
-.rec-course-meta {
-  font-size: 11px;
-  color: var(--text-muted);
-  display: flex;
-  gap: 10px;
-}
-
-.rec-card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
-}
-
-.rec-price-val {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--brand-navy);
-}
-
-.rec-actions-group {
-  display: flex;
-  gap: 6px;
-}
-
-.rec-details-btn {
-  background: transparent;
-  border: 1px solid #cbd5e1;
-  color: #475569;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.rec-enroll-btn {
-  background: var(--primary-blue);
-  color: #ffffff;
-  border: none;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.rec-enroll-btn:hover {
-  background: var(--primary-hover);
-}
-
-/* =========================================================
    BADGES & ACHIEVEMENTS
    ========================================================= */
 
@@ -243,9 +124,6 @@
   .dashboard-main-grid {
     grid-template-columns: 1fr;
   }
-  .recommended-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .badges-grid-wrap {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -303,9 +181,6 @@
     padding: 16px;
   }
   .stats-grid-container {
-    grid-template-columns: 1fr;
-  }
-  .recommended-grid {
     grid-template-columns: 1fr;
   }
   .badges-grid-wrap {

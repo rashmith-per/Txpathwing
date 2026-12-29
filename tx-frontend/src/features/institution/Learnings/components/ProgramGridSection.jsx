@@ -137,7 +137,7 @@ export default function ProgramGridSection({
 
       {filteredPrograms.length === 0 && (
         <div className="panel table-empty" style={{ padding: "32px", textAlign: "center", color: "var(--muted)" }}>
-          No learning programs match your search or filter.
+          No learning programs to show.
         </div>
       )}
     </>

@@ -3,7 +3,6 @@ import {
   DEPARTMENTS,
   BATCHES,
   GENDERS,
-  DEFAULT_COURSES,
   LEARNER_STATUSES,
   ACCOUNT_STATUSES
 } from "../backend/models/LearnerModel.js";
@@ -28,7 +27,7 @@ export function PersonalSection({ formData, errors, onChange }) {
           <label>Official Email <span className="req-star">*</span></label>
           <input
             type="email"
-            placeholder="e.g. aarav.reddy@kits.edu"
+            placeholder="e.g. learner@example.com"
             value={formData.email}
             onChange={(e) => onChange("email", e.target.value)}
             className={errors.email ? "field-error-input" : ""}
@@ -111,7 +110,7 @@ export function AcademicSection({ formData, errors, onChange, onGenerateId }) {
         </div>
 
         <div className="form-field">
-          <label>Institution</label>
+          <label>Organization</label>
           <input
             type="text"
             value={formData.institution}
@@ -135,13 +134,13 @@ export function AcademicSection({ formData, errors, onChange, onGenerateId }) {
 
         <div className="form-field">
           <label>Enrolled Course / Programme <span className="req-star">*</span></label>
-          <select
-            value={formData.course}
-            onChange={(e) => onChange("course", e.target.value)}
-            className={errors.course ? "field-error-input" : ""}
-          >
-            {DEFAULT_COURSES.map((course) => <option key={course} value={course}>{course}</option>)}
-          </select>
+          <input
+              type="text"
+              value={formData.course}
+              onChange={(e) => onChange("course", e.target.value)}
+              className={errors.course ? "field-error-input" : ""}
+              placeholder="Programme name"
+            />
           {errors.course && <span className="field-error-msg">{errors.course}</span>}
         </div>
       </div>
@@ -213,7 +212,7 @@ export function AccountSection({ formData, onChange }) {
           style={{ background: "#f1f5f9" }}
         />
         <small style={{ color: "var(--muted)", marginTop: "4px", display: "block" }}>
-          Standard role assigned to enrolled institution learners.
+          Standard role assigned to enrolled learners.
         </small>
       </div>
     </div>

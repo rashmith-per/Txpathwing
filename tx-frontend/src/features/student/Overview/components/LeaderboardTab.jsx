@@ -29,15 +29,8 @@ export default function LeaderboardTab({
               <Trophy size={13} />
               <span>GLOBAL STUDENT LEADERBOARD</span>
             </span>
-            <span className="live-sync-pill">
-              <span className="live-dot" />
-              <span>Standings Reset</span>
-            </span>
           </div>
           <h1 className="leaderboard-hero-title">Pathwing Skill Leaderboard</h1>
-          <p className="leaderboard-hero-subtitle">
-            Rankings and performance metrics will be calculated here once proctored assessments are completed.
-          </p>
         </div>
 
         <div className="leaderboard-hero-stats">
@@ -127,9 +120,6 @@ export default function LeaderboardTab({
               <Trophy size={42} color="#94a3b8" />
             </div>
             <h3 className="empty-state-title">No Rankings Available</h3>
-            <p className="empty-state-subtitle">
-              The leaderboard is currently empty. Complete proctored assessments to earn XP, build coding streaks, and appear on the global leaderboard.
-            </p>
           </div>
         </div>
       </div>

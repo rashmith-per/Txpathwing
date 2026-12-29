@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import PortalDashboardHeader from "./PortalDashboardHeader";
 import PortalDashboardSidebar from "./PortalDashboardSidebar";
 import PortalUserProfileModal from "./PortalUserProfileModal";
-import {
-  getActivePortalUser,
-  clearActivePortalUser,
-} from "../../auth/services/portalAuth/portalStorage";
+import { getActivePortalUser } from "../../auth/services/portalAuth/portalStorage";
+import { useAuth } from "../../../shared/authContext.jsx";
 import "./PortalDashboardLayout.css";
 import "./PortalSharedModules.css";
 
@@ -20,7 +17,7 @@ export default function PortalDashboardLayout({
   onSearchChange,
   children,
 }) {
-  const navigate = useNavigate();
+  const { logout } = useAuth();
   const [currentUser, setCurrentUser] = useState(() => {
     const active = getActivePortalUser();
     return active || propUser || null;
@@ -48,10 +45,7 @@ export default function PortalDashboardLayout({
     };
   }, [propUser]);
 
-  const handleLogout = () => {
-    clearActivePortalUser();
-    navigate("/", { replace: true });
-  };
+  const handleLogout = () => logout("/");
 
   return (
     <div className={`pdb-shell theme-${category}`}>

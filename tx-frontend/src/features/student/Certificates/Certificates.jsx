@@ -91,6 +91,19 @@ export default function Certificates({ userEmail: propEmail, userName: propName 
     }, 300);
   };
 
+  if (dynamicCertificates.length === 0) {
+    return (
+      <div className="certs-container">
+        <div className="certs-top-row">
+          <div>
+            <h1 className="certs-main-title">My Certificates &amp; Achievements</h1>
+            <p className="certs-sub-text">No certificates yet.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="certs-container">
       <CertificatesHeader totalCount={dynamicCertificates.length} />

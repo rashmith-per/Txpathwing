@@ -6,20 +6,7 @@ const TYPE_OPTIONS = ["Hackathon", "Workshop", "Bootcamp", "Webinar"];
 const STATUS_OPTIONS = ["Upcoming", "Registration open", "Draft"];
 
 export function EventEditForm({ event, initial, onSave, onCancel }) {
-  const base = event || initial || {
-    id: null,
-    title: "",
-    organization: "",
-    venue: "",
-    type: "Hackathon",
-    mode: "Online",
-    date: "",
-    capacity: 100,
-    registrations: 0,
-    status: "Upcoming",
-    description: "",
-  };
-
+  const base = event || initial;
   const [form, setForm] = useState({
     ...base,
     capacity: String(base.capacity ?? 100),

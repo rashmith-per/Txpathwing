@@ -1,48 +1,35 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Calendar } from "lucide-react";
+import { apiRequest } from "../../../../shared/apiClient.js";
 
+/** The server returns only courses an admin has marked "Upcoming". */
 export default function ComingUpSection() {
-  const events = [
-    {
-      title: "Live Workshop: Agentic AI",
-      date: "Saturday, 4:00 PM",
-      type: "Workshop",
-      color: "#f5f3ff",
-      iconColor: "#7c3aed",
-    },
-    {
-      title: "Microservices Capstone Due",
-      date: "In 5 days",
-      type: "Assignment",
-      color: "#ecfdf5",
-      iconColor: "#059669",
-    },
-  ];
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => {
+    apiRequest("/courses/").then(setCourses).catch(() => {});
+  }, []);
 
   return (
     <section className="dash-card-section">
       <div className="section-head-row">
         <div className="section-title-wrap">
           <h3>Coming Up</h3>
-          <p>Workshops & deadlines</p>
+          <p>Upcoming courses</p>
         </div>
       </div>
 
       <div className="events-timeline-list">
-        {events.map((item, idx) => (
-          <div key={idx} className="event-timeline-item">
-            <div
-              className="event-icon-badge"
-              style={{ background: item.color, color: item.iconColor }}
-            >
+        {courses.length === 0 && <p>No upcoming courses yet.</p>}
+        {courses.map((course) => (
+          <div key={course.id} className="event-timeline-item">
+            <div className="event-icon-badge" style={{ background: "#f5f3ff", color: "#7c3aed" }}>
               <Calendar size={16} />
             </div>
             <div className="event-details">
-              <h5 className="event-title">{item.title}</h5>
+              <h5 className="event-title">{course.title}</h5>
               <div className="event-date-row">
-                <span>⏱ {item.date}</span>
-                <span>•</span>
-                <span>{item.type}</span>
+                <span>{[course.category, course.level, course.duration].filter(Boolean).join(" • ")}</span>
               </div>
             </div>
           </div>

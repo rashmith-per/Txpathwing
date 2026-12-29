@@ -1,7 +1,5 @@
 
-import { useState } from "react";
 import {
-  Bell,
   Check,
   Menu,
   Search,
@@ -24,8 +22,6 @@ export default function Layout({
   message,
   children,
 }) {
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-
   return (
     <div
       className={`institution-app${
@@ -60,7 +56,7 @@ export default function Layout({
             <div className="breadcrumbs">
               <span>Pathwing</span>
               <span>/</span>
-              <span>Institution</span>
+              <span>Organization</span>
               <span>/</span>
               <strong>{breadcrumb}</strong>
             </div>
@@ -79,41 +75,6 @@ export default function Layout({
                   aria-label={`Search ${activeNav}`}
                 />
               </label>
-
-              {/* Notifications */}
-              <div className="notification-wrap">
-                <button
-                  className="icon-button notification-button"
-                  type="button"
-                  onClick={() =>
-                    setNotificationsOpen((open) => !open)
-                  }
-                  aria-label="Notifications"
-                  aria-expanded={notificationsOpen}
-                >
-                  <Bell size={18} />
-                  <span className="notification-count">3</span>
-                </button>
-
-                {notificationsOpen && (
-                  <div className="notification-menu">
-                    <strong>Notifications</strong>
-                    <p>3 learners need profile verification.</p>
-                    <p>Compliance report due 30 Sep.</p>
-
-                    <button
-                      type="button"
-                      onClick={() => setNotificationsOpen(false)}
-                    >
-                      Dismiss
-                    </button>
-                  </div>
-                )}
-              </div>
-
-             
-
-             
 
             </div>
           </header>

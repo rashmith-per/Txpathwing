@@ -14,9 +14,9 @@ import CodingLabTab from "./Overview/components/CodingLabTab";
 import CareersTab from "./Overview/components/CareersTab";
 import LeaderboardTab from "./Overview/components/LeaderboardTab";
 import CourseLearningDetails from "./Overview/components/CourseLearningDetails";
-import RecommendedCourseModal from "./Overview/components/RecommendedCourseModal";
 
 import MyCourses from "./MyCourses/MyCourses";
+import ExploreCourses from "./ExploreCourses/ExploreCourses";
 import Assessments from "./Assessments/Assessments";
 import Certificates from "./Certificates/Certificates";
 import VideoPlayer from "./VideoPlayer/VideoPlayer";
@@ -30,12 +30,10 @@ export default function StudentDashboard() {
   const {
     enrollments,
     filteredEnrollments,
-    recommendedCourses,
     searchQuery,
     setSearchQuery,
     courseFilter,
     setCourseFilter,
-    enrollInCourse,
     updateProgress,
     syncCourses,
   } = useStudentCourses();
@@ -49,6 +47,7 @@ export default function StudentDashboard() {
 
   const getInitialTab = useCallback(() => {
     const path = location.pathname.toLowerCase();
+    if (path.includes("explore")) return "Explore courses";
     if (path.includes("courses")) return "My courses";
     if (path.includes("coding")) return "Coding lab";
     if (path.includes("chat-instructor") || path.includes("instructor") || path.includes("ai-assistant")) return "Chat Instructor";
@@ -64,7 +63,6 @@ export default function StudentDashboard() {
   const [activeVideoCourse, setActiveVideoCourse] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
   const [selectedLearningCourseId, setSelectedLearningCourseId] = useState(getInitialLearningCourseId);
-  const [selectedRecommendedCourse, setSelectedRecommendedCourse] = useState(null);
   
   const [isExamActive, setIsExamActive] = useState(false);
   const isFullscreenExamActive = activeTab === "Assessments" && isExamActive;
@@ -88,7 +86,7 @@ export default function StudentDashboard() {
     setIsExamActive(false);
     setSelectedLearningCourseId(null);
     setActiveTab(tabName);
-    const slug = tabName.toLowerCase().replace(/\s+/g, "-");
+    const slug = tabName === "Explore courses" ? "explore" : tabName.toLowerCase().replace(/\s+/g, "-");
     navigate(slug === "dashboard" ? "/student/dashboard" : `/student/${slug}`);
   };
 
@@ -109,27 +107,6 @@ export default function StudentDashboard() {
     setActiveVideoCourse(course);
   };
 
-  const handleQuickEnroll = async (course) => {
-    const res = await enrollInCourse(course);
-    showToast(res.message);
-    if (res.success) {
-      syncCourses();
-    }
-  };
-
-  const handleOpenRecommendedDetails = (course) => {
-    setSelectedRecommendedCourse(course);
-  };
-
-  const handleEnrollFromModal = async (course) => {
-    const res = await enrollInCourse(course);
-    showToast(res.message);
-    setSelectedRecommendedCourse(null);
-    if (res.success) {
-      syncCourses();
-    }
-  };
-
   return (
     <div className={`student-dashboard-layout ${isFullscreenExamActive ? "fullscreen-exam-mode" : ""}`}>
       {toastMessage && (
@@ -146,14 +123,6 @@ export default function StudentDashboard() {
           onProgressUpdate={(newPercent) => {
             updateProgress(activeVideoCourse.id || activeVideoCourse.courseId, newPercent);
           }}
-        />
-      )}
-
-      {selectedRecommendedCourse && (
-        <RecommendedCourseModal
-          course={selectedRecommendedCourse}
-          onClose={() => setSelectedRecommendedCourse(null)}
-          onEnroll={handleEnrollFromModal}
         />
       )}
 
@@ -189,6 +158,15 @@ export default function StudentDashboard() {
             />
           ) : (
             <>
+              {activeTab === "Explore courses" && (
+                <ExploreCourses
+                  courseId={location.pathname.match(/\/explore\/([\w-]+)/)?.[1]}
+                  searchQuery={searchQuery}
+                  onOpen={(id) => navigate(`/student/explore/${id}`)}
+                  onBack={() => navigate("/student/explore")}
+                />
+              )}
+
               {activeTab === "My courses" && (
                 <MyCourses
                   onResumeCourse={handleResumeLesson}
@@ -232,13 +210,10 @@ export default function StudentDashboard() {
                   activeCoursesCount={activeCoursesCount}
                   enrollments={enrollments}
                   filteredEnrollments={filteredEnrollments}
-                  recommendedCourses={recommendedCourses}
                   courseFilter={courseFilter}
                   onCourseFilterChange={setCourseFilter}
                   onResumeLesson={handleResumeLesson}
                   onOpenLearningDetails={handleOpenLearningDetails}
-                  onQuickEnroll={handleQuickEnroll}
-                  onOpenRecommendedDetails={handleOpenRecommendedDetails}
                 />
               )}
             </>

@@ -2,8 +2,6 @@
  * Validation rules and helpers for Dynamic Registration & Authentication
  */
 
-import { findPortalUserByEmail } from "./portalStorage.js";
-import { findUserByEmail } from "../authService.js";
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -73,20 +71,13 @@ export function validateRegistrationForm({
     errors.email = "Official email address is required.";
   } else if (!EMAIL_REGEX.test(normalizedEmail)) {
     errors.email = "Please enter a valid official email address.";
-  } else {
-    // Uniqueness validation
-    const existingPortalUser = findPortalUserByEmail(normalizedEmail);
-    const existingLegacyUser = findUserByEmail(normalizedEmail);
-    if (existingPortalUser || (existingLegacyUser && existingLegacyUser.passwords)) {
-      errors.email = "An account with this email address already exists. Please login instead.";
-    }
   }
 
   // Password
   if (!password) {
     errors.password = "Password is required.";
-  } else if (password.length < 6) {
-    errors.password = "Password must be at least 6 characters long.";
+  } else if (password.length < 8) {
+    errors.password = "Password must be at least 8 characters long.";
   }
 
   // Confirm Password

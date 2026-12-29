@@ -1,0 +1,12 @@
+.explore h1 { margin: 0 0 14px; font-size: 22px; color: #0f172a; }
+.explore-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.explore-chips button { padding: 7px 14px; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #475569; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.explore-chips button.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+.explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.explore-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+.explore-card h3 { margin: 0; font-size: 16px; color: #0f172a; }
+.explore-card p { margin: 0; font-size: 12.5px; color: #64748b; }
+.explore-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 700; }
+.explore-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; }
+.explore-foot button { padding: 8px 14px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.explore-note { color: #64748b; }

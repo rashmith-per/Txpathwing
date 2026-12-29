@@ -5,7 +5,6 @@ import {
   DEPARTMENTS,
   BATCHES,
   GENDERS,
-  DEFAULT_COURSES,
   LEARNER_STATUSES,
   ACCOUNT_STATUSES
 } from "../backend/models/LearnerModel.js";
@@ -20,9 +19,9 @@ export default function EditLearnerModal({ isOpen, learner, onClose, onSuccess, 
     gender: learner?.gender || "Male",
     address: learner?.address || "",
     learnerId: learner?.learnerId || "",
-    institution: learner?.institution || "KITS Warangal",
+    institution: learner?.institution || "",
     department: learner?.department || "CSE",
-    course: learner?.course || learner?.programme || "Full Stack Engineering",
+    course: learner?.course || learner?.programme || "",
     batch: learner?.batch || "2026–27",
     enrollmentDate: learner?.enrollmentDate || "",
     learningStatus: learner?.learningStatus || learner?.status || "On track",
@@ -211,7 +210,7 @@ export default function EditLearnerModal({ isOpen, learner, onClose, onSuccess, 
                   </div>
 
                   <div className="form-field">
-                    <label>Institution</label>
+                    <label>Organization</label>
                     <input
                       type="text"
                       value={formData.institution}
@@ -235,13 +234,13 @@ export default function EditLearnerModal({ isOpen, learner, onClose, onSuccess, 
 
                   <div className="form-field">
                     <label>Enrolled Course / Programme <span className="req-star">*</span></label>
-                    <select
-                      value={formData.course}
-                      onChange={(e) => handleChange("course", e.target.value)}
-                      className={errors.course ? "field-error-input" : ""}
-                    >
-                      {DEFAULT_COURSES.map((course) => <option key={course} value={course}>{course}</option>)}
-                    </select>
+                    <input
+              type="text"
+              value={formData.course}
+              onChange={(e) => handleChange("course", e.target.value)}
+              className={errors.course ? "field-error-input" : ""}
+              placeholder="Programme name"
+            />
                     {errors.course && <span className="field-error-msg">{errors.course}</span>}
                   </div>
                 </div>

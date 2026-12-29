@@ -3,6 +3,7 @@ import { Building2, X, LogOut, Shield } from "lucide-react";
 import txIcon from "../../../assets/logos/tx-icon.jpg";
 import { navigation } from "./sidebarData.js";
 import "./Sidebar.css";
+import { useAuth } from "../../shared/authContext.jsx";
 
 export default function Sidebar({
   activeNav,
@@ -11,6 +12,9 @@ export default function Sidebar({
   onClose,
   onLogout,
 }) {
+  const { profile } = useAuth();
+  const organization = profile?.entity_name || "Organization";
+
   return (
     <aside
       className={`institution-sidebar${
@@ -32,21 +36,21 @@ export default function Sidebar({
         </button>
       </div>
 
-      {/* Institution Information */}
+      {/* Signed-in organization */}
       <div className="signed-in-label">SIGNED IN AS</div>
 
       <div className="institution-context">
         <Building2 size={17} />
         <div>
-          <span>Institution</span>
-          <strong>KITS Warangal</strong>
+          <span>Organization</span>
+          <strong>{organization}</strong>
         </div>
       </div>
 
       {/* Navigation */}
       <nav
         className="institution-nav"
-        aria-label="Institution navigation"
+        aria-label="Organization navigation"
       >
         {navigation.map((item) => {
           const Icon = item.icon;
@@ -70,8 +74,7 @@ export default function Sidebar({
               >
                 <Icon size={17} />
                 <span>{item.label}</span>
-                {item.count && <small>{item.count}</small>}
-              </button>
+                              </button>
             </div>
           );
         })}
@@ -84,8 +87,8 @@ export default function Sidebar({
         </div>
 
         <div className="profile-details">
-          <strong>R. Sathyanarayana</strong>
-          <span>Admin · KITS Warangal</span>
+          <strong>{profile?.contact_name || organization}</strong>
+          <span>Admin · {organization}</span>
         </div>
 
         <button

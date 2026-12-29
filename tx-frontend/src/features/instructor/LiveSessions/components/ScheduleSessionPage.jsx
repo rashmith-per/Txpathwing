@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
-  COURSES,
   DURATIONS,
   ymd,
   hm,
@@ -21,7 +20,7 @@ export const Field = ({ id, label, opt, err, children }) => (
   </div>
 );
 
-export function ScheduleSessionPage({ onBack, onSave, onDirty }) {
+export function ScheduleSessionPage({ courses, onBack, onSave, onDirty }) {
   const h = new Date(Date.now() + 3600000);
   h.setMinutes(0, 0, 0);
 
@@ -129,8 +128,8 @@ export function ScheduleSessionPage({ onBack, onSave, onDirty }) {
               value={f.course}
               onChange={(e) => set("course", e.target.value)}
             >
-              <option value="">Select a course</option>
-              {COURSES.map((c) => (
+              <option value="">{courses.length ? "Select a course" : "No courses assigned yet"}</option>
+              {courses.map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>

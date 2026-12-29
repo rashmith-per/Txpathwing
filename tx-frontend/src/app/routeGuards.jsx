@@ -1,12 +1,16 @@
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import PortalAuthFlow from "../features/auth/components/PortalAuth/PortalAuthFlow";
-import { getActivePortalUser } from "../features/auth/services/portalAuth/portalStorage";
+import ProtectedRoute from "./ProtectedRoute.jsx";
+import { toLoginPortal } from "../features/auth/services/authService";
 import {
   Home,
   GetQuotForm,
   InstitutionDashboard,
-  PortalInstitutionDashboard,
+  StudentDashboard,
+  AdminDashboard,
+  InstructorDashboard,
+  HackathonDashboard,
 } from "./lazyPages.js";
 
 const INITIAL_VIEW_BY_PORTAL = { institution: "category-selection" };
@@ -25,8 +29,8 @@ function LoginPageContent({ portalParam }) {
       <PortalAuthFlow
         isOpen={true}
         initialView={initialView}
-        initialCategory="institution"
-        initialRole={portalParam || "student"}
+        initialCategory="organization"
+        initialRole={toLoginPortal(portalParam)}
         onClose={() => navigate("/")}
       />
     </>
@@ -47,29 +51,23 @@ export function LoginPage() {
   );
 }
 
-export function InstitutionDashboardRoute() {
-  const userRole = localStorage.getItem("userRole") || "";
+/** Wraps a dashboard so only its own role can open it. */
+const guarded = (role, Page) =>
+  function GuardedDashboard() {
+    return (
+      <ProtectedRoute allowedRole={role}>
+        <Page />
+      </ProtectedRoute>
+    );
+  };
 
-  const isInstitutionSession =
-    localStorage.getItem("institutionLoggedIn") === "true" ||
-    (localStorage.getItem("isLoggedIn") === "true" &&
-      (userRole === "institution" ||
-        userRole === "institution_admin" ||
-        userRole === "organization" ||
-        userRole === "company"));
+export const StudentRoute = guarded("student", StudentDashboard);
+export const AdminRoute = guarded("admin", AdminDashboard);
+export const InstructorRoute = guarded("instructor", InstructorDashboard);
+// Judging data: administrators only.
+export const HackathonRoute = guarded("admin", HackathonDashboard);
 
-  if (!isInstitutionSession) {
-    return <Navigate to="/login?portal=institution" replace />;
-  }
-
-  const activePortalUser = getActivePortalUser();
-
-  if (activePortalUser) {
-    return <PortalInstitutionDashboard />;
-  }
-
-  return <InstitutionDashboard />;
-}
+export const InstitutionDashboardRoute = guarded("institution", InstitutionDashboard);
 
 export function OrganizationDashboardRoute() {
   return <Navigate to="/institution-dashboard" replace />;

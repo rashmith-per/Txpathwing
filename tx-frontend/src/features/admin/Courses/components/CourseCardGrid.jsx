@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Clock, Pencil, Star, Trash2, Users } from "lucide-react";
+import { ArrowRight, Clock, Pencil, Trash2 } from "lucide-react";
 import { CourseBanner } from "../CourseBanners";
 
 export function CourseCardGrid({
@@ -33,10 +33,8 @@ export function CourseCardGrid({
               </div>
 
               <CourseBanner
-                type={course.imageType}
                 title={course.title}
                 category={course.category}
-                imageUrl={course.imageUrl || course.image}
               />
             </div>
 
@@ -49,21 +47,14 @@ export function CourseCardGrid({
                 By {course.instructor} • {course.organization}
               </p>
 
-              {/* Card Meta Items (Duration, Enrollments, Rating) */}
-              <div className="adm-card-meta-row">
-                <div className="adm-meta-item">
-                  <Clock size={14} className="adm-meta-icon" />
-                  <span>{course.duration}</span>
+              {course.duration && (
+                <div className="adm-card-meta-row">
+                  <div className="adm-meta-item">
+                    <Clock size={14} className="adm-meta-icon" />
+                    <span>{course.duration}</span>
+                  </div>
                 </div>
-                <div className="adm-meta-item">
-                  <Users size={14} className="adm-meta-icon" />
-                  <span>{course.enrollments ? course.enrollments.toLocaleString() : 0}</span>
-                </div>
-                <div className="adm-meta-item rating">
-                  <Star size={14} className="adm-star-filled" />
-                  <span>{course.rating}</span>
-                </div>
-              </div>
+              )}
 
               {/* Card Footer: Action Buttons (Edit, Delete) & View Details */}
               <div className="adm-card-footer">

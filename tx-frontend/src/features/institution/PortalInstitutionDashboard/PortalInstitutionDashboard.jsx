@@ -37,14 +37,7 @@ const INSTITUTION_NAV_MODULES = [
 export default function PortalInstitutionDashboard() {
   const [activeModule, setActiveModule] = useState("Overview");
   const [search, setSearch] = useState("");
-  const user = getActivePortalUser() || {
-    username: "Administrator",
-    entityName: "ABC Engineering College",
-    category: "institution",
-    categoryTitle: "Institution",
-    email: "admin@institution.edu",
-    logo: localStorage.getItem("institutionLogo") || localStorage.getItem("userLogo") || "",
-  };
+  const user = getActivePortalUser() ?? {};
 
   const moduleViews = {
     Overview: () => <InstOverviewModule user={user} onNavigate={setActiveModule} />,

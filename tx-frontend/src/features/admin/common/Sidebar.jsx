@@ -6,10 +6,10 @@ import {
   Layers,
   PanelLeftClose,
   PanelLeftOpen,
-  ShieldCheck,
   X,
   LogOut
 } from "lucide-react";
+import { useAuth } from "../../../shared/authContext.jsx";
 
 export function Sidebar({
   navConfig,
@@ -19,13 +19,11 @@ export function Sidebar({
   setMobileNav,
   sidebarCollapsed,
   setSidebarCollapsed,
-  currentRole,
-  setCurrentRole,
-  showRoleMenu,
-  setShowRoleMenu,
   counts,
   onLogout
 }) {
+  const { user, profile } = useAuth();
+  const adminName = profile?.full_name || user?.email || "Admin";
   // Collapsible nested navigation groups
   const [collapsedGroups, setCollapsedGroups] = useState({});
 
@@ -37,12 +35,8 @@ export function Sidebar({
   }
 
   function getBadgeCount(itemName) {
-    if (itemName === "Organizations" || itemName === "Tenants") return counts.tenants;
     if (itemName === "Instructors" || itemName === "Instructor") return counts.instructors || null;
-    if (itemName === "Moderation") return counts.moderation > 0 ? counts.moderation : null;
     if (itemName === "Approvals") return counts.approvals > 0 ? counts.approvals : null;
-    if (itemName === "Security & audit") return counts.security > 0 ? counts.security : null;
-    if (itemName === "Helpdesk") return counts.helpdesk > 0 ? counts.helpdesk : null;
     return null;
   }
 
@@ -81,39 +75,6 @@ export function Sidebar({
 
         {/* Desktop / Tablet Collapse & Expand Controls */}
         <div className="sidebar-controls">
-          {!sidebarCollapsed ? (
-            <div className="signed-role-container">
-
-              <div className="topbar-relative">
-
-
-                {showRoleMenu && (
-                  <div className="role-dropdown-menu" role="listbox">
-                    {["Super admin — Platform", "Organization Admin", "Lead Academic Auditor"].map(r => (
-                      <button
-                        key={r}
-                        type="button"
-                        role="option"
-                        aria-selected={currentRole === r}
-                        className={`role-option ${currentRole === r ? "active" : ""}`}
-                        onClick={() => {
-                          setCurrentRole(r);
-                          setShowRoleMenu(false);
-                        }}
-                      >
-                        <ShieldCheck size={14} /> {r}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="collapsed-role-icon" title={`Role: ${currentRole}`}>
-              <ShieldCheck size={18} className="text-blue" />
-            </div>
-          )}
-
           {/* Collapse/Expand Toggle Button */}
           <button
             type="button"
@@ -198,15 +159,14 @@ export function Sidebar({
         </div>
 
         {/* User / Profile Footer Section */}
-        {/* User / Profile Footer Section */}
         <div className={`sidebar-user ${sidebarCollapsed ? "collapsed-user" : ""}`}>
-          <div className="avatar" title="Platform Operations · PW">
-            PW
+          <div className="avatar" title={adminName}>
+            {adminName.slice(0, 2).toUpperCase()}
           </div>
 
           {!sidebarCollapsed && (
             <div className="user-info">
-              <strong>Platform Operations</strong>
+              <strong>{adminName}</strong>
               <small>Super admin · all data boundaries</small>
             </div>
           )}

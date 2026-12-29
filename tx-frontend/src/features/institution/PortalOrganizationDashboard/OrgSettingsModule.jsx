@@ -35,7 +35,7 @@ export default function OrgSettingsModule({ user }) {
           </div>
           <div className="settings-field">
             <label>Administrative Email</label>
-            <input type="email" defaultValue={user?.email || "contact@org.org"} readOnly />
+            <input type="email" defaultValue={user?.email || ""} readOnly />
           </div>
           <div className="settings-field">
             <label>Charter / Focus Area</label>

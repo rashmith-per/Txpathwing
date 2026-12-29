@@ -8,7 +8,7 @@ export default function InstPlacementsReportsSettingsModule({
   search = "",
 }) {
   const [activeTab, setActiveTab] = useState(mode);
-  const [institutionName, setInstitutionName] = useState(user?.entityName || "ABC Engineering College");
+  const [institutionName, setInstitutionName] = useState(user?.entityName || "");
   const [savedNotice, setSavedNotice] = useState("");
 
   const placements = [
@@ -153,7 +153,7 @@ export default function InstPlacementsReportsSettingsModule({
             </div>
             <div className="settings-field">
               <label>Administrative Contact Email</label>
-              <input type="email" defaultValue={user?.email || "admin@institution.edu"} readOnly />
+              <input type="email" defaultValue={user?.email || ""} readOnly />
             </div>
             <div className="settings-field">
               <label>Affiliating University / Board</label>

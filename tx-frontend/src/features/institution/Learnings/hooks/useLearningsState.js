@@ -25,11 +25,13 @@ export function useLearningsState({ search, showMessage }) {
 
   const effectiveSearch = (localSearch || search).trim().toLowerCase();
 
-  // Reset list to default
+  // Clear the filters
   const handleReset = () => {
-    setProgramsList(INITIAL_PROGRAMS);
-    setEnrollmentsList(INITIAL_ENROLLMENTS);
-    if (showMessage) showMessage("Learning records reset to initial sample state.");
+    setCategoryFilter("All categories");
+    setStatusFilter("All statuses");
+    setBatchFilter("All batches");
+    setProgramFilter("All programs");
+    setLocalSearch("");
   };
 
   // Add program (in-memory)

@@ -7,10 +7,9 @@ import {
   X,
   AlertCircle,
   GraduationCap,
-  Users,
   Building2,
 } from "lucide-react";
-import { ROLE_CONFIGS } from "../../services/authService";
+import { ROLE_CONFIGS, toLoginPortal } from "../../services/authService";
 import { LoginSidebar } from "./components/LoginSidebar";
 import { LoginFormFields } from "./components/LoginFormFields";
 import { useLoginForm } from "./hooks/useLoginForm";
@@ -18,8 +17,7 @@ import "./Login.css";
 
 const ROLE_ICON_MAP = {
   student: GraduationCap,
-  admin: ShieldCheck,
-  instructor: Users,
+  management: ShieldCheck,
   institution: Building2,
 };
 
@@ -34,7 +32,7 @@ const Login = ({
   onAdminLogin,
 }) => {
   const navigate = useNavigate();
-  const roleConfig = ROLE_CONFIGS[selectedRole] || ROLE_CONFIGS.student;
+  const roleConfig = ROLE_CONFIGS[toLoginPortal(selectedRole)];
   const RoleIcon = ROLE_ICON_MAP[roleConfig.key] || ShieldCheck;
 
   const handleClose = () => {
@@ -46,6 +44,7 @@ const Login = ({
   };
 
   const {
+    canSignUp,
     isLogin,
     form,
     showPassword,
@@ -62,7 +61,6 @@ const Login = ({
     isOpen,
     selectedRole,
     initialView,
-    roleConfig,
     onClose,
     onLoginSuccess,
     onSwitchView,
@@ -154,14 +152,16 @@ const Login = ({
             handleSubmit={handleSubmit}
           />
 
-          <div className="login-switch">
-            <span>
-              {isLogin ? "Don't have an account?" : "Already have an account?"}
-            </span>
-            <button type="button" onClick={changeView}>
-              {isLogin ? "Create account" : "Sign in"}
-            </button>
-          </div>
+          {canSignUp && (
+            <div className="login-switch">
+              <span>
+                {isLogin ? "Don't have an account?" : "Already have an account?"}
+              </span>
+              <button type="button" onClick={changeView}>
+                {isLogin ? "Create account" : "Sign in"}
+              </button>
+            </div>
+          )}
 
           <p className="login-security">
             <ShieldCheck size={14} />

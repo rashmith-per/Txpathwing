@@ -68,7 +68,7 @@ export function InstructorDetailView({
             />
             <DetailField label="Student Satisfaction Rating">
               <span className="rating-pill">
-                <Star size={13} className="text-warning fill-warning" /> {instructor.rating || 4.8} / 5.0
+                <Star size={13} className="text-warning fill-warning" /> {instructor.rating ? `${instructor.rating} / 5.0` : "Not rated"}
               </span>
             </DetailField>
           </div>

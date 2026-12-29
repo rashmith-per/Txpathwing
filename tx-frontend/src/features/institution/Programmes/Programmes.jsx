@@ -45,11 +45,15 @@ export default function Programmes({ search, showMessage }) {
 
   const visibleProgrammes = programmesList.filter((programme) => matchesSearch(programme, search));
 
+  const averageCompletion = programmesList.length
+    ? Math.round(programmesList.reduce((sum, p) => sum + (p.completion || p.progress || 0), 0) / programmesList.length)
+    : 0;
+
   const summaryItems = [
-    { value: stats.activePrograms?.toString() || "0", label: "Active programmes" },
-    { value: stats.totalEnrolledLearners?.toString() || "0", label: "Enrolled learners" },
-    { value: `${stats.totalPrograms ? Math.round((stats.completedPrograms / (stats.totalEnrolledLearners || 1)) * 100) : 72}%`, label: "Average completion" },
-    { value: `${Math.max(0, 400 - (stats.totalEnrolledLearners || 0))}`, label: "Seats remaining" }
+    { value: String(stats.activePrograms || 0), label: "Active programmes" },
+    { value: String(stats.totalEnrolledLearners || 0), label: "Enrolled learners" },
+    { value: `${averageCompletion}%`, label: "Average completion" },
+    { value: String(stats.completedPrograms || 0), label: "Completed programmes" }
   ];
 
   return (
@@ -95,7 +99,7 @@ export default function Programmes({ search, showMessage }) {
           </article>
         ))}
       </div>
-      {!visibleProgrammes.length && <div className="panel table-empty">No programmes match your search.</div>}
+      {!visibleProgrammes.length && <div className="panel table-empty">{search ? "No programmes match your search." : "No programmes yet."}</div>}
 
       <AddProgramModal
         isOpen={isAddOpen}

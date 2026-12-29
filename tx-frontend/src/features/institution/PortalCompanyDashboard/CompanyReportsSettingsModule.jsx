@@ -86,7 +86,7 @@ export default function CompanyReportsSettingsModule({
             </div>
             <div className="settings-field">
               <label>Corporate Administrative Email</label>
-              <input type="email" defaultValue={user?.email || "careers@company.com"} readOnly />
+              <input type="email" defaultValue={user?.email || ""} readOnly />
             </div>
             <div className="settings-field">
               <label>Corporate Headquarters</label>

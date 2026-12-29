@@ -1,6 +1,7 @@
 import React from "react";
 import { LogOut, X } from "lucide-react";
 import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import { useAuth } from "../../../shared/authContext.jsx";
 
 export function HackathonSidebar({
   mobileOpen,
@@ -10,6 +11,8 @@ export function HackathonSidebar({
   setActive,
   onLogout
 }) {
+  const { user, profile } = useAuth();
+  const judgeName = profile?.full_name || "Admin";
   return (
     <aside className={`hd-sidebar ${mobileOpen ? "hd-sidebar-open" : ""}`}>
       <div className="hd-sidebar-header">
@@ -63,10 +66,10 @@ export function HackathonSidebar({
 
       <div className="hd-sidebar-footer">
         <div className="hd-user-card">
-          <div className="hd-user-avatar">J</div>
+          <div className="hd-user-avatar">{judgeName.slice(0, 1).toUpperCase()}</div>
           <div className="hd-user-info">
-            <div className="hd-user-email">judge@hackathon.com</div>
-            <div className="hd-user-role">Lead Judge</div>
+            <div className="hd-user-email">{user?.email}</div>
+            <div className="hd-user-role">{judgeName}</div>
           </div>
           <button
             className="hd-logout-btn"

@@ -117,8 +117,8 @@ export default function LearnerProfileModal({ isOpen, learner, onClose, onEdit }
                   </span>
                 </div>
                 <div className="detail-item">
-                  <span className="detail-key">Institution</span>
-                  <span className="detail-val">{learner.institution || "KITS Warangal"}</span>
+                  <span className="detail-key">Organization</span>
+                  <span className="detail-val">{learner.institution || "—"}</span>
                 </div>
                 <div className="detail-item">
                   <span className="detail-key">Department</span>

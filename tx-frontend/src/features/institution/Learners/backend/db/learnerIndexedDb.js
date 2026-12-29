@@ -1,6 +1,6 @@
 /** Low-level IndexedDB adapter for the learner store. */
 
-const DB_NAME = "TX_Pathwing_Learners_DB";
+const DB_NAME = "TX_Pathwing_Learners_DB_v2";
 const DB_VERSION = 1;
 const STORE_NAME = "learners";
 

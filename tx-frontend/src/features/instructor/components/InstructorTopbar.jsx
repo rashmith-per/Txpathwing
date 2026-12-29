@@ -2,9 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import txIcon from "../../../../assets/logos/tx-icon.jpg";
-import { NotificationBell } from "../Notifications";
 
-export function InstructorTopbar({ mobileNav, setMobileNav, onNavigate }) {
+export function InstructorTopbar({ mobileNav, setMobileNav }) {
   return (
     <header className="instructor-topbar">
       {/* Brand Cluster */}
@@ -31,8 +30,6 @@ export function InstructorTopbar({ mobileNav, setMobileNav, onNavigate }) {
 
       {/* Topbar Right Actions */}
       <div className="topbar-right">
-        <NotificationBell onNavigate={onNavigate} />
-
         <button
           type="button"
           className="menu-toggle"
