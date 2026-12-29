@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, X, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
+import { Mail, X, AlertCircle, ArrowRight } from "lucide-react";
 import "./ForgotPasswordModal.css";
 
 export default function ForgotPasswordModal({ isOpen = false, onClose, initialEmail = "" }) {
@@ -12,7 +12,7 @@ export default function ForgotPasswordModal({ isOpen = false, onClose, initialEm
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!email || !email.includes("@")) {
-      setError("Please enter a valid official email address.");
+      setError("Please enter a valid email address.");
       return;
     }
     setError("");
@@ -28,7 +28,7 @@ export default function ForgotPasswordModal({ isOpen = false, onClose, initialEm
 
         <h2 className="forgot-title">Reset Your Password</h2>
         <p className="forgot-subtitle">
-          Enter your registered official email address and we'll verify your administrative access.
+          Enter the email address you registered with.
         </p>
 
         {error && (
@@ -40,10 +40,10 @@ export default function ForgotPasswordModal({ isOpen = false, onClose, initialEm
 
         {isSubmitted ? (
           <div className="forgot-success-box">
-            <CheckCircle2 size={36} className="forgot-success-icon" />
-            <h3>Reset Instructions Sent</h3>
+            <AlertCircle size={36} className="forgot-success-icon" />
+            <h3>Email reset isn't available yet</h3>
             <p>
-              A password reset link and verification code have been dispatched to <strong>{email}</strong>.
+              No email has been sent to <strong>{email}</strong>. Please contact TX Pathwing support to reset your password.
             </p>
             <button type="button" className="forgot-primary-btn" onClick={onClose}>
               Back to Login
@@ -52,7 +52,7 @@ export default function ForgotPasswordModal({ isOpen = false, onClose, initialEm
         ) : (
           <form onSubmit={handleSubmit} className="forgot-form">
             <div className="forgot-field">
-              <label htmlFor="forgot-email">Official Email Address</label>
+              <label htmlFor="forgot-email">Email Address</label>
               <div className="forgot-input-box">
                 <Mail size={16} className="forgot-icon" />
                 <input
@@ -60,14 +60,14 @@ export default function ForgotPasswordModal({ isOpen = false, onClose, initialEm
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@entity.com"
+                  placeholder="name@example.com"
                   required
                 />
               </div>
             </div>
 
             <button type="submit" className="forgot-primary-btn">
-              <span>Send Reset Instructions</span>
+              <span>Continue</span>
               <ArrowRight size={15} />
             </button>
           </form>

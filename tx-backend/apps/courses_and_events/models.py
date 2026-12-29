@@ -8,7 +8,9 @@ def choices(*values):
     return [(value, value) for value in values]
 
 
-class CatalogItem(models.Model):
+class CourseOrEvent(models.Model):
+    """Columns that courses and events have in common. Not a table of its own."""
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=200)
     organization = models.CharField(max_length=150, blank=True, default="")
@@ -29,7 +31,7 @@ COURSE_CATEGORIES = (
 )
 
 
-class Course(CatalogItem):
+class Course(CourseOrEvent):
     instructor = models.CharField(max_length=150, blank=True, default="")  # display name, set on assignment
     assigned_instructor = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="courses"
@@ -43,14 +45,15 @@ class Course(CatalogItem):
         max_length=20, choices=choices("Published", "Upcoming", "Ongoing"), default="Upcoming"
     )
 
-    class Meta(CatalogItem.Meta):
+    class Meta(CourseOrEvent.Meta):
         db_table = "courses"
 
 
-class Event(CatalogItem):
+class Event(CourseOrEvent):
     venue = models.CharField(max_length=200, blank=True, default="")
+    audience = models.CharField(max_length=150, blank=True, default="")  # organization name; empty: everyone
     type = models.CharField(
-        max_length=20, choices=choices("Hackathon", "Workshop", "Bootcamp", "Webinar"), default="Hackathon"
+        max_length=20, choices=choices("Hackathon", "Workshop", "Bootcamp", "Webinar", "Industrial Training"), default="Hackathon"
     )
     mode = models.CharField(max_length=10, choices=choices("Online", "Onsite", "Hybrid"), default="Online")
     date = models.CharField(max_length=80, blank=True, default="")
@@ -60,5 +63,5 @@ class Event(CatalogItem):
         max_length=20, choices=choices("Upcoming", "Registration open", "Draft"), default="Upcoming"
     )
 
-    class Meta(CatalogItem.Meta):
+    class Meta(CourseOrEvent.Meta):
         db_table = "events"

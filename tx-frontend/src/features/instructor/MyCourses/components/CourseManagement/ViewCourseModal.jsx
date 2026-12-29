@@ -15,12 +15,11 @@ import {
   Clock,
   Star,
   IndianRupee,
-  Sparkles,
   BookOpen,
   CheckCircle2,
   Layers,
   Send,
-  EyeOff
+  EyeOff,
 } from "lucide-react";
 import { Badge, getStatusTone } from "../../../common/Badge.jsx";
 import { ActionButton, IconButton } from "../../../common/ActionButton.jsx";
@@ -61,7 +60,7 @@ export function ViewCourseModal({
               <Badge tone={tone}>{course.status}</Badge>
               {course.generationMode === "ai" && (
                 <span className="inst-vc-mode-chip ai">
-                  <Sparkles size={11} /> AI Generated
+                  AI Generated
                 </span>
               )}
               {course.generationMode === "manual" && (
@@ -205,7 +204,7 @@ export function ViewCourseModal({
 
             {typeof onOpenStudio === "function" && (
               <ActionButton
-                icon={Sparkles}
+                icon={BookOpen}
                 variant="primary"
                 size="sm"
                 onClick={() => {

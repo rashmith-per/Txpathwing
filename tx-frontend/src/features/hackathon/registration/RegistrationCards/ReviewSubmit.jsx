@@ -1,8 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import FormCard from "./FormCard";
-
-// Paste your Apps Script Web App URL ending in /exec here:
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGwnCM94klP0kXUGHDy-iq3s1-PQiRc1blIQstYfCJbslldyVMp1Nz47WpnyUkfgY/exec";
 
 function value(val) {
   if (val === undefined || val === null || val === "") return "Not provided";
@@ -20,42 +17,7 @@ function Row({ label, value: item }) {
   );
 }
 
-export default function ReviewSubmit({ data, sectionIndexes, onBack, onSubmit, onEdit }) {
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleFinalSubmit = async () => {
-    setSubmitting(true);
-    setErrorMessage("");
-
-    const newRegId = `TX-REG-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    try {
-      const payloadString = JSON.stringify({
-        registrationId: newRegId,
-        data: data
-      });
-
-      // Using URLSearchParams guarantees payload reaches Apps Script
-      const params = new URLSearchParams();
-      params.append("formData", payloadString);
-
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: params
-      });
-
-      // Advance to Success screen
-      onSubmit(newRegId);
-    } catch (err) {
-      console.error("Submission error:", err);
-      setErrorMessage("Could not record registration to Google Sheet. Please check your network and script deployment permissions.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
+export default function ReviewSubmit({ data, sectionIndexes, onBack, onSubmit, onEdit, submitting, errorMessage }) {
   return (
     <FormCard
       title="Review & Submit"
@@ -175,9 +137,9 @@ export default function ReviewSubmit({ data, sectionIndexes, onBack, onSubmit, o
         <button
           className="button primary"
           disabled={submitting}
-          onClick={handleFinalSubmit}
+          onClick={onSubmit}
         >
-          {submitting ? "Saving to Sheet..." : "Submit Registration ✓"}
+          {submitting ? "Submitting..." : "Submit Registration ✓"}
         </button>
       </div>
     </FormCard>

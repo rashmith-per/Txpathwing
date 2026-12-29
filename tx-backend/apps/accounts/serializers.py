@@ -71,6 +71,11 @@ def clean_phone(value):
     return cleaned
 
 
+def clean_name(value):
+    """One spacing for organization names, so students and events can be matched."""
+    return " ".join(value.split())
+
+
 class AccountSerializer(serializers.Serializer):
     """Shared by every endpoint that creates a `users` row plus its profile."""
 
@@ -113,11 +118,23 @@ class StudentRegisterSerializer(AccountSerializer):
     portal, role, profile_model = Portal.STUDENT, Role.STUDENT, StudentProfile
 
     full_name = serializers.CharField(min_length=2, max_length=150)
-    phone = serializers.CharField(required=False, allow_blank=True, default="", max_length=20)
-    college = serializers.CharField(required=False, allow_blank=True, default="", max_length=150)
+    phone = serializers.CharField(max_length=20)
+    college = serializers.CharField(min_length=2, max_length=150)
     graduation_year = serializers.IntegerField(required=False, allow_null=True, min_value=1950, max_value=2100)
 
     validate_phone = staticmethod(clean_phone)
+
+    def validate_college(self, value):
+        return clean_name(value)
+
+
+class MissingDetailsSerializer(serializers.Serializer):
+    """An older student account fills in what sign-up did not ask for at the time."""
+
+    college = serializers.CharField(min_length=2, max_length=150)
+
+    def validate_college(self, value):
+        return clean_name(value)
 
 
 class InstitutionRegisterSerializer(AccountSerializer):
@@ -128,6 +145,9 @@ class InstitutionRegisterSerializer(AccountSerializer):
     # Only organizations can sign up for now; older accounts of other kinds still sign in.
     category = serializers.ChoiceField(choices=[InstitutionProfile.Category.ORGANIZATION])
     logo_url = serializers.CharField(required=False, allow_blank=True, default="", max_length=MAX_LOGO_CHARS)
+
+    def validate_entity_name(self, value):
+        return clean_name(value)
 
     def validate_logo_url(self, value):
         if value and not LOGO_PATTERN.match(value):
@@ -151,6 +171,19 @@ class InstructorCreateSerializer(AccountSerializer):
 
     def profile_extras(self):
         return {"created_by": self.context["request"].user}
+
+
+class NewPasswordSerializer(serializers.Serializer):
+    """An admin setting a new password for the account given as `context["user"]`."""
+
+    password = serializers.CharField(write_only=True, max_length=128, trim_whitespace=False)
+
+    def validate_password(self, value):
+        try:
+            validate_password(value, self.context["user"])
+        except DjangoValidationError as error:
+            raise serializers.ValidationError(error.messages) from error
+        return value
 
 
 class ActiveStateSerializer(serializers.Serializer):

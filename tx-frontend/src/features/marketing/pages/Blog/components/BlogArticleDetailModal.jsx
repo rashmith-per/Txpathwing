@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bookmark, Check, Clock, Share2, Sparkles, X } from "lucide-react";
+import { Bookmark, Check, Clock, Share2, X } from "lucide-react";
 import blogHeroFallback from "../../../../../../assets/images/blog_hero_book.jpg";
 
 export function BlogArticleDetailModal({
@@ -75,7 +75,7 @@ export function BlogArticleDetailModal({
               {selectedArticle.keyTakeaway && (
                 <div className="blog-modal-takeaway">
                   <h4 className="blog-modal-takeaway-heading">
-                    <Sparkles size={16} className="blog-takeaway-sparkle-icon" /> Key Takeaway
+                    Key Takeaway
                   </h4>
                   <p className="blog-modal-takeaway-text">
                     {selectedArticle.keyTakeaway}

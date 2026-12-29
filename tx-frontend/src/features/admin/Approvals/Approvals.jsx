@@ -272,7 +272,7 @@ export function Approvals({
           {filtered.length === 0 && (
             <div className="empty">
               <SearchX size={28} />
-              <p>No approval requests match the selected filters.</p>
+              <p>{approvals.length ? "No approval requests match the selected filters." : "No approval requests yet."}</p>
             </div>
           )}
         </section>

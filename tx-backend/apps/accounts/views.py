@@ -14,6 +14,8 @@ from .serializers import (
     InstitutionRegisterSerializer,
     InstructorCreateSerializer,
     LoginSerializer,
+    NewPasswordSerializer,
+    MissingDetailsSerializer,
     StudentRegisterSerializer,
     session_payload,
 )
@@ -124,6 +126,17 @@ class MeView(APIView):
     def get(self, request):
         return Response(session_payload(request.user))
 
+    def patch(self, request):
+        """Fills in a missing college once. Changing it would open other colleges' events."""
+        profile = getattr(request.user, "student_profile", None)
+        if not profile or profile.college:
+            raise exceptions.PermissionDenied("Your college is already set.")
+        serializer = MissingDetailsSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        profile.college = serializer.validated_data["college"]
+        profile.save(update_fields=["college", "updated_at"])
+        return Response(session_payload(request.user))
+
 
 def instructor_accounts():
     """Only instructors: these endpoints can never touch an admin or a learner."""
@@ -160,6 +173,18 @@ class InstructorsView(APIView):
         serializer = InstructorCreateSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         return Response(session_payload(serializer.save()), status=status.HTTP_201_CREATED)
+
+
+class InstructorPasswordView(APIView):
+    permission_classes = [IsAdmin]
+
+    def post(self, request, user_id):
+        user = get_object_or_404(instructor_accounts(), pk=user_id)
+        serializer = NewPasswordSerializer(data=request.data, context={"user": user})
+        serializer.is_valid(raise_exception=True)
+        user.set_password(serializer.validated_data["password"])  # stored hashed, never as typed
+        user.save(update_fields=["password", "updated_at"])
+        return Response({"detail": "Password updated."})
 
 
 class InstructorDetailView(APIView):

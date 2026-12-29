@@ -18,6 +18,7 @@ const BLANK_EVENT = {
   title: "",
   organization: "",
   venue: "",
+  audience: "",
   type: "Hackathon",
   mode: "Online",
   date: "",

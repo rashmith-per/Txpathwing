@@ -11,7 +11,6 @@ import {
   Pricing,
   FAQ,
   Cart,
-  RegistrationForm,
   GetQuot,
 } from "./lazyPages.js";
 import {
@@ -27,6 +26,7 @@ import {
   InstructorRoute,
   HackathonRoute,
 } from "./routeGuards.jsx";
+import RegistrationRoute from "./RegistrationRoute.jsx";
 
 /** [path, page] pairs, in match order. The wildcard must stay last. */
 export const ROUTES = [
@@ -64,7 +64,7 @@ export const ROUTES = [
   ["/cart", Cart],
   ["/login", LoginPage],
   ["/signin", LoginPage],
-  ["/registration", RegistrationForm],
+  ["/registration", RegistrationRoute],
   ["/get-quote", GetQuot],
   ["/get-quote-form", GetQuoteFormPage],
   ["/institution-signin", InstitutionSigninRedirect],

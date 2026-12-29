@@ -28,7 +28,7 @@ export const whyCards = [
     id: 5,
     title: "Make an Impact",
     description: "Help learners develop skills and create new opportunities.",
-    icon: "Sparkles"
+    icon: "TrendingUp"
   }
 ];
 

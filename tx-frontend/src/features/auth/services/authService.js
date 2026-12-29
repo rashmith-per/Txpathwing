@@ -21,6 +21,7 @@ const SIGN_UP_RULES = {
   phone: ({ phone }) =>
     (!phone.trim() && "Mobile number is required") ||
     (!MOBILE_PATTERN.test(phone.trim()) && "Please enter a valid 10-digit mobile number"),
+  college: ({ college }) => !(college ?? "").trim() && "Organization or college name is required",
   password: ({ password }) =>
     (!password && "Password is required") ||
     (password.length < MIN_PASSWORD_LENGTH && `Password must be at least ${MIN_PASSWORD_LENGTH} characters`),

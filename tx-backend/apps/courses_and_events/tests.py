@@ -5,7 +5,7 @@ from apps.accounts.models import User
 PASSWORD = "Str0ng!Passw0rd"
 
 
-class CatalogTests(APITestCase):
+class CoursesAndEventsTests(APITestCase):
     def sign_in(self, role):
         user = User.objects.create_user(
             email=f"{role}@example.com", password=PASSWORD, portal="management", role=role
@@ -86,3 +86,34 @@ class CatalogTests(APITestCase):
         self.assertNotIn("instructor_id", rows[0])
         self.assertEqual(self.client.get(f"/api/v1/catalog/courses/{made['id']}/").status_code, 200)
         self.assertEqual(self.client.post("/api/v1/catalog/courses/", {"title": "x"}, format="json").status_code, 405)
+
+    def test_public_events_hide_drafts(self):
+        self.sign_in("admin")
+        for title, status in (("Open", "Registration open"), ("Secret", "Draft")):
+            body = {"title": title, "status": status, "type": "Industrial Training"}
+            self.assertEqual(self.client.post("/api/v1/events/", body, format="json").status_code, 201)
+        self.client.credentials()
+        rows = self.client.get("/api/v1/catalog/events/").data
+        self.assertEqual([e["title"] for e in rows], ["Open"])
+
+    def test_college_events_reach_only_that_colleges_students(self):
+        self.sign_in("admin")
+        for title, audience in (("Open", ""), ("Ours", "Kits  College"), ("Theirs", "Other College")):
+            body = {"title": title, "audience": audience}
+            self.assertEqual(self.client.post("/api/v1/events/", body, format="json").status_code, 201)
+        self.client.credentials()
+        self.assertEqual([e["title"] for e in self.client.get("/api/v1/catalog/events/").data], ["Open"])
+
+        student = {"email": "s@example.com", "password": PASSWORD, "full_name": "Stu Dent", "phone": "9876543210"}
+        self.assertEqual(self.client.post("/api/v1/auth/register/student/", student, format="json").status_code, 400)
+        student["college"] = "kits college"
+        self.client.post("/api/v1/auth/register/student/", student, format="json")
+        token = self.client.post(
+            "/api/v1/auth/login/",
+            {"email": "s@example.com", "password": PASSWORD, "portal": "student"},
+            format="json",
+        ).data["access"]
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+        self.assertEqual(sorted(e["title"] for e in self.client.get("/api/v1/student/events/").data), ["Open", "Ours"])
+        change = self.client.patch("/api/v1/auth/me/", {"college": "Other College"}, format="json")
+        self.assertEqual(change.status_code, 403)

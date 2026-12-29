@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('accounts', '0006_rename_registered_organizations'),
-        ('catalog', '0001_initial'),
+        ('courses_and_events', '0001_initial'),
     ]
 
     operations = [

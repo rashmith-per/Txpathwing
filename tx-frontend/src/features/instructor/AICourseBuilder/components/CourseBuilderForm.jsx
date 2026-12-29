@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, RefreshCw, FolderPlus } from "lucide-react";
+import { RefreshCw, FolderPlus } from "lucide-react";
 import {
   COURSE_CATEGORIES,
   COURSE_LEVELS,
@@ -176,7 +176,6 @@ export function CourseBuilderForm({
             </>
           ) : (
             <>
-              <Sparkles size={16} />
               <span>
                 {generatedSyllabus
                   ? "Regenerate Curriculum with AI"

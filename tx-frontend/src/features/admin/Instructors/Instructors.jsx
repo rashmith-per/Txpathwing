@@ -90,6 +90,7 @@ export function Instructors({
           onToggleStatus={handleToggleStatus}
           onDelete={handleDeleteInstructor}
           onNavigateCourses={() => setPage("Courses")}
+          onPasswordChanged={(inst) => setNotice?.(`Password updated for "${inst.name}".`)}
         />
       ) : (
         <>

@@ -224,7 +224,6 @@ export function ScheduleSessionPage({ courses, onBack, onSave, onDirty }) {
       </form>
       <aside className="ls-previewcol">
         <div className="ls-previewlabel">
-          <Icon n="sparkle" s={15} />
           Live preview
         </div>
         <SessionCard preview s={preview} i={0} now={new Date()} notify={() => {}} />

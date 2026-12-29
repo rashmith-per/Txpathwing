@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, FileUp, Sparkles } from "lucide-react";
+import { ArrowRight, FileUp } from "lucide-react";
 import "./CareerCTA.css";
 
 const CareerCTA = ({ onExploreClick, onSubmitResumeClick }) => {
@@ -49,7 +49,7 @@ const CareerCTA = ({ onExploreClick, onSubmitResumeClick }) => {
         <div className="final-cta-glow" aria-hidden="true" />
         <div className="careers-container final-cta-content">
           <span className="final-cta-eyebrow">
-            <Sparkles size={14} /> JOIN US TODAY
+            JOIN US TODAY
           </span>
           <h2 id="cta-heading" className="final-cta-headline">
             Your Next Chapter Starts Here.

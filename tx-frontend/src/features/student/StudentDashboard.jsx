@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Sparkles } from "lucide-react";
 
 import { useStudentAuth } from "./hooks/useStudentAuth";
 import { useStudentCourses } from "./hooks/useStudentCourses";
@@ -17,6 +16,7 @@ import CourseLearningDetails from "./Overview/components/CourseLearningDetails";
 
 import MyCourses from "./MyCourses/MyCourses";
 import ExploreCourses from "./ExploreCourses/ExploreCourses";
+import StudentEvents from "./Events/StudentEvents";
 import Assessments from "./Assessments/Assessments";
 import Certificates from "./Certificates/Certificates";
 import VideoPlayer from "./VideoPlayer/VideoPlayer";
@@ -48,6 +48,7 @@ export default function StudentDashboard() {
   const getInitialTab = useCallback(() => {
     const path = location.pathname.toLowerCase();
     if (path.includes("explore")) return "Explore courses";
+    if (path.includes("events")) return "Events";
     if (path.includes("courses")) return "My courses";
     if (path.includes("coding")) return "Coding lab";
     if (path.includes("chat-instructor") || path.includes("instructor") || path.includes("ai-assistant")) return "Chat Instructor";
@@ -111,7 +112,6 @@ export default function StudentDashboard() {
     <div className={`student-dashboard-layout ${isFullscreenExamActive ? "fullscreen-exam-mode" : ""}`}>
       {toastMessage && (
         <aside className="dashboard-toast-notification">
-          <Sparkles size={16} />
           <span>{toastMessage}</span>
         </aside>
       )}
@@ -166,6 +166,8 @@ export default function StudentDashboard() {
                   onBack={() => navigate("/student/explore")}
                 />
               )}
+
+              {activeTab === "Events" && <StudentEvents />}
 
               {activeTab === "My courses" && (
                 <MyCourses

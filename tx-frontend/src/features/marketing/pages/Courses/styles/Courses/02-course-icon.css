@@ -38,7 +38,7 @@
 }
 
 .icon-fallback::before {
-  content: "✦";
+  content: "•";
   color: #6954d8;
   font-size: 21px;
   font-weight: 700;

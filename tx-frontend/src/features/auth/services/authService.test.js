@@ -11,6 +11,7 @@ const form = {
   full_name: "Aditya Reddy",
   email: "learner@example.com",
   phone: "9876543210",
+  college: "Test College",
   password: "Str0ng!Passw0rd",
   confirm_password: "Str0ng!Passw0rd",
 };

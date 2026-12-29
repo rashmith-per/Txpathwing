@@ -4,7 +4,7 @@
  * or no unread notifications for the active filter.
  */
 
-import { CheckCircle2, BellOff, Sparkles, RotateCcw } from "lucide-react";
+import { CheckCircle2, BellOff, RotateCcw } from "lucide-react";
 import { NOTIFICATION_FILTERS } from "../data/notificationConfig.js";
 import { ActionButton } from "../../common/ActionButton.jsx";
 
@@ -19,9 +19,6 @@ export function NotificationEmptyState({ filter, totalCount = 0, onResetFilter }
         ) : (
           <BellOff size={32} className="notif-empty-icon text-muted" />
         )}
-        <div className="notif-empty-sparkle">
-          <Sparkles size={14} />
-        </div>
       </div>
 
       <h4 className="notif-empty-title">

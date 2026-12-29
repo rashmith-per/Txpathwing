@@ -13,6 +13,8 @@ import {
   normalize
 } from "../dashboardHelpers";
 
+const NO_RESULT = { lead: "\u2014", project: "No result yet", score: 0 };
+
 export function useReportsData() {
   const [selectedRound, setSelectedRound] = useState("final");
   const [loading, setLoading] = useState(true);
@@ -55,10 +57,6 @@ export function useReportsData() {
   }, []);
 
   const round3Processed = useMemo(() => {
-    const savedR3Evals = JSON.parse(
-      localStorage.getItem("tx_hackathon_round3_evaluations") || "{}"
-    );
-
     const mainMap = new Map(mainRaw.map((t) => [getRegistrationId(t), t]).filter(([k]) => Boolean(k)));
     const r1Map = new Map(r1Raw.map((t) => [getRegistrationId(t), t]).filter(([k]) => Boolean(k)));
     const r2Map = new Map(r2Raw.map((t) => [getRegistrationId(t), t]).filter(([k]) => Boolean(k)));
@@ -69,21 +67,11 @@ export function useReportsData() {
       const reg = getRegistrationId(t);
       if (reg) r3RegIds.add(String(reg).trim());
     });
-    Object.keys(savedR3Evals).forEach((reg) => r3RegIds.add(String(reg).trim()));
-
-    if (r3RegIds.size === 0) {
-      mainRaw.forEach((t) => {
-        const reg = getRegistrationId(t);
-        if (reg) r3RegIds.add(String(reg).trim());
-      });
-    }
-
     const list = Array.from(r3RegIds).map((regId) => {
       const r3Row = r3Map.get(regId) || {};
       const r2Row = r2Map.get(regId) || {};
       const r1Row = r1Map.get(regId) || {};
       const mainRow = mainMap.get(regId) || {};
-      const localEval = savedR3Evals[regId] || {};
 
       const lead =
         getTeamLead(r3Row) !== "-"
@@ -101,16 +89,13 @@ export function useReportsData() {
 
       const rawScore =
         getField(r3Row, ["Total", "total", "Score", "score", "Round3 Total"]) ||
-        localEval.total ||
         0;
 
       let score = parseFloat(rawScore) || 0;
       if (score > 30) score = Math.round((score / 100) * 30);
 
       const rawStatus = normalize(
-        getField(r3Row, ["Status", "status", "Decision", "decision"]) ||
-          localEval.decision ||
-          localEval.status
+        getField(r3Row, ["Status", "status", "Decision", "decision"])
       );
 
       let status = "Finalist";
@@ -143,28 +128,21 @@ export function useReportsData() {
     if (selectedRound === "final" || selectedRound === "r3") return round3Processed;
 
     const sourceRaw = selectedRound === "r1" ? r1Raw : r2Raw;
-    const localEvalKey =
-      selectedRound === "r1"
-        ? "tx_hackathon_round1_evaluations"
-        : "tx_hackathon_round2_evaluations";
-    const savedEvals = JSON.parse(localStorage.getItem(localEvalKey) || "{}");
-
     const mainMap = new Map(mainRaw.map((t) => [getRegistrationId(t), t]).filter(([k]) => Boolean(k)));
 
     const list = sourceRaw.map((t) => {
       const regId = getRegistrationId(t);
       const mainRow = mainMap.get(regId) || {};
-      const localEval = savedEvals[regId] || {};
 
       const lead = getTeamLead(t) !== "-" ? getTeamLead(t) : getTeamLead(mainRow);
       const project =
         getProjectTitle(t) !== "Untitled Project" ? getProjectTitle(t) : getProjectTitle(mainRow);
 
-      let score = parseFloat(getField(t, ["Total", "total"]) || localEval.total || 0) || 0;
+      let score = parseFloat(getField(t, ["Total", "total"]) || 0) || 0;
       if (score > 30) score = Math.round((score / 100) * 30);
 
       const rawStatus = normalize(
-        getField(t, ["Status", "status"]) || localEval.decision || localEval.status
+        getField(t, ["Status", "status"])
       );
 
       let status = "Qualified";
@@ -178,11 +156,11 @@ export function useReportsData() {
   }, [selectedRound, round3Processed, r1Raw, r2Raw, mainRaw]);
 
   const winner = useMemo(() => {
-    return activeList.find((t) => t.status === "Winner") || activeList[0] || { lead: "Harichari", project: "AI Learning Platform", score: 27 };
+    return activeList.find((t) => t.status === "Winner") || activeList[0] || NO_RESULT;
   }, [activeList]);
 
   const runnerUp = useMemo(() => {
-    return activeList.find((t) => t.status === "Runner-up") || activeList[1] || { lead: "Rahul Kumar", project: "Smart Healthcare", score: 25 };
+    return activeList.find((t) => t.status === "Runner-up") || activeList[1] || NO_RESULT;
   }, [activeList]);
 
   const stats = useMemo(() => {
@@ -191,7 +169,7 @@ export function useReportsData() {
     const avgScore =
       scoredList.length > 0
         ? Math.round(scoredList.reduce((acc, curr) => acc + curr.score, 0) / scoredList.length)
-        : 19;
+        : 0;
     const eliminated = activeList.filter((t) => t.status === "Eliminated").length;
 
     return { total, avgScore, eliminated };

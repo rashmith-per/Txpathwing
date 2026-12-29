@@ -2,34 +2,20 @@ import React, { useEffect, useState } from "react";
 import { RefreshCw, XCircle } from "lucide-react";
 import {
   getTeams,
-  getRound1Teams,
-  getRound2Teams,
-  getRound3Teams,
-  saveAttendance,
-  getLocalAttendanceMap
+  saveAttendance
 } from "./hackathonApi";
 import {
   getRegistrationId,
-  getField,
-  normalize
+  isPresent,
+  isAbsent,
+  getRoundStatus
 } from "./dashboardHelpers";
 import { OverviewStats } from "./components/OverviewStats";
 import { OverviewTeamsTable } from "./components/OverviewTeamsTable";
 import "./Overview.css";
 
-const getLocalMap = (key) => {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "{}");
-  } catch {
-    return {};
-  }
-};
-
 const Overview = () => {
   const [teams, setTeams] = useState([]);
-  const [r1SheetTeams, setR1SheetTeams] = useState([]);
-  const [r2SheetTeams, setR2SheetTeams] = useState([]);
-  const [r3SheetTeams, setR3SheetTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [processingId, setProcessingId] = useState(null);
@@ -39,17 +25,7 @@ const Overview = () => {
       setLoading(true);
       setError("");
 
-      const [mainRes, r1Res, r2Res, r3Res] = await Promise.all([
-        getTeams().catch(() => []),
-        getRound1Teams().catch(() => []),
-        getRound2Teams().catch(() => []),
-        getRound3Teams().catch(() => [])
-      ]);
-
-      setTeams(Array.isArray(mainRes) ? mainRes : []);
-      setR1SheetTeams(Array.isArray(r1Res) ? r1Res : []);
-      setR2SheetTeams(Array.isArray(r2Res) ? r2Res : []);
-      setR3SheetTeams(Array.isArray(r3Res) ? r3Res : []);
+      setTeams(await getTeams());
     } catch (err) {
       console.error(err);
       setError(err.message || "Unable to load dashboard data");
@@ -85,93 +61,25 @@ const Overview = () => {
     }
   };
 
-  const attendanceMap = getLocalAttendanceMap();
-  const r1Evals = getLocalMap("tx_hackathon_round1_evaluations");
-  const r2Evals = getLocalMap("tx_hackathon_round2_evaluations");
-  const r3Evals = getLocalMap("tx_hackathon_round3_evaluations");
-
-  const isTeamPresent = (team) => {
-    const regId = String(getRegistrationId(team) || "").trim();
-    if (regId && attendanceMap[regId]) {
-      const norm = normalize(attendanceMap[regId]);
-      if (["present", "yes", "true", "1", "attended"].includes(norm)) return true;
-      if (["absent", "no", "false", "0", "notpresent"].includes(norm)) return false;
-    }
-    if (r1SheetTeams.some((t) => String(getRegistrationId(t)).trim() === regId)) return true;
-    const sheetAtt = normalize(getField(team, ["Attendance", "Attendance Status", "attendance"]));
-    return ["present", "attended", "yes"].includes(sheetAtt);
+  const statusIn = (round) => (team) => {
+    const { type } = getRoundStatus(team, round);
+    if (type === "qualified") return round === 3 ? "Finalist" : "Qualified";
+    if (type === "eliminated") return "Eliminated";
+    if (round === 1) return "Pending";
+    return getRoundStatus(team, round - 1).type === "qualified" ? "Pending" : "\u2014";
   };
-
-  const isTeamAbsent = (team) => {
-    const regId = String(getRegistrationId(team) || "").trim();
-    if (regId && attendanceMap[regId]) return normalize(attendanceMap[regId]) === "absent";
-    const sheetAtt = normalize(getField(team, ["Attendance", "Attendance Status", "attendance"]));
-    return sheetAtt === "absent";
-  };
-
-  const getR1Status = (regId) => {
-    if (!regId) return "Pending";
-    const cleanId = String(regId).trim();
-    if (r1Evals[cleanId]) {
-      const dec = normalize(r1Evals[cleanId].decision || r1Evals[cleanId].status);
-      if (["qualified", "r1qualified", "pass"].includes(dec)) return "Qualified";
-      if (["not_qualified", "eliminated"].includes(dec)) return "Eliminated";
-    }
-    const r1Row = r1SheetTeams.find((t) => String(getRegistrationId(t)).trim() === cleanId);
-    if (r1Row) {
-      const st = normalize(getField(r1Row, ["Status", "status"]));
-      if (["qualified", "r1qualified", "pass"].includes(st)) return "Qualified";
-      if (["eliminated", "not_qualified"].includes(st)) return "Eliminated";
-    }
-    if (r2SheetTeams.some((t) => String(getRegistrationId(t)).trim() === cleanId)) return "Qualified";
-    return "Pending";
-  };
-
-  const getR2Status = (regId) => {
-    if (!regId) return "Pending";
-    const cleanId = String(regId).trim();
-    if (r2Evals[cleanId]) {
-      const dec = normalize(r2Evals[cleanId].decision || r2Evals[cleanId].status);
-      if (["qualified", "r2qualified", "pass"].includes(dec)) return "Qualified";
-      if (["not_qualified", "eliminated"].includes(dec)) return "Eliminated";
-    }
-    const r2Row = r2SheetTeams.find((t) => String(getRegistrationId(t)).trim() === cleanId);
-    if (r2Row) {
-      const st = normalize(getField(r2Row, ["Status", "status"]));
-      if (["qualified", "r2qualified", "pass"].includes(st)) return "Qualified";
-      if (["eliminated", "not_qualified"].includes(st)) return "Eliminated";
-    }
-    if (r3SheetTeams.some((t) => String(getRegistrationId(t)).trim() === cleanId)) return "Qualified";
-    if (getR1Status(cleanId) === "Qualified") return "Pending";
-    return "—";
-  };
-
-  const getR3Status = (regId) => {
-    if (!regId) return "Pending";
-    const cleanId = String(regId).trim();
-    if (r3Evals[cleanId]) {
-      const dec = normalize(r3Evals[cleanId].decision || r3Evals[cleanId].status);
-      if (["qualified", "r3qualified", "pass"].includes(dec)) return "Finalist";
-      if (["not_qualified", "eliminated"].includes(dec)) return "Eliminated";
-    }
-    const r3Row = r3SheetTeams.find((t) => String(getRegistrationId(t)).trim() === cleanId);
-    if (r3Row) {
-      const st = normalize(getField(r3Row, ["Status", "status"]));
-      if (["qualified", "r3qualified", "pass"].includes(st)) return "Finalist";
-      if (["eliminated", "not_qualified"].includes(st)) return "Eliminated";
-    }
-    if (getR2Status(cleanId) === "Qualified" || r3SheetTeams.some((t) => String(getRegistrationId(t)).trim() === cleanId)) return "Pending";
-    return "—";
-  };
+  const getR1Status = statusIn(1);
+  const getR2Status = statusIn(2);
+  const getR3Status = statusIn(3);
 
   const total = teams.length;
-  const present = teams.filter(isTeamPresent).length;
-  const absent = teams.filter(isTeamAbsent).length;
+  const present = teams.filter(isPresent).length;
+  const absent = teams.filter(isAbsent).length;
   const pending = Math.max(total - present - absent, 0);
 
-  const round1Qualified = teams.filter((t) => getR1Status(getRegistrationId(t)) === "Qualified").length;
-  const round2Qualified = teams.filter((t) => getR2Status(getRegistrationId(t)) === "Qualified").length;
-  const round3Finalists = teams.filter((t) => getR3Status(getRegistrationId(t)) === "Finalist" || r3SheetTeams.some((r3) => String(getRegistrationId(r3)).trim() === String(getRegistrationId(t)).trim())).length;
+  const round1Qualified = teams.filter((t) => getR1Status(t) === "Qualified").length;
+  const round2Qualified = teams.filter((t) => getR2Status(t) === "Qualified").length;
+  const round3Finalists = teams.filter((t) => getR3Status(t) === "Finalist").length;
 
   const recentTeams = teams.slice(0, 15);
 
@@ -231,8 +139,8 @@ const Overview = () => {
         recentTeams={recentTeams}
         total={total}
         processingId={processingId}
-        isTeamPresent={isTeamPresent}
-        isTeamAbsent={isTeamAbsent}
+        isTeamPresent={isPresent}
+        isTeamAbsent={isAbsent}
         getR1Status={getR1Status}
         getR2Status={getR2Status}
         getR3Status={getR3Status}

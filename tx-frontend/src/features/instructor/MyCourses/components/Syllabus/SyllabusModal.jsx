@@ -4,7 +4,7 @@
  * Wraps the shared SyllabusEditorContent with full Module & Topic CRUD operations.
  */
 
-import { Check, Sparkles, X } from "lucide-react";
+import { Check, X, BookOpen } from "lucide-react";
 import { ActionButton, IconButton } from "../../../common/ActionButton.jsx";
 import { SyllabusEditorContent } from "./SyllabusEditorContent.jsx";
 import "../../styles/syllabus.css";
@@ -59,7 +59,7 @@ export function SyllabusModal({
         <div className="inst-syllabus-modal-footer">
           {typeof onOpenStudio === "function" && (
             <ActionButton
-              icon={Sparkles}
+              icon={BookOpen}
               variant="outline-blue"
               size="md"
               onClick={() => {

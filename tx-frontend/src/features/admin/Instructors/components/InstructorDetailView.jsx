@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { ChangePasswordForm } from "./ChangePasswordForm";
 import { CheckCircle2, Star, ArrowRight, Trash2 } from "lucide-react";
 import { DetailField, InlineDetailView } from "../../common/DetailSection";
 
@@ -7,8 +8,10 @@ export function InstructorDetailView({
   onBack,
   onToggleStatus,
   onDelete,
-  onNavigateCourses
+  onNavigateCourses,
+  onPasswordChanged
 }) {
+  const [changingPassword, setChangingPassword] = useState(false);
   if (!instructor) return null;
 
   return (
@@ -28,6 +31,12 @@ export function InstructorDetailView({
           </button>
           <button
             className="secondary btn-sm"
+            onClick={() => setChangingPassword(true)}
+          >
+            Change Password
+          </button>
+          <button
+            className="secondary btn-sm"
             style={{ color: "#dc2626", borderColor: "#fecaca" }}
             onClick={() => onDelete(instructor.id)}
           >
@@ -42,6 +51,17 @@ export function InstructorDetailView({
         </>
       }
     >
+      {changingPassword && (
+        <ChangePasswordForm
+          instructor={instructor}
+          onCancel={() => setChangingPassword(false)}
+          onDone={() => {
+            setChangingPassword(false);
+            onPasswordChanged(instructor);
+          }}
+        />
+      )}
+
       <div className="detail-grid">
         <div className="detail-col">
           <h3>Faculty Profile & Qualifications</h3>

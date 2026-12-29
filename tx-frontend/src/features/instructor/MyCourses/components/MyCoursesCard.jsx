@@ -10,9 +10,8 @@ import {
   RotateCcw,
   Archive,
   Trash2,
-  Sparkles,
   EyeOff,
-  Send
+  Send,
 } from "lucide-react";
 import { Badge } from "../../common/Badge";
 import { ActionButton, IconButton } from "../../common/ActionButton.jsx";
@@ -42,7 +41,7 @@ export function MyCoursesCard({
           <span className="inst-mc-code-tag">{course.code}</span>
           {course.generationMode === "ai" && (
             <span className="inst-mc-ai-badge" title="Created with AI Course Builder">
-              <Sparkles size={10} /> AI
+              AI
             </span>
           )}
         </div>
@@ -162,7 +161,7 @@ export function MyCoursesCard({
               },
               {
                 id: "open-studio",
-                icon: Sparkles,
+                icon: BookOpen,
                 label: "Manage in Course Studio",
                 tone: "primary",
                 onClick: () => handleOpenStudioForCourse(course)

@@ -127,7 +127,7 @@ export function Sidebar({
                           <button
                             type="button"
                             className={`nav-item ${isActive ? "active" : ""}`}
-                            onClick={() => onNavigate(item.name)}
+                            onClick={() => onNavigate(item.name, item.href)}
                             aria-current={isActive ? "page" : undefined}
                             title={sidebarCollapsed ? `${item.name}${count ? ` (${count})` : ""}` : undefined}
                           >

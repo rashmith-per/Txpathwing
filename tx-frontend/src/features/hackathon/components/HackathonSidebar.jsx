@@ -1,5 +1,6 @@
 import React from "react";
-import { LogOut, X } from "lucide-react";
+import { ArrowLeft, LogOut, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import txIcon from "../../../../assets/logos/tx-icon.jpg";
 import { useAuth } from "../../../shared/authContext.jsx";
 
@@ -12,6 +13,7 @@ export function HackathonSidebar({
   onLogout
 }) {
   const { user, profile } = useAuth();
+  const navigate = useNavigate();
   const judgeName = profile?.full_name || "Admin";
   return (
     <aside className={`hd-sidebar ${mobileOpen ? "hd-sidebar-open" : ""}`}>
@@ -62,6 +64,10 @@ export function HackathonSidebar({
             </button>
           );
         })}
+        <button type="button" className="hd-nav-item" onClick={() => navigate("/admin-dashboard")}>
+          <ArrowLeft className="hd-nav-icon" />
+          <span className="hd-nav-label">Back to Admin Console</span>
+        </button>
       </nav>
 
       <div className="hd-sidebar-footer">

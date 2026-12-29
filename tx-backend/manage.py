@@ -27,6 +27,20 @@ def ensure_database_exists(db):
         connection.close()
 
 
+def rename_old_migration_history():
+    """The `catalog` app is now `courses_and_events`: keep its applied migrations under the new name,
+    or `migrate` would try to create the courses and events tables a second time."""
+    import django
+    from django.db import DatabaseError, connection
+
+    django.setup()
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("UPDATE django_migrations SET app = 'courses_and_events' WHERE app = 'catalog'")
+    except DatabaseError:
+        pass  # a new database has no history yet
+
+
 def auto_setup_database():
     """Local development only: create the database and apply migrations."""
     import django
@@ -38,6 +52,7 @@ def auto_setup_database():
         return
 
     ensure_database_exists(settings.DATABASES["default"])
+    rename_old_migration_history()
     call_command("migrate", interactive=False)
 
 
@@ -48,6 +63,9 @@ def main():
     # RUN_MAIN is set in the auto-reloader's child process, so this runs once.
     if sys.argv[1:2] == ["runserver"] and os.environ.get("RUN_MAIN") != "true":
         auto_setup_database()
+
+    if sys.argv[1:2] == ["migrate"]:
+        rename_old_migration_history()
 
     execute_from_command_line(sys.argv)
 

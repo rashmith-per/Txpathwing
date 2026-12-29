@@ -1,7 +1,7 @@
 import {
   Activity, Award, Bell, BookOpen, Briefcase, Building2,
   Calendar, CheckCircle2, GraduationCap, Layers, LayoutDashboard,
-  LockKeyhole, ShieldCheck, Tag, UserRound, Users, Wallet
+  LockKeyhole, ShieldCheck, Tag, Trophy, UserRound, Users, Wallet
 } from "lucide-react";
 
 export const navConfig = [
@@ -21,6 +21,12 @@ export const navConfig = [
       { name: "Internships", icon: Briefcase },
       { name: "Events", icon: Calendar },
       { name: "Certificates", icon: Award }
+    ]
+  },
+  {
+    group: "HACKATHON",
+    items: [
+      { name: "Hackathon Dashboard", icon: Trophy, href: "/hackathon-dashboard" }
     ]
   },
   {
@@ -64,6 +70,7 @@ export const pageDescriptions = {
   "Courses": "Add and manage the course catalogue and publication status.",
   "Internships": "Oversee official internships, candidate applications, seat limits, and certificates.",
   "Events": "Manage hackathons, live coding workshops, bootcamps, and attendee rosters.",
+  "Hackathon Dashboard": "Run hackathon rounds, teams and evaluations.",
   "Certificates": "Verify issued certificates, cryptographic signatures, and student honors.",
   "Approvals": "Platform governance queue for courses, mentor credentials, and tenant onboarding.",
   "Payments": "Monitor platform collections and payouts.",

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 
 const categories = ["Industry", "Institutional", "Open Innovation"];
 
@@ -66,7 +67,7 @@ export default function ChallengeSelection({ data, update, onNext, onBack }) {
 
       <div className="formActions">
         <button className="button secondary" onClick={onBack}>← Back</button>
-        <button className="button primary" onClick={handleNext}>Save & Continue →</button>
+        <NextButton onClick={handleNext} />
       </div>
     </FormCard>
   );

@@ -1,5 +1,5 @@
 import React from "react";
-import { GraduationCap, Sparkles, ArrowRight, CheckCircle2, Rocket } from "lucide-react";
+import { GraduationCap, ArrowRight, CheckCircle2, Rocket } from "lucide-react";
 import "./InternshipSection.css";
 
 const InternshipSection = ({ onFilterInternships, onFilterEntryLevel }) => {

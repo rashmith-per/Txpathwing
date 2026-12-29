@@ -7,10 +7,12 @@ import { AdminTopbar } from "./components/AdminTopbar";
 import { AdminPageRouter } from "./components/AdminPageRouter";
 import { Sidebar } from "./common/Sidebar";
 import { useAdminDashboardState } from "./hooks/useAdminDashboardState";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../shared/authContext.jsx";
 
 function AdminDashboard() {
   const { logout } = useAuth();
+  const navigate = useNavigate();
   const state = useAdminDashboardState();
 
   const {
@@ -66,7 +68,12 @@ function AdminDashboard() {
     return () => window.removeEventListener("resize", handleResize);
   }, [setMobileNav]);
 
-  function handleNavigate(targetPage) {
+  function handleNavigate(targetPage, href) {
+    if (href) {
+      setMobileNav(false);
+      navigate(href);
+      return;
+    }
     setPage(targetPage);
     setMobileNav(false);
   }

@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Sparkles, Code2, Terminal, Layers, Cloud, Brain, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Code2, Terminal, Layers, Cloud, Brain, CheckCircle2 } from "lucide-react";
 import contactStudents from "../../../../../assets/images/contact-students.png";
 import HeroSelection from "./imageheroselection";
 import "./CareerHero.css";
@@ -27,7 +27,6 @@ const CareerHero = ({ onExploreClick, onLifeClick }) => {
         {/* Left Column: Copy & Actions */}
         <div className="career-hero-left">
           <div className="career-hero-eyebrow">
-            <Sparkles size={14} className="eyebrow-sparkle" />
             <span>CAREERS AT TX PATHWING</span>
           </div>
 

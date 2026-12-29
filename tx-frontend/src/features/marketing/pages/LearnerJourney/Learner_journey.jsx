@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ArrowRight, BookOpen, Brain, Briefcase, Check, ChevronLeft, ChevronRight, CircleCheck, Clock, CodeXml, Database, ExternalLink, FileText, Globe, Layers, Search, ShoppingCart, Sparkles, Star, Users, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Briefcase, Check, ChevronLeft, ChevronRight, CircleCheck, Clock, CodeXml, Database, ExternalLink, FileText, Globe, Layers, Search, ShoppingCart, Star, Users, Zap } from "lucide-react";
 import "./Learner_journey.css";
 
 const STAGES = [
@@ -21,7 +21,7 @@ const PLACEMENT_BENEFITS = [
   { icon: Brain, label: "Aptitude Training" }, { icon: Users, label: "Soft Skills Training" },
   { icon: FileText, label: "Resume Preparation" }, { icon: Zap, label: "AI-Powered Mock Interviews" },
   { icon: Users, label: "Mock Interviews by Tech and HR Panels" }, { icon: Briefcase, label: "Scheduling Interviews" },
-  { icon: Globe, label: "Access to Placement Portal" }, { icon: Sparkles, label: "Mega Offline Placement Drives" },
+  { icon: Globe, label: "Access to Placement Portal" }, { icon: Briefcase, label: "Mega Offline Placement Drives" },
 ];
 const ECOM_PRODUCTS = [
   { name: "Pro Wireless ANC", cat: "Audio", price: "$89.99", rating: "4.9", tag: "Best Seller", bg: "gradient-blue-sky" },
@@ -97,7 +97,7 @@ const CareerSlide = () => (
         <div className="lj-interview-footer"><span className="lj-feedback-tag">Feedback: Top 5%</span><button className="lj-room-btn">Enter Interview Room</button></div>
       </div>
     </div>
-    <div className="lj-career-footer"><span className="lj-career-partners"><Sparkles className="lj-icon-sm" /> 1000+ Hiring Partners</span><span className="lj-career-support">16 Months Placement Support</span></div>
+    <div className="lj-career-footer"><span className="lj-career-partners">1000+ Hiring Partners</span><span className="lj-career-support">16 Months Placement Support</span></div>
   </div>
 );
 

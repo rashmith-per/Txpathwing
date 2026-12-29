@@ -2,3 +2,5 @@
 @import "./styles/Events/01-events-page.css";
 @import "./styles/Events/02-back-side.css";
 @import "./styles/Events/03-tablet.css";
+
+.event-action:disabled { opacity: 0.55; cursor: not-allowed; }

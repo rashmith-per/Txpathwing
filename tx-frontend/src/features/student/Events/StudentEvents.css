@@ -1,0 +1,5 @@
+.student-events .events-page { min-height: 0; padding: 0; background: transparent; }
+.college-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid #bfdbfe; border-radius: 12px; background: #eff6ff; font-size: 13.5px; color: #1e3a8a; }
+.college-prompt input { flex: 1; min-width: 220px; padding: 8px 12px; border: 1px solid #bfdbfe; border-radius: 8px; }
+.college-prompt button { padding: 8px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
+.student-events .event-action { white-space: nowrap; }

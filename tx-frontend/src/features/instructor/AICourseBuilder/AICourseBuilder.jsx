@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, CheckCircle2, AlertCircle, X, ArrowLeft, BookOpen } from "lucide-react";
+import { CheckCircle2, AlertCircle, X, ArrowLeft, BookOpen } from "lucide-react";
 import { ActionButton, IconButton } from "../common/ActionButton.jsx";
 import { useCurriculumBuilder } from "./hooks/useCurriculumBuilder.js";
 import { CurriculumSpecificationPanel } from "./components/CurriculumSpecificationPanel.jsx";
@@ -99,7 +99,6 @@ export function AICourseBuilder({
                 className={`inst-cb-mode-tab ${b.builderMode === "ai" ? "active" : ""}`}
                 onClick={() => b.switchBuilderMode("ai")}
               >
-                <Sparkles size={14} />
                 <span>Create with AI</span>
               </button>
               <button

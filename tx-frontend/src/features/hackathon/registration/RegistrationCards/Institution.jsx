@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 import { validateEmail, validateMobile, validateAlphaOnly } from "../validationHelpers";
 
 export default function Institution({ data, update, onNext, onBack }) {
@@ -109,7 +110,7 @@ export default function Institution({ data, update, onNext, onBack }) {
 
       <div className="formActions">
         <button className="button secondary" onClick={onBack}>← Back</button>
-        <button className="button primary" onClick={handleNext}>Save & Continue →</button>
+        <NextButton onClick={handleNext} />
       </div>
     </FormCard>
   );

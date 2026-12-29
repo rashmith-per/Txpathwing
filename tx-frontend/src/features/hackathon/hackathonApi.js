@@ -1,175 +1,44 @@
-const API_URL =
-  "https://script.google.com/macros/s/AKfycbyfdPtMp03mD3WeVyypGzGGagURjEWoefmBWHkRBwTE3ZGBxfapBTJj052uAAVf_Os/exec";
+/** The hackathon dashboard's data: submitted registrations from the `hackathon` table. */
+import { apiRequest } from "../../shared/apiClient.js";
+import { toTeam } from "./helpers/teamRows.js";
 
-async function fetchSheetData(action, key) {
-  const response = await fetch(`${API_URL}?action=${action}`, {
-    method: "GET",
-    redirect: "follow",
-    cache: "no-store"
-  });
-  const text = await response.text();
-  let data;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error(`Invalid ${action} response from Google Apps Script.`);
-  }
-  if (data.status !== "success") {
-    throw new Error(data.message || `Failed to load ${action} data.`);
-  }
-  return data[key] || [];
+const BASE = "/hackathon/teams/";
+const rowIds = new Map(); // registration ID -> database row
+
+export async function getTeams() {
+  const rows = await apiRequest(BASE);
+  rows.forEach((row) => rowIds.set(row.registration_id, row.id));
+  return rows.map(toTeam);
 }
 
-export function getTeams() {
-  return fetchSheetData("getTeams", "teams");
+/** Teams that have been scored in a round, with that round's score and decision. */
+const scoredIn = (round) => async () =>
+  (await getTeams())
+    .filter((team) => team.rounds[round])
+    .map((team) => ({ ...team, Status: team.rounds[round].decision, Total: team.rounds[round].total }));
+
+export const getRound1Teams = scoredIn(1);
+export const getRound2Teams = scoredIn(2);
+export const getRound3Teams = scoredIn(3);
+
+async function save(registrationId, body, event) {
+  await apiRequest(`${BASE}${rowIds.get(registrationId)}/`, { method: "PATCH", body });
+  window.dispatchEvent(new CustomEvent(event, { detail: { registrationId } }));
 }
 
-export function getRound1Teams() {
-  return fetchSheetData("getRound1", "round1");
-}
+export const saveAttendance = (registrationId, attendance) =>
+  save(registrationId, { attendance }, "hackathon_attendance_changed");
 
-export function getRound2Teams() {
-  return fetchSheetData("getRound2", "round2");
-}
+export const saveVerified = (registrationId, verified) =>
+  save(registrationId, { verified }, "hackathon_verification_changed");
 
-export function getRound3Teams() {
-  return fetchSheetData("getRound3", "round3");
-}
-
-export function getLocalAttendanceMap() {
-  try {
-    return JSON.parse(localStorage.getItem("tx_hackathon_attendance") || "{}");
-  } catch {
-    return {};
-  }
-}
-
-export function setLocalAttendanceMap(registrationId, attendance) {
-  try {
-    const map = getLocalAttendanceMap();
-    map[String(registrationId).trim()] = attendance;
-    localStorage.setItem("tx_hackathon_attendance", JSON.stringify(map));
-    window.dispatchEvent(
-      new CustomEvent("hackathon_attendance_changed", {
-        detail: { registrationId, attendance }
-      })
-    );
-  } catch (err) {
-    console.error("Failed to store local attendance", err);
-  }
-}
-
-async function sendToGoogleSheet(action, paramsObj) {
-  const query = new URLSearchParams({ action, ...paramsObj });
-  const getUrl = `${API_URL}?${query.toString()}`;
-
-  // 1. Direct GET request with redirect follow (invokes doGet in Google Apps Script)
-  try {
-    const res = await fetch(getUrl, {
-      method: "GET",
-      redirect: "follow",
-      cache: "no-store"
-    });
-    const text = await res.text();
-    try {
-      const json = JSON.parse(text);
-      if (json && json.status === "success") {
-        return json;
-      }
-    } catch {}
-  } catch (err) {
-    console.warn(`GET sync to Google Sheet (${action}) failed, attempting POST fallback:`, err);
-  }
-
-  // 2. Direct POST with URL encoded form data (invokes doPost in Google Apps Script)
-  try {
-    const formData = new URLSearchParams();
-    formData.append("formData", JSON.stringify({ action, ...paramsObj }));
-    await fetch(API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: formData
-    });
-  } catch (err) {
-    console.warn(`POST sync to Google Sheet (${action}) failed:`, err);
-  }
-
-  // 3. Fallback browser network beacon (guaranteed network call bypassing CORS restrictions)
-  try {
-    if (typeof window !== "undefined") {
-      const beacon = new Image();
-      beacon.src = getUrl;
-    }
-  } catch (err) {}
-
-  return { status: "success", message: `Updated Google Sheet (${action})` };
-}
-
-export async function saveAttendance(registrationId, attendance) {
-  setLocalAttendanceMap(registrationId, attendance);
-  return sendToGoogleSheet("saveAttendance", {
+const saveEvaluation = (round) => (registrationId, innovation, technical, presentation, total, comments, decision) =>
+  save(
     registrationId,
-    attendance
-  });
-}
+    { [`round${round}`]: { innovation, technical, presentation, total, comments: comments || "", decision: decision || "" } },
+    "hackathon_evaluation_changed",
+  );
 
-export function saveRound1Evaluation(
-  registrationId,
-  innovation,
-  technical,
-  presentation,
-  total,
-  comments,
-  status
-) {
-  return sendToGoogleSheet("saveRound1Evaluation", {
-    registrationId,
-    innovation: String(innovation),
-    technical: String(technical),
-    presentation: String(presentation),
-    total: String(total),
-    comments: String(comments || ""),
-    status: String(status || "")
-  });
-}
-
-export function saveRound2Evaluation(
-  registrationId,
-  innovation = 0,
-  technical = 0,
-  presentation = 0,
-  total = 0,
-  comments = "",
-  status = ""
-) {
-  return sendToGoogleSheet("saveRound2Evaluation", {
-    registrationId,
-    innovation: String(innovation),
-    technical: String(technical),
-    presentation: String(presentation),
-    total: String(total),
-    comments: String(comments || ""),
-    status: String(status || "")
-  });
-}
-
-export function saveRound3Evaluation(
-  registrationId,
-  innovation = 0,
-  technical = 0,
-  presentation = 0,
-  total = 0,
-  comments = "",
-  status = ""
-) {
-  return sendToGoogleSheet("saveRound3Evaluation", {
-    registrationId,
-    innovation: String(innovation),
-    technical: String(technical),
-    presentation: String(presentation),
-    total: String(total),
-    comments: String(comments || ""),
-    status: String(status || "")
-  });
-}
+export const saveRound1Evaluation = saveEvaluation(1);
+export const saveRound2Evaluation = saveEvaluation(2);
+export const saveRound3Evaluation = saveEvaluation(3);

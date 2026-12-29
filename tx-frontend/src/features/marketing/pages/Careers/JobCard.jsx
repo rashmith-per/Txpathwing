@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Briefcase, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { MapPin, Briefcase, Clock, ArrowRight } from "lucide-react";
 import "./JobCard.css";
 
 const JobCard = ({ job, onViewDetails, onApplyNow }) => {
@@ -10,7 +10,7 @@ const JobCard = ({ job, onViewDetails, onApplyNow }) => {
           <span className="job-badge-department">{job.department}</span>
           {job.employmentType === "Internship" && (
             <span className="job-badge-intern">
-              <Sparkles size={12} /> Internship
+              Internship
             </span>
           )}
         </div>

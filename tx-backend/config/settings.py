@@ -26,7 +26,7 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 AUTO_SETUP_DB = env_flag("AUTO_SETUP_DB", "True")
 
 # No django.contrib apps, so the database holds only our own tables.
-INSTALLED_APPS = ["rest_framework", "corsheaders", "apps.accounts", "apps.catalog"]
+INSTALLED_APPS = ["rest_framework", "corsheaders", "apps.accounts", "apps.courses_and_events", "apps.hackathon"]
 AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [

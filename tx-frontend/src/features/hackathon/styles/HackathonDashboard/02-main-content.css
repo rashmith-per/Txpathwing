@@ -30,6 +30,7 @@
    ========================================================= */
 
 .hd-main {
+  min-width: 0; /* wide tables scroll inside their card instead of stretching the page */
   flex: 1;
 
   margin-left: 280px;

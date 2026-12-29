@@ -14,6 +14,7 @@ export function TeamsTable({
   filteredTeams,
   activeFilter,
   handleAttendance,
+  handleVerify,
   onSelectTeam
 }) {
   return (
@@ -29,6 +30,7 @@ export function TeamsTable({
               <th>TECH / CHALLENGE</th>
               <th>TEAM STATUS</th>
               <th>ATTENDANCE</th>
+              <th>VERIFICATION</th>
             </tr>
           </thead>
           <tbody>
@@ -120,6 +122,15 @@ export function TeamsTable({
                         </>
                       )}
                     </div>
+                  </td>
+                  <td>
+                    <button
+                      className={`attendance-btn present-btn ${team.verified ? "selected" : ""}`}
+                      onClick={() => handleVerify(team, !team.verified)}
+                      title={team.verified ? "Click to remove verification" : "Approve this team"}
+                    >
+                      <Check size={14} /> {team.verified ? "Verified" : "Approve"}
+                    </button>
                   </td>
                 </tr>
               );

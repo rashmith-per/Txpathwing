@@ -3,6 +3,7 @@ export function signedInPath(user, targetDashboard, pathname) {
   if (user.role !== "student") return targetDashboard;
   const course = pathname.match(/^\/course\/([\w-]+)/i);
   if (course) return `/student/explore/${course[1]}`;
+  if (/^\/events/i.test(pathname)) return "/student/events";
   return /^\/(marketplace|ai-layer|resources\/corporate-catalogue)/i.test(pathname)
     ? "/student/explore"
     : "/student/dashboard";

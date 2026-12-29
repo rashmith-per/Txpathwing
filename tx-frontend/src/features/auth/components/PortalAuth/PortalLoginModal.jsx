@@ -230,11 +230,9 @@ export default function PortalLoginModal({
         </div>
       </div>
 
-      <ForgotPasswordModal
-        isOpen={isForgotOpen}
-        onClose={() => setIsForgotOpen(false)}
-        initialEmail={email}
-      />
+      {isForgotOpen && (
+        <ForgotPasswordModal isOpen onClose={() => setIsForgotOpen(false)} initialEmail={email} />
+      )}
     </>
   );
 }

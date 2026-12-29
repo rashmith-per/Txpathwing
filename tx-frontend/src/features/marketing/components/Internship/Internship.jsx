@@ -1,17 +1,16 @@
 import React, { useState, useRef } from 'react';
 import './Internship.css';
-import { 
-  Layers, 
-  Zap, 
-  Clock, 
-  Code2, 
-  Building2, 
-  Award, 
-  Users, 
-  Target, 
-  Briefcase, 
+import {
+  Layers,
+  Zap,
+  Clock,
+  Code2,
+  Building2,
+  Award,
+  Users,
+  Target,
+  Briefcase,
   ArrowUpRight,
-  Sparkles
 } from 'lucide-react';
 
 const cards = [

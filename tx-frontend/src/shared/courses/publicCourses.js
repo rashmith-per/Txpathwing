@@ -8,7 +8,7 @@ export const formatPrice = (price) =>
 const toCourse = (course) => ({ ...course, price: formatPrice(course.price) });
 
 /** `data` is null while loading; `error` holds a message if the request failed. */
-function useCatalog(path, map) {
+export function useCatalog(path, map) {
   const [state, setState] = useState({ data: null, error: "" });
 
   useEffect(() => {

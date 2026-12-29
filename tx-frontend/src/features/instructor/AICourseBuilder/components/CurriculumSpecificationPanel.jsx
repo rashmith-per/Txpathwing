@@ -7,7 +7,6 @@
 
 import { useState } from "react";
 import {
-  Sparkles,
   Save,
   Check,
   RotateCcw,
@@ -17,7 +16,7 @@ import {
   Archive,
   Send,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
 } from "lucide-react";
 import { ActionButton } from "../../common/ActionButton.jsx";
 import { CurriculumModuleCard } from "./CurriculumModuleCard.jsx";
@@ -169,7 +168,6 @@ export function CurriculumSpecificationPanel({
 
       {!syllabus ? (
         <div className="preview-placeholder">
-          <Sparkles size={36} className="text-purple" />
           <h4>Ready to Architect Your Next Course</h4>
           <p>
             Configure your course details on the left and generate a structured curriculum with AI

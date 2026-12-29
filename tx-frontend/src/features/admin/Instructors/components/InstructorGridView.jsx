@@ -1,7 +1,13 @@
 import React from "react";
 import {
-  Building2, Mail, MapPin, BookOpen, Users,
-  Star, Sparkles, Trash2, ArrowRight
+  Building2,
+  Mail,
+  MapPin,
+  BookOpen,
+  Users,
+  Star,
+  Trash2,
+  ArrowRight,
 } from "lucide-react";
 import { AVATAR_GRADIENTS, getInitials } from "../instructorsConstants";
 
@@ -106,7 +112,6 @@ export function InstructorGridView({
             {/* Specialization Highlight Strip */}
             {inst.specialization && (
               <div className="inst-specialty-box" title={inst.specialization}>
-                <Sparkles size={13} className="inst-specialty-icon" />
                 <span className="inst-specialty-text">{inst.specialization}</span>
               </div>
             )}

@@ -56,12 +56,24 @@ class PublicCourseSerializer(serializers.ModelSerializer):
         return course.instructor if course.assigned_instructor_id else ""
 
 
+class PublicEventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Event
+        fields = [
+            "id", "title", "organization", "description", "status",
+            "venue", "type", "mode", "date", "capacity", "registrations",
+        ]
+
+
 class EventSerializer(serializers.ModelSerializer):
     capacity = serializers.IntegerField(min_value=1, max_value=1_000_000, required=False)
 
     class Meta:
         model = Event
-        fields = SHARED + ["venue", "type", "mode", "date", "capacity", "registrations"]
+        fields = SHARED + ["venue", "type", "mode", "date", "capacity", "registrations", "audience"]
+
+    def validate_audience(self, value):
+        return " ".join(value.split())
 
     def validate(self, data):
         current = lambda name, fallback: data.get(name, getattr(self.instance, name, fallback))

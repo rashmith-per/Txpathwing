@@ -27,7 +27,7 @@ export function OverviewTeamsTable({
         <div className="overview-empty">
           <Users size={40} />
           <h3>No teams found</h3>
-          <p>Teams registered in Google Sheets will appear here.</p>
+          <p>Submitted registrations will appear here.</p>
         </div>
       ) : (
         <div className="overview-table-wrapper">
@@ -53,9 +53,9 @@ export function OverviewTeamsTable({
                 const attendance = teamPresent ? "Present" : teamAbsent ? "Absent" : "Pending";
                 const isProcessing = processingId === registration;
 
-                const r1Status = getR1Status(registration);
-                const r2Status = getR2Status(registration);
-                const r3Status = getR3Status(registration);
+                const r1Status = getR1Status(team);
+                const r2Status = getR2Status(team);
+                const r3Status = getR3Status(team);
 
                 return (
                   <tr key={registration || index}>

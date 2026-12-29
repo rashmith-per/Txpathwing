@@ -1,5 +1,6 @@
 import React from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 
 export default function RegistrationType({ data, update, onNext }) {
   return (
@@ -35,7 +36,7 @@ export default function RegistrationType({ data, update, onNext }) {
       </div>
       <div className="formActions">
         <span />
-        <button className="button primary" disabled={!data.participantType} onClick={onNext}>Continue →</button>
+        <NextButton label="Continue" disabled={!data.participantType} onClick={onNext} />
       </div>
     </FormCard>
   );

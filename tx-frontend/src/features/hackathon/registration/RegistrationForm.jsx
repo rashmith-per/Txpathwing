@@ -12,6 +12,8 @@ import Institution from "./RegistrationCards/Institution";
 import Declaration from "./RegistrationCards/Declaration";
 import ReviewSubmit from "./RegistrationCards/ReviewSubmit";
 import Success from "./RegistrationCards/Success";
+import { StepSaveContext } from "./RegistrationCards/StepSave";
+import { useRegistrationDraft } from "./useRegistrationDraft";
 import "./RegistrationForm.css";
 
 const steps = [
@@ -28,24 +30,11 @@ const steps = [
   { key: "review", label: "Review & Submit" }
 ];
 
-const initialData = {
-  participantType: "",
-  lead: {},
-  members: [{}],
-  student: {},
-  technology: { skills: [] },
-  challenge: {},
-  idea: {},
-  experience: {},
-  institution: {},
-  declaration: {}
-};
-
 export default function RegistrationForm() {
-  const [data, setData] = useState(initialData);
-  const [currentStep, setCurrentStep] = useState(0);
-  const [completedSteps, setCompletedSteps] = useState([]);
+  const draft = useRegistrationDraft();
+  const { data, currentStep, savedSteps, saving, saveError } = draft;
   const [registrationId, setRegistrationId] = useState("");
+  const setCurrentStep = step => draft.patch({ currentStep: step });
 
   const visibleSteps = useMemo(() => {
     if (data.participantType === "individual") {
@@ -58,18 +47,18 @@ export default function RegistrationForm() {
   const currentKey = visibleSteps[stepIndex]?.key;
   const sectionIndexes = Object.fromEntries(visibleSteps.map((step, index) => [step.key, index]));
 
+  const completedSteps = visibleSteps.flatMap((step, index) => (savedSteps.includes(step.key) ? [index] : []));
+
   const updateSection = (section, values) => {
-    setData(prev => ({ ...prev, [section]: { ...prev[section], ...values } }));
+    draft.setDraft(prev => ({ ...prev, data: { ...prev.data, [section]: { ...prev.data[section], ...values } } }));
   };
 
-  const updateRoot = values => setData(prev => ({ ...prev, ...values }));
+  const updateRoot = values => draft.setDraft(prev => ({ ...prev, data: { ...prev.data, ...values } }));
 
-  const markCompleteAndNext = () => {
-    setCompletedSteps(prev => prev.includes(stepIndex) ? prev : [...prev, stepIndex]);
-    if (stepIndex < visibleSteps.length - 1) setCurrentStep(stepIndex + 1);
-  };
+  // Moves on only once the step is in the database.
+  const markCompleteAndNext = () => draft.saveStep(currentKey, () => setCurrentStep(stepIndex + 1));
 
-  const goBack = () => setCurrentStep(prev => Math.max(0, prev - 1));
+  const goBack = () => setCurrentStep(Math.max(0, stepIndex - 1));
 
   const jumpTo = index => {
     if (index <= stepIndex && (index === stepIndex || completedSteps.includes(index))) {
@@ -77,18 +66,14 @@ export default function RegistrationForm() {
     }
   };
 
-  // Accepts the ID passed from ReviewSubmit
-  const submit = (id) => {
-    const finalId = id || `TX-REG-${Math.floor(1000 + Math.random() * 9000)}`;
-    setRegistrationId(finalId);
-    setCompletedSteps(prev => [...new Set([...prev, stepIndex])]);
-    setCurrentStep(visibleSteps.length);
-  };
+  const submit = () =>
+    draft.submit(id => {
+      draft.reset();
+      setRegistrationId(id);
+    });
 
   const restart = () => {
-    setData(initialData);
-    setCurrentStep(0);
-    setCompletedSteps([]);
+    draft.reset();
     setRegistrationId("");
   };
 
@@ -105,11 +90,11 @@ export default function RegistrationForm() {
     experience: () => <Experience data={data.experience} update={values => updateSection("experience", values)} onNext={markCompleteAndNext} onBack={goBack} />,
     institution: () => <Institution data={data.institution} update={values => updateSection("institution", values)} onNext={markCompleteAndNext} onBack={goBack} />,
     declaration: () => <Declaration data={data.declaration} update={values => updateSection("declaration", values)} onNext={markCompleteAndNext} onBack={goBack} />,
-    review: () => <ReviewSubmit data={data} sectionIndexes={sectionIndexes} onBack={goBack} onSubmit={submit} onEdit={edit} />,
+    review: () => <ReviewSubmit data={data} sectionIndexes={sectionIndexes} onBack={goBack} onSubmit={submit} onEdit={edit} submitting={saving} errorMessage={saveError} />,
   };
 
   const content =
-    currentStep >= visibleSteps.length ? (
+    registrationId ? (
       <Success registrationId={registrationId} onRestart={restart} />
     ) : (
       stepViews[currentKey]?.() ?? null
@@ -127,12 +112,14 @@ export default function RegistrationForm() {
 
       <ProgressBar
         steps={visibleSteps}
-        currentStep={currentStep}
+        currentStep={registrationId ? visibleSteps.length : stepIndex}
         completedSteps={completedSteps}
         onStepClick={jumpTo}
       />
 
-      {content}
+      <StepSaveContext.Provider value={{ saved: savedSteps.includes(currentKey), saving, error: saveError }}>
+        {content}
+      </StepSaveContext.Provider>
     </main>
   );
 }

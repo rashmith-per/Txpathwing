@@ -3,7 +3,7 @@ import { getTeams } from "../hackathonApi";
 import { getRegistrationId } from "./teamFieldHelpers";
 import { buildMergedRoundList } from "./roundMergeHelper";
 
-export const useRoundData = (roundNum, getRoundTeamsApi, saveEvaluationApi, localKey) => {
+export const useRoundData = (roundNum, saveEvaluationApi) => {
   const [teams, setTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -15,24 +15,7 @@ export const useRoundData = (roundNum, getRoundTeamsApi, saveEvaluationApi, loca
       setLoading(true);
       setError("");
 
-      let roundTeams = [];
-      let mainTeams = [];
-
-      try {
-        const rData = await getRoundTeamsApi();
-        if (Array.isArray(rData)) roundTeams = rData;
-      } catch (err) {
-        console.warn(`getRound${roundNum}Teams failed, falling back to getTeams:`, err);
-      }
-
-      try {
-        const teamsData = await getTeams();
-        if (Array.isArray(teamsData)) mainTeams = teamsData;
-      } catch (err) {
-        console.warn("getTeams failed in loadData:", err);
-      }
-
-      const mergedList = buildMergedRoundList(roundNum, roundTeams, mainTeams, localKey);
+      const mergedList = buildMergedRoundList(roundNum, await getTeams());
       setTeams(mergedList);
     } catch (err) {
       console.error(err);
@@ -69,49 +52,6 @@ export const useRoundData = (roundNum, getRoundTeamsApi, saveEvaluationApi, loca
     const regId = getRegistrationId(selectedTeam);
     if (!regId) return;
 
-    const localEvals = JSON.parse(localStorage.getItem(localKey) || "{}");
-    localEvals[regId] = {
-      innovation: data.innovation,
-      technical: data.technical,
-      presentation: data.presentation,
-      total: data.total,
-      comments: data.comments,
-      status: data.decision,
-      decision: data.decision,
-      timestamp: new Date().toISOString()
-    };
-    localStorage.setItem(localKey, JSON.stringify(localEvals));
-
-    setTeams((prev) =>
-      prev.map((t) => {
-        if (getRegistrationId(t) === regId) {
-          const updated = {
-            ...t,
-            Innovation: data.innovation,
-            Technical: data.technical,
-            Presentation: data.presentation,
-            Total: data.total,
-            Comments: data.comments,
-            Status: data.decision
-          };
-          if (roundNum === 1) updated["Round 1 Status"] = data.decision;
-          if (roundNum === 2) updated["Round 2 Status"] = data.decision;
-          if (roundNum === 3) {
-            updated["Round 3 Status"] = data.decision;
-            updated["Status"] = data.decision;
-          }
-          return updated;
-        }
-        return t;
-      })
-    );
-
-    window.dispatchEvent(
-      new CustomEvent("hackathon_evaluation_changed", {
-        detail: { registrationId: regId, round: roundNum }
-      })
-    );
-
     try {
       await saveEvaluationApi(
         regId,
@@ -122,11 +62,10 @@ export const useRoundData = (roundNum, getRoundTeamsApi, saveEvaluationApi, loca
         data.comments,
         data.decision
       );
+      handleCloseEvaluation();
     } catch (err) {
-      console.warn(`Failed backend sync for Round ${roundNum}:`, err);
+      alert(err.message || `Failed to save the Round ${roundNum} evaluation.`);
     }
-
-    handleCloseEvaluation();
   };
 
   return {

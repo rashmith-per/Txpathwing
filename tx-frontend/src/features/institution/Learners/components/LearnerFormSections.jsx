@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import {
   DEPARTMENTS,
   BATCHES,
@@ -103,7 +102,7 @@ export function AcademicSection({ formData, errors, onChange, onGenerateId }) {
               onClick={onGenerateId}
               title="Generate random ID"
             >
-              <Sparkles size={14} /> Auto
+              Auto
             </button>
           </div>
           {errors.learnerId && <span className="field-error-msg">{errors.learnerId}</span>}

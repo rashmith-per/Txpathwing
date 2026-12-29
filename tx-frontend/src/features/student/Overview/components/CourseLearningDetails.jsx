@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ArrowLeft, Play, Sparkles } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import { studentApi } from "../../services/studentApi";
 import { LearningHeroCard } from "./learningDetails/LearningHeroCard";
 import { LearningMetricsGrid } from "./learningDetails/LearningMetricsGrid";
@@ -116,7 +116,6 @@ export default function CourseLearningDetails({
     return (
       <div className="learning-details-container">
         <div style={{ padding: "60px 0", textAlign: "center", color: "#64748b" }}>
-          <Sparkles size={32} color="#3b82f6" style={{ margin: "0 auto 12px auto" }} />
           <h3>Loading course learning details...</h3>
         </div>
       </div>

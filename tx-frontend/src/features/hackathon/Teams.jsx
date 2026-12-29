@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Download, Filter } from "lucide-react";
-import { getTeams, saveAttendance } from "./hackathonApi";
+import { getTeams, saveAttendance, saveVerified } from "./hackathonApi";
 import {
   getRegistrationId,
   getTeamName,
@@ -76,6 +76,18 @@ const Teams = () => {
     }
   };
 
+  const handleVerify = async (team, verified) => {
+    const registrationId = getRegistrationId(team);
+    try {
+      await saveVerified(registrationId, verified);
+      setTeams((current) =>
+        current.map((item) => (getRegistrationId(item) === registrationId ? { ...item, verified } : item))
+      );
+    } catch (err) {
+      alert(err.message || "Failed to save verification.");
+    }
+  };
+
   const filteredTeams = teams.filter((team) => {
     if (activeFilter === "present") return isPresent(team);
     if (activeFilter === "absent") return isAbsent(team);
@@ -83,7 +95,7 @@ const Teams = () => {
   });
 
   const exportCSV = () => {
-    const headers = ["S.No", "Registration No", "Team Name", "Team Lead", "Team Members", "Technology", "Challenge", "Attendance"];
+    const headers = ["S.No", "Registration No", "Team Name", "Team Lead", "Team Members", "Technology", "Challenge", "Attendance", "Verified"];
     const rows = filteredTeams.map((team, index) => [
       index + 1,
       getRegistrationId(team),
@@ -92,7 +104,8 @@ const Teams = () => {
       getMembers(team),
       getTechnology(team),
       getChallenge(team),
-      getAttendance(team) || "Pending"
+      getAttendance(team) || "Pending",
+      team.verified ? "Yes" : "No"
     ]);
 
     const csv = [headers, ...rows]
@@ -146,6 +159,7 @@ const Teams = () => {
         filteredTeams={filteredTeams}
         activeFilter={activeFilter}
         handleAttendance={handleAttendance}
+        handleVerify={handleVerify}
         onSelectTeam={setSelectedTeamForModal}
       />
 

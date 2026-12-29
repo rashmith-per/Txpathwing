@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   BookOpen,
-  Sparkles,
   BrainCircuit,
   Globe,
   BriefcaseBusiness,
@@ -175,7 +174,7 @@ const Blog = () => {
           <div className="blog-newsletter-card">
             <div className="blog-newsletter-inner">
               <span className="blog-newsletter-badge">
-                <Sparkles size={13} /> Stay Updated
+                Stay Updated
               </span>
               <h3 className="blog-newsletter-title">
                 Join Our Tech Learning Community

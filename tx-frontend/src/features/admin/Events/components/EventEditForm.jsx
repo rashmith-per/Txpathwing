@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { apiRequest } from "../../../../shared/apiClient.js";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const MODE_OPTIONS = ["Online", "Onsite", "Hybrid"];
-const TYPE_OPTIONS = ["Hackathon", "Workshop", "Bootcamp", "Webinar"];
+const TYPE_OPTIONS = ["Hackathon", "Workshop", "Bootcamp", "Webinar", "Industrial Training"];
 const STATUS_OPTIONS = ["Upcoming", "Registration open", "Draft"];
 
 export function EventEditForm({ event, initial, onSave, onCancel }) {
@@ -13,6 +14,13 @@ export function EventEditForm({ event, initial, onSave, onCancel }) {
     description: base.description || "",
   });
   const [error, setError] = useState("");
+  const [audiences, setAudiences] = useState([]);
+
+  useEffect(() => {
+    apiRequest("/events/audiences/").then(setAudiences).catch(() => setAudiences([]));
+  }, []);
+  // A saved choice stays selectable even if it is no longer in the list.
+  const audienceOptions = [...new Set([...audiences, form.audience].filter(Boolean))];
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -43,6 +51,15 @@ export function EventEditForm({ event, initial, onSave, onCancel }) {
       <label className="form-field">
         Host organization
         <input value={form.organization} onChange={set("organization")} placeholder="e.g. Tech Academy" {...FIELD_RULES.orgName} />
+      </label>
+      <label className="form-field">
+        Visible to
+        <select value={form.audience || ""} onChange={set("audience")}>
+          <option value="">Everyone</option>
+          {audienceOptions.map((name) => (
+            <option key={name} value={name}>Only {name} students</option>
+          ))}
+        </select>
       </label>
       <label className="form-field">
         Venue / stream link

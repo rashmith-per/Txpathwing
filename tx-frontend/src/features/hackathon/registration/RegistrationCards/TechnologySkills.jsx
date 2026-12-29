@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 
 const skills = [
   "AI / GenAI", "Machine Learning", "Data Science / Analytics", "Web Development",
@@ -114,7 +115,7 @@ export default function TechnologySkills({ data, update, onNext, onBack }) {
 
       <div className="formActions">
         <button className="button secondary" onClick={onBack}>← Back</button>
-        <button className="button primary" onClick={handleNext}>Save & Continue →</button>
+        <NextButton onClick={handleNext} />
       </div>
     </FormCard>
   );

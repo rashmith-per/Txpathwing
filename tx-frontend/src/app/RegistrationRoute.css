@@ -1,0 +1,7 @@
+.registration-gate { min-height: 70vh; padding: 130px 20px 60px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #f8fafc; }
+.registration-gate h1 { margin: 0; font-size: 26px; color: #0f172a; }
+.registration-gate p { margin: 0; color: #64748b; }
+.registration-actions { display: flex; gap: 10px; }
+.registration-actions button, .registration-bar button { padding: 10px 20px; border: 1px solid #2563eb; border-radius: 10px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
+.registration-actions button.secondary, .registration-bar button { background: #fff; color: #2563eb; }
+.registration-bar { padding: 16px 24px 0; }

@@ -9,6 +9,7 @@ import {
   Phone,
   User,
 } from "lucide-react";
+import { CollegeField } from "./CollegeField";
 
 export function LoginFormFields({
   isLogin,
@@ -20,6 +21,7 @@ export function LoginFormFields({
   setShowConfirmPassword,
   handleChange,
   handleSubmit,
+  onForgotPassword,
 }) {
   const getInputClass = (fieldName) =>
     errors[fieldName] ? "login-input-box input-error" : "login-input-box";
@@ -80,6 +82,8 @@ export function LoginFormFields({
         </div>
       )}
 
+      {!isLogin && <CollegeField value={form.college} error={errors.college} onChange={handleChange} />}
+
       <div className="login-field">
         <div className={getInputClass("password")}>
           <Lock size={18} className="input-icon" />
@@ -103,6 +107,12 @@ export function LoginFormFields({
           <small className="input-error-message">{errors.password}</small>
         )}
       </div>
+
+      {isLogin && onForgotPassword && (
+        <div className="forgot-password">
+          <button type="button" onClick={onForgotPassword}>Forgot password?</button>
+        </div>
+      )}
 
       {!isLogin && (
         <div className="login-field">

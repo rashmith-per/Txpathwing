@@ -4,7 +4,7 @@ import { apiRequest } from "../../../../../shared/apiClient.js";
 import { useAuth } from "../../../../../shared/authContext.jsx";
 import { toLoginPortal, validateAuthForm } from "../../../services/authService";
 
-const EMPTY_FORM = { full_name: "", email: "", phone: "", password: "", confirm_password: "" };
+const EMPTY_FORM = { full_name: "", email: "", phone: "", college: "", password: "", confirm_password: "" };
 
 export function useLoginForm({
   isOpen,
@@ -14,6 +14,7 @@ export function useLoginForm({
   onLoginSuccess,
   onSwitchView,
   onAdminLogin,
+  redirectTo,
 }) {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -63,7 +64,7 @@ export function useLoginForm({
     if (onClose) onClose();
     if (onLoginSuccess) onLoginSuccess();
     if (onAdminLogin && data.user.role === "admin") onAdminLogin();
-    navigate(data.target_dashboard);
+    navigate(redirectTo ?? data.target_dashboard);
   };
 
   const signUp = async () => {
@@ -74,6 +75,7 @@ export function useLoginForm({
         password: form.password,
         full_name: form.full_name.trim(),
         phone: form.phone.trim(),
+        college: form.college.trim(),
       },
     });
     setMessage("Account created successfully! Please sign in with your credentials.");

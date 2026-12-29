@@ -13,8 +13,10 @@ import { showsWebsiteChrome } from "./routeMeta.js";
 function AppRoutes() {
   const { pathname } = useLocation();
 
-  const showWebsiteChrome = showsWebsiteChrome(pathname);
   const { status, user, targetDashboard } = useAuth();
+  // Signed in, the event sign-up form is part of the portal rather than the website.
+  const inPortalForm = pathname.toLowerCase() === "/registration" && (user || hasTabSession());
+  const showWebsiteChrome = showsWebsiteChrome(pathname) && !inPortalForm;
 
   // Once signed in, the public website is never shown: not even while the session is restored.
   if (showWebsiteChrome && status === "loading" && hasTabSession()) return null;

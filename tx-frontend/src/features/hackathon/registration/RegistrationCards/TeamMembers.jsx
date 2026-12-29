@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 import { validateEmail, validateMobile, validateOptionalMobile, validateAlphaOnly } from "../validationHelpers";
 
 const blankMember = () => ({
@@ -163,7 +164,7 @@ export default function TeamMembers({ data, update, onNext, onBack }) {
       <div className="notice">Up to 6 participants can be represented. Team members include emergency / alternate contact details.</div>
       <div className="formActions">
         <button className="button secondary" onClick={onBack}>← Back</button>
-        <button className="button primary" onClick={handleNext}>Save & Continue →</button>
+        <NextButton onClick={handleNext} />
       </div>
     </FormCard>
   );

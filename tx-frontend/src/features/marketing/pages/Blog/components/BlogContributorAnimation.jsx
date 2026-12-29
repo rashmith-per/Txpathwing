@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { PenTool, Users, Star, Sparkles, Eye } from "lucide-react";
+import { PenTool, Users, Star, Eye } from "lucide-react";
 
 export const SHOWCASE_DATA = [
   {
@@ -60,7 +60,6 @@ export function BlogContributorAnimation() {
         <div className="showcase-card">
           <div className="showcase-card-header">
             <span className={`showcase-tag ${current.badgeColor}`}>
-              <Sparkles size={12} />
               {current.badge}
             </span>
           </div>

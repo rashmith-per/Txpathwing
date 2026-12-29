@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { initialApprovals, initialCertificates } from "../data/mockData";
+import { initialCertificates } from "../data/mockData";
 import { coursesApi, eventsApi } from "../catalogApi";
 import { listInstructors } from "../Instructors/instructorsApi";
 
@@ -32,7 +32,7 @@ export function useAdminDashboardState() {
     load(eventsApi, setEvents, "events");
   }, [page]);
 
-  const [approvals, setApprovals] = useState(initialApprovals);
+  const [approvals, setApprovals] = useState([]);
   const [certificates, setCertificates] = useState(initialCertificates);
 
   const [selectedCourse, setSelectedCourse] = useState(null);

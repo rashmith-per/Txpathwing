@@ -5,11 +5,11 @@ RENAMES = {"Programming": "Software Development", "Cloud Computing": "DevOps", "
 
 
 def rename(apps, schema_editor):
-    courses = apps.get_model("catalog", "Course").objects
+    courses = apps.get_model("courses_and_events", "Course").objects
     for old, current in RENAMES.items():
         courses.filter(category=old).update(category=current)
 
 
 class Migration(migrations.Migration):
-    dependencies = [("catalog", "0002_course_assigned_instructor")]
+    dependencies = [("courses_and_events", "0002_course_assigned_instructor")]
     operations = [migrations.RunPython(rename, migrations.RunPython.noop)]

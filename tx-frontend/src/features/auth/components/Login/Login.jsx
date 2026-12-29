@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -13,6 +13,7 @@ import { ROLE_CONFIGS, toLoginPortal } from "../../services/authService";
 import { LoginSidebar } from "./components/LoginSidebar";
 import { LoginFormFields } from "./components/LoginFormFields";
 import { useLoginForm } from "./hooks/useLoginForm";
+import ForgotPasswordModal from "../PortalAuth/ForgotPasswordModal";
 import "./Login.css";
 
 const ROLE_ICON_MAP = {
@@ -30,8 +31,10 @@ const Login = ({
   onLoginSuccess,
   onSwitchView,
   onAdminLogin,
+  redirectTo,
 }) => {
   const navigate = useNavigate();
+  const [isForgotOpen, setIsForgotOpen] = useState(false);
   const roleConfig = ROLE_CONFIGS[toLoginPortal(selectedRole)];
   const RoleIcon = ROLE_ICON_MAP[roleConfig.key] || ShieldCheck;
 
@@ -65,6 +68,7 @@ const Login = ({
     onLoginSuccess,
     onSwitchView,
     onAdminLogin,
+    redirectTo,
   });
 
   if (!isOpen) return null;
@@ -150,6 +154,7 @@ const Login = ({
             setShowConfirmPassword={setShowConfirmPassword}
             handleChange={handleChange}
             handleSubmit={handleSubmit}
+            onForgotPassword={canSignUp ? () => setIsForgotOpen(true) : undefined}
           />
 
           {canSignUp && (
@@ -169,6 +174,10 @@ const Login = ({
           </p>
         </div>
       </div>
+
+      {isForgotOpen && (
+        <ForgotPasswordModal isOpen onClose={() => setIsForgotOpen(false)} initialEmail={form.email} />
+      )}
     </div>
   );
 };

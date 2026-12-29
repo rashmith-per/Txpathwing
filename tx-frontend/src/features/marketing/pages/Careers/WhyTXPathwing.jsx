@@ -1,5 +1,5 @@
 import React from "react";
-import { TrendingUp, BookOpen, Cpu, Users, Sparkles } from "lucide-react";
+import { TrendingUp, BookOpen, Cpu, Users } from "lucide-react";
 import { whyCards } from "./Career";
 import "./WhyTXPathwing.css";
 
@@ -7,8 +7,7 @@ const iconMap = {
   TrendingUp: TrendingUp,
   BookOpen: BookOpen,
   Cpu: Cpu,
-  Users: Users,
-  Sparkles: Sparkles
+  Users: Users
 };
 
 const WhyTXPathwing = () => {
@@ -27,7 +26,7 @@ const WhyTXPathwing = () => {
 
         <div className="why-grid">
           {whyCards.map((card, idx) => {
-            const Icon = iconMap[card.icon] || Sparkles;
+            const Icon = iconMap[card.icon] || TrendingUp;
             return (
               <article key={card.id} className="why-card" style={{ "--card-index": idx }}>
                 <div className="why-icon-box">

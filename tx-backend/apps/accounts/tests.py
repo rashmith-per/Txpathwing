@@ -7,7 +7,7 @@ from .permissions import IsInstitution, IsInstructor, IsManagement, IsStudent
 
 PASSWORD = "Str0ng!Passw0rd"
 AUTH = "/api/v1/auth/"
-STUDENT = {"email": "Learner@Example.com", "password": PASSWORD, "full_name": "Test Learner", "phone": "+91 98765 43210"}
+STUDENT = {"college": "Test College", "email": "Learner@Example.com", "password": PASSWORD, "full_name": "Test Learner", "phone": "+91 98765 43210"}
 CAMPUS = {
     "email": "campus@example.com", "password": PASSWORD, "contact_name": "Asha Rao",
     "entity_name": "ABC College", "category": "organization",
@@ -196,3 +196,27 @@ class AuthApiTests(TestCase):
             [profile[key] for key in ("entity_name", "contact_name", "category", "logo_url")],
             [CAMPUS["entity_name"], CAMPUS["contact_name"], "organization", logo],
         )
+
+    def test_admin_changes_an_instructor_password(self):
+        User.objects.create_user(
+            email="teach@example.com", password="Old!Passw0rd", portal="management", role="instructor"
+        )
+        teacher = User.objects.get(email="teach@example.com")
+        old_session = self.login("teach@example.com", "management", "Old!Passw0rd")
+        admin = self.login("boss@example.com", "management")
+        url = f"{AUTH}management/instructors/{teacher.id}/password/"
+
+        self.use_token(old_session)
+        self.assertEqual(self.client.post(url, {"password": "New!Passw0rd"}, format="json").status_code, 403)
+        self.use_token(admin)
+        self.assertEqual(self.client.post(url, {"password": "123"}, format="json").status_code, 400)
+        self.assertEqual(self.client.post(url, {"password": "New!Passw0rd"}, format="json").status_code, 200)
+
+        teacher.refresh_from_db()
+        self.assertTrue(teacher.check_password("New!Passw0rd"))
+        self.assertNotIn("New!Passw0rd", teacher.password)
+        self.use_token(old_session)
+        self.assertEqual(self.client.get(AUTH + "me/").status_code, 401)
+        self.client.credentials()
+        self.assertEqual(self.login("teach@example.com", "management", "Old!Passw0rd").status_code, 401)
+        self.assertEqual(self.login("teach@example.com", "management", "New!Passw0rd").status_code, 200)

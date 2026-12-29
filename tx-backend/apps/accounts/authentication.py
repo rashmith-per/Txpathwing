@@ -14,12 +14,18 @@ def _build_token(user, token_type, lifetime, **extra):
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
 
+def _password_stamp(user):
+    """Changes with the password, so an admin's reset ends the instructor's existing sessions."""
+    return {"pwd": user.get_session_auth_hash()} if user.role == "instructor" else {}
+
+
 def create_access_token(user):
-    return _build_token(user, "access", settings.JWT_ACCESS_TOKEN_LIFETIME)
+    return _build_token(user, "access", settings.JWT_ACCESS_TOKEN_LIFETIME, **_password_stamp(user))
 
 
 def create_refresh_token(user, remember=True):
-    return _build_token(user, "refresh", settings.JWT_REFRESH_TOKEN_LIFETIME, remember=remember)
+    lifetime = settings.JWT_REFRESH_TOKEN_LIFETIME
+    return _build_token(user, "refresh", lifetime, remember=remember, **_password_stamp(user))
 
 
 def decode_token(raw_token, expected_type):
@@ -42,6 +48,8 @@ def active_user_for(payload):
     user = User.objects.filter(pk=payload["sub"]).first()
     if not user or not user.is_active:
         raise exceptions.AuthenticationFailed("This account is not available.")
+    if payload.get("pwd") != _password_stamp(user).get("pwd"):
+        raise exceptions.AuthenticationFailed("Your password was changed. Please sign in again.")
     return user
 
 

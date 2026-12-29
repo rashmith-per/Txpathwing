@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, Play, Clock } from "lucide-react";
+import { Play, Clock } from "lucide-react";
 
 export default function WelcomeHero({
   userName = "Learner",
@@ -13,7 +13,6 @@ export default function WelcomeHero({
     <section className="welcome-hero-card">
       <div className="welcome-info">
         <span className="welcome-tagline">
-          <Sparkles size={13} />
           LEARNING DASHBOARD
         </span>
         <h1 className="welcome-title">Welcome, {userName}!</h1>

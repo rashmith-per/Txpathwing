@@ -13,6 +13,7 @@ import {
   Award,
   Trophy,
   Compass,
+  Calendar,
 } from "lucide-react";
 
 export default function DashboardSidebar({
@@ -31,6 +32,7 @@ export default function DashboardSidebar({
         { name: "Dashboard", icon: LayoutDashboard },
         { name: "My courses", icon: BookOpen, count: enrollmentsCount },
         { name: "Explore courses", icon: Compass },
+        { name: "Events", icon: Calendar },
         { name: "Chat Instructor", icon: MessageSquare },
         { name: "Coding lab", icon: Code2 },
       ],

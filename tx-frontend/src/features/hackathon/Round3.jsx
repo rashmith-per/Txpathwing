@@ -1,11 +1,11 @@
 import React from "react";
-import { getRound3Teams, saveRound3Evaluation } from "./hackathonApi";
+import { saveRound3Evaluation } from "./hackathonApi";
 import { useRoundData } from "./dashboardHelpers";
 import RoundView from "./RoundView";
 import "./Round3.css";
 
 const Round3 = () => {
-  const dataHook = useRoundData(3, getRound3Teams, saveRound3Evaluation, "tx_hackathon_round3_evaluations");
+  const dataHook = useRoundData(3, saveRound3Evaluation);
   return <RoundView roundNum={3} title="Round 3 Evaluation" subtitle="Evaluate final qualified teams for Round 3" dataHook={dataHook} />;
 };
 

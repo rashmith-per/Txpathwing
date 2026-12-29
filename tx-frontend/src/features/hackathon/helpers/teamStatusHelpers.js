@@ -1,12 +1,6 @@
-import { getLocalAttendanceMap } from "../hackathonApi";
-import { normalize, getField, getRegistrationId } from "./teamFieldHelpers";
+import { normalize, getField } from "./teamFieldHelpers";
 
 export const getAttendance = (team) => {
-  const regId = getRegistrationId(team);
-  const localMap = getLocalAttendanceMap();
-  if (regId && localMap[String(regId).trim()]) {
-    return localMap[String(regId).trim()];
-  }
   const sheetAtt = getField(team, [
     "Attendance",
     "Attendance Status",
@@ -26,22 +20,7 @@ export const isAbsent = (team) => normalize(getAttendance(team)) === "absent";
 export const getRoundStatus = (team, roundNum) => {
   if (!team) return { label: "Pending", type: "pending" };
 
-  const regId = getRegistrationId(team);
   let rawStatus = "";
-
-  if (regId) {
-    try {
-      const localKey = `tx_hackathon_round${roundNum}_evaluations`;
-      const localEvals = JSON.parse(localStorage.getItem(localKey) || "{}");
-      if (localEvals[String(regId).trim()]) {
-        rawStatus =
-          localEvals[String(regId).trim()].decision ||
-          localEvals[String(regId).trim()].status;
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
 
   if (!rawStatus) {
     if (roundNum === 1) {

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import FormCard from "./FormCard";
+import NextButton from "./StepSave";
 import { validateEmail, validateMobile, validateOptionalMobile, validateAlphaOnly, validateDateNotFuture } from "../validationHelpers";
 
 const fields = [
@@ -131,7 +132,7 @@ export default function StudentDetails({ data, update, onNext, onBack }) {
 
       <div className="formActions">
         <button className="button secondary" onClick={onBack}>← Back</button>
-        <button className="button primary" onClick={handleNext}>Save & Continue →</button>
+        <NextButton onClick={handleNext} />
       </div>
     </FormCard>
   );

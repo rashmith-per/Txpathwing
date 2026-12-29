@@ -34,4 +34,7 @@ export const createInstructor = async (account) =>
 export const setInstructorActive = async (id, isActive) =>
   toInstructorCard(await apiRequest(`${PATH}${id}/`, { method: "PATCH", body: { is_active: isActive } }));
 
+export const setInstructorPassword = (id, password) =>
+  apiRequest(`${PATH}${id}/password/`, { method: "POST", body: { password } });
+
 export const deleteInstructor = (id) => apiRequest(`${PATH}${id}/`, { method: "DELETE" });

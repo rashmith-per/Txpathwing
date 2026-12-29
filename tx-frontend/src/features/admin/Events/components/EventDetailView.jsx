@@ -47,6 +47,7 @@ export function EventDetailView({
             <DetailField label="Event Title" value={event.title} />
             <DetailField label="Classification" value={event.type} />
             <DetailField label="Host Organization" value={event.organization} />
+            <DetailField label="Visible To" value={event.audience || "Everyone"} />
             <DetailField label="Date & Schedule" value={event.date} />
             <DetailField label="Delivery Mode" value={event.mode} />
             <DetailField label="Venue / Stream Link" value={event.venue} />

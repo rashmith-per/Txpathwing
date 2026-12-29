@@ -8,8 +8,7 @@ import {
   Building,
   GraduationCap,
   IdCard,
-  Sparkles,
-  X
+  X,
 } from "lucide-react";
 import {
   getRegistrationId,
@@ -140,7 +139,6 @@ export function TeamMembersModal({ team, onClose }) {
                       )}
                       {member.skills && (
                         <div className="member-info-row">
-                          <Sparkles size={13} />
                           <span>Skills: {member.skills}</span>
                         </div>
                       )}

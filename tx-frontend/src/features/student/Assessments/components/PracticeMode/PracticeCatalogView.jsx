@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, ArrowRight, HelpCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 import { renderTopicIcon } from "../TopicExams/TopicExamCard";
 import { PRACTICE_QUESTIONS_BY_COURSE } from "../../data/practiceQuestions.data.js";
 import "./PracticeCatalogView.css";
@@ -60,7 +60,6 @@ export default function PracticeCatalogView({ exams, onSelectCourse, onBack }) {
                     <span>{coursePracticeQuestions.length || 8} Questions</span>
                   </span>
                   <span className="topic-meta-chip">
-                    <Sparkles size={13} color="#16a34a" />
                     <span>4 Marks / Question</span>
                   </span>
                   <span className="topic-meta-chip">

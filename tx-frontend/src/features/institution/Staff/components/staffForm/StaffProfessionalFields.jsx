@@ -1,4 +1,3 @@
-import { Sparkles } from "lucide-react";
 import { departments } from "../../../Overview/overviewData.js";
 import { EMPLOYMENT_TYPES, STAFF_CATEGORIES } from "../../staffData.js";
 
@@ -19,7 +18,7 @@ function StaffIdLabel({ idPrefix, onGenerateId }) {
         onClick={onGenerateId}
         title="Auto-generate a unique staff identifier"
       >
-        <Sparkles size={12} /> Auto-Generate
+        Auto-Generate
       </button>
     </div>
   );
