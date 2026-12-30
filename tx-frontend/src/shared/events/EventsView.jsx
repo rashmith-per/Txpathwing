@@ -121,7 +121,9 @@ export default function EventsView({ path }) {
 
                       <button
                         className="event-action register-button"
-                        onClick={() => naavigate("/registration")}
+                        onClick={() =>
+                          naavigate(event.type === "Hackathon" ? "/registration" : `/event-registration/${event.id}`)
+                        }
                         disabled={!event.action.open}
                       >
                         {event.action.label}

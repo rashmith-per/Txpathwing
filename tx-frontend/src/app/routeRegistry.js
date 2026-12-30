@@ -27,6 +27,8 @@ import {
   HackathonRoute,
 } from "./routeGuards.jsx";
 import RegistrationRoute from "./RegistrationRoute.jsx";
+import EventRegistrationRoute from "./EventRegistrationRoute.jsx";
+import InternshipApplicationRoute from "./InternshipApplicationRoute.jsx";
 
 /** [path, page] pairs, in match order. The wildcard must stay last. */
 export const ROUTES = [
@@ -65,6 +67,8 @@ export const ROUTES = [
   ["/login", LoginPage],
   ["/signin", LoginPage],
   ["/registration", RegistrationRoute],
+  ["/event-registration/:eventId", EventRegistrationRoute],
+  ["/internship-application/:program", InternshipApplicationRoute],
   ["/get-quote", GetQuot],
   ["/get-quote-form", GetQuoteFormPage],
   ["/institution-signin", InstitutionSigninRedirect],

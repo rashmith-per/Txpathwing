@@ -66,7 +66,7 @@ export function Certificates({ certificates = [], onIssueCertificate }) {
         </div>
         <div className="card inst-kpi-card kpi-completion-rate">
           <span className="inst-kpi-label">DISTINCTION RATE</span>
-          <strong className="inst-kpi-value">78%</strong>
+          <strong className="inst-kpi-value">—</strong>
           <small className="inst-kpi-foot positive">Learners scoring &gt;90%</small>
         </div>
         <div className="card inst-kpi-card kpi-average-rating">

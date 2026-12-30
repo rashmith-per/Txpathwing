@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Internship.css';
 import {
   Layers,
@@ -15,6 +16,7 @@ import {
 
 const cards = [
   {
+    program: "3-month",
     badge: "FOUNDATION SPRINT",
     title: "3-Month Internship",
     desc: "Kickstart your journey with focused skill building on real tools and guided development.",
@@ -30,6 +32,7 @@ const cards = [
     popular: false
   },
   {
+    program: "6-month",
     badge: "CAREER ACCELERATOR",
     title: "6-Month Internship",
     desc: "Most chosen path for serious career switch with client work and placement support.",
@@ -46,6 +49,7 @@ const cards = [
     popular: false
   },
   {
+    program: "flex",
     badge: "FLEX PROGRAM",
     title: "Occasional Opportunities",
     desc: "Seasonal openings on trending stacks with flexible remote friendly work style.",
@@ -64,6 +68,7 @@ const cards = [
 
 function InternCard({ data, mounted }) {
   const ref = useRef(null);
+  const navigate = useNavigate();
   const [hover, setHover] = useState(false);
 
   return (
@@ -114,7 +119,11 @@ function InternCard({ data, mounted }) {
 
       {/* CTA Button & Subtext */}
       <div className="cta-wrap">
-        <button className={`cta-btn ${data.popular ? 'primary' : 'secondary'}`}>
+        <button
+          type="button"
+          className={`cta-btn ${data.popular ? 'primary' : 'secondary'}`}
+          onClick={() => navigate(`/internship-application/${data.program}`)}
+        >
           <span>{data.cta}</span>
           <ArrowUpRight size={15} />
         </button>

@@ -1,3 +1,5 @@
 /* Split by section; the order of these imports is the cascade order. */
 @import "./styles/Cart/01-cart-page.css";
 @import "./styles/Cart/02-cart-page.css";
+
+.cart-problem { margin: 0 0 10px; color: #dc2626; font-size: 13px; font-weight: 600; }

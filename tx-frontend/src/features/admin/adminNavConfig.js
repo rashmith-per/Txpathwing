@@ -1,6 +1,6 @@
 import {
   Activity, Award, Bell, BookOpen, Briefcase, Building2,
-  Calendar, CheckCircle2, GraduationCap, Layers, LayoutDashboard,
+  Calendar, CheckCircle2, ClipboardList, GraduationCap, Inbox, Layers, LayoutDashboard,
   LockKeyhole, ShieldCheck, Tag, Trophy, UserRound, Users, Wallet
 } from "lucide-react";
 
@@ -11,7 +11,8 @@ export const navConfig = [
       { name: "Overview", icon: LayoutDashboard },
       { name: "Instructors", icon: GraduationCap },
       { name: "Organizations", icon: Building2 },
-      { name: "Users", icon: Users }
+      { name: "Users", icon: Users },
+      { name: "Enquiries", icon: Inbox }
     ]
   },
   {
@@ -20,6 +21,7 @@ export const navConfig = [
       { name: "Courses", icon: BookOpen },
       { name: "Internships", icon: Briefcase },
       { name: "Events", icon: Calendar },
+      { name: "Event Registrations", icon: ClipboardList },
       { name: "Certificates", icon: Award }
     ]
   },
@@ -66,10 +68,12 @@ export const pageDescriptions = {
   "Instructors": "Oversee platform faculty, mentors, teaching credentials, and instructor allocations.",
   "Instructor": "Oversee platform faculty, mentors, teaching credentials, and instructor allocations.",
   "Organizations": "Colleges and organizations registered through the Organization portal.",
-  "Users": "Admin and instructor accounts, read live from the database.",
+  "Users": "Admin, instructor and student accounts, read live from the database.",
+  "Enquiries": "Course and demo requests sent from the website.",
   "Courses": "Add and manage the course catalogue and publication status.",
-  "Internships": "Oversee official internships, candidate applications, seat limits, and certificates.",
+  "Internships": "Students who applied for an internship program.",
   "Events": "Manage hackathons, live coding workshops, bootcamps, and attendee rosters.",
+  "Event Registrations": "Students signed up for workshops, bootcamps, webinars and industrial training.",
   "Hackathon Dashboard": "Run hackathon rounds, teams and evaluations.",
   "Certificates": "Verify issued certificates, cryptographic signatures, and student honors.",
   "Approvals": "Platform governance queue for courses, mentor credentials, and tenant onboarding.",

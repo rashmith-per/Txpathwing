@@ -39,7 +39,7 @@ export function toCard(event) {
     meta: [event.venue, event.mode].filter(Boolean).join(" • "),
     seats: `${seatsLeft} Seats Left`,
     joined: `${event.registrations} Joined`,
-    action: action(event.status, seatsLeft),
+    action: event.registered ? { label: "Registered", open: false } : action(event.status, seatsLeft),
   };
 }
 

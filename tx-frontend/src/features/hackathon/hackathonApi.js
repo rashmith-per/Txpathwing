@@ -22,6 +22,8 @@ export const getRound2Teams = scoredIn(2);
 export const getRound3Teams = scoredIn(3);
 
 async function save(registrationId, body, event) {
+  if (!rowIds.has(registrationId)) await getTeams(); // not loaded yet in this visit
+  if (!rowIds.has(registrationId)) throw new Error("This registration was not found.");
   await apiRequest(`${BASE}${rowIds.get(registrationId)}/`, { method: "PATCH", body });
   window.dispatchEvent(new CustomEvent(event, { detail: { registrationId } }));
 }

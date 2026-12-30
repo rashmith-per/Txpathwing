@@ -14,8 +14,8 @@ function AppRoutes() {
   const { pathname } = useLocation();
 
   const { status, user, targetDashboard } = useAuth();
-  // Signed in, the event sign-up form is part of the portal rather than the website.
-  const inPortalForm = pathname.toLowerCase() === "/registration" && (user || hasTabSession());
+  // Signed in, the event sign-up forms are part of the portal rather than the website.
+  const inPortalForm = /^\/(registration$|event-registration\/|internship-application\/)/i.test(pathname) && (user || hasTabSession());
   const showWebsiteChrome = showsWebsiteChrome(pathname) && !inPortalForm;
 
   // Once signed in, the public website is never shown: not even while the session is restored.

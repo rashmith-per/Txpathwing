@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../../../../shared/cart/cartStore.js";
 import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import {
   LayoutDashboard,
@@ -14,6 +15,7 @@ import {
   Trophy,
   Compass,
   Calendar,
+  ShoppingCart,
 } from "lucide-react";
 
 export default function DashboardSidebar({
@@ -25,6 +27,7 @@ export default function DashboardSidebar({
   onCloseMobile,
   onLogout,
 }) {
+  const cartCount = useCart().length;
   const navigationGroups = [
     {
       section: "LEARN",
@@ -32,6 +35,7 @@ export default function DashboardSidebar({
         { name: "Dashboard", icon: LayoutDashboard },
         { name: "My courses", icon: BookOpen, count: enrollmentsCount },
         { name: "Explore courses", icon: Compass },
+        { name: "Cart", icon: ShoppingCart, count: cartCount },
         { name: "Events", icon: Calendar },
         { name: "Chat Instructor", icon: MessageSquare },
         { name: "Coding lab", icon: Code2 },

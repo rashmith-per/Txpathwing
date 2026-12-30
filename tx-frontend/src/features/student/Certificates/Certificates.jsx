@@ -61,7 +61,6 @@ export default function Certificates({ userEmail: propEmail, userName: propName 
     () => CERTIFICATES_DATA[0]?.id || ""
   );
   const [previewModalCertId, setPreviewModalCertId] = useState(null);
-  const [copiedId, setCopiedId] = useState("");
 
   const selectedCert = useMemo(() => {
     return (
@@ -77,12 +76,6 @@ export default function Certificates({ userEmail: propEmail, userName: propName 
       dynamicCertificates.find((c) => c.id === previewModalCertId) || null
     );
   }, [dynamicCertificates, previewModalCertId]);
-
-  const handleCopyVerifyLink = (id) => {
-    navigator.clipboard?.writeText(`https://pathwing.edu/verify/${id}`);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(""), 2000);
-  };
 
   const handleDownloadCertificate = (cert) => {
     setPreviewModalCertId(cert.id);
@@ -110,10 +103,8 @@ export default function Certificates({ userEmail: propEmail, userName: propName 
 
       <CertificateFeaturedPreview
         selectedCert={selectedCert}
-        copiedId={copiedId}
         onDownload={handleDownloadCertificate}
         onOpenPreview={(cert) => setPreviewModalCertId(cert.id)}
-        onCopyLink={handleCopyVerifyLink}
       />
 
       <CertificatesGrid

@@ -89,10 +89,10 @@ export function Certificates({
   return (
     <>
       <div className="metrics-grid four">
-        <Metric label="ISSUED CREDENTIALS" value={(6482 + certificates.length - 4).toLocaleString("en-IN")} foot="Platform total" icon={Award} />
-        <Metric label="VERIFIED CERTIFICATES" value={(6201 + verifiedCount - 3).toLocaleString("en-IN")} foot="On-chain hash match" icon={ShieldCheck} />
-        <Metric label="PENDING ELIGIBILITY" value={String(86 + pendingCount - 1)} foot="Assessment checks" icon={ShieldAlert} tone="warning" />
-        <Metric label="REQUIRING REVIEW" value="12" foot="Flagged integrity" icon={CheckCircle2} />
+        <Metric label="ISSUED CREDENTIALS" value={String(certificates.length)} foot="Platform total" icon={Award} />
+        <Metric label="VERIFIED CERTIFICATES" value={String(verifiedCount)} foot="On-chain hash match" icon={ShieldCheck} />
+        <Metric label="PENDING ELIGIBILITY" value={String(pendingCount)} foot="Assessment checks" icon={ShieldAlert} tone="warning" />
+        <Metric label="REQUIRING REVIEW" value="0" foot="Flagged integrity" icon={CheckCircle2} />
       </div>
 
       {selectedCert ? (

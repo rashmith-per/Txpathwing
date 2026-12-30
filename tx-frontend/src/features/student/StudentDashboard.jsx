@@ -12,14 +12,14 @@ import AIAssistantTab from "./Overview/components/AIAssistantTab";
 import CodingLabTab from "./Overview/components/CodingLabTab";
 import CareersTab from "./Overview/components/CareersTab";
 import LeaderboardTab from "./Overview/components/LeaderboardTab";
-import CourseLearningDetails from "./Overview/components/CourseLearningDetails";
 
 import MyCourses from "./MyCourses/MyCourses";
 import ExploreCourses from "./ExploreCourses/ExploreCourses";
 import StudentEvents from "./Events/StudentEvents";
 import Assessments from "./Assessments/Assessments";
 import Certificates from "./Certificates/Certificates";
-import VideoPlayer from "./VideoPlayer/VideoPlayer";
+import CartView from "../../shared/cart/CartView.jsx";
+import { checkout } from "../../shared/cart/checkout.js";
 import "./styles.css";
 
 export default function StudentDashboard() {
@@ -32,22 +32,13 @@ export default function StudentDashboard() {
     filteredEnrollments,
     searchQuery,
     setSearchQuery,
-    courseFilter,
-    setCourseFilter,
-    updateProgress,
-    syncCourses,
   } = useStudentCourses();
   const { activeCoursesCount, streakDays, learningHours } = useStudentStats(enrollments);
-
-  const getInitialLearningCourseId = useCallback(() => {
-    const path = location.pathname.toLowerCase();
-    const match = path.match(/\/(?:dashboard|student)\/learn(?:ing)?\/([a-z0-9-_]+)/i);
-    return match ? match[1] : null;
-  }, [location.pathname]);
 
   const getInitialTab = useCallback(() => {
     const path = location.pathname.toLowerCase();
     if (path.includes("explore")) return "Explore courses";
+    if (path.includes("cart")) return "Cart";
     if (path.includes("events")) return "Events";
     if (path.includes("courses")) return "My courses";
     if (path.includes("coding")) return "Coding lab";
@@ -61,9 +52,7 @@ export default function StudentDashboard() {
 
   const [activeTab, setActiveTab] = useState(getInitialTab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeVideoCourse, setActiveVideoCourse] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
-  const [selectedLearningCourseId, setSelectedLearningCourseId] = useState(getInitialLearningCourseId);
   
   const [isExamActive, setIsExamActive] = useState(false);
   const isFullscreenExamActive = activeTab === "Assessments" && isExamActive;
@@ -75,38 +64,17 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     setActiveTab(getInitialTab());
-    const learnId = getInitialLearningCourseId();
-    if (learnId) {
-      setSelectedLearningCourseId(learnId);
-    } else if (!location.pathname.toLowerCase().includes("learn")) {
-      setSelectedLearningCourseId(null);
-    }
-  }, [location.pathname, getInitialTab, getInitialLearningCourseId]);
+  }, [getInitialTab]);
 
   const handleTabClick = (tabName) => {
     setIsExamActive(false);
-    setSelectedLearningCourseId(null);
     setActiveTab(tabName);
     const slug = tabName === "Explore courses" ? "explore" : tabName.toLowerCase().replace(/\s+/g, "-");
     navigate(slug === "dashboard" ? "/student/dashboard" : `/student/${slug}`);
   };
 
-  const handleOpenLearningDetails = (course) => {
-    const cId = course?.courseId || course?.id || course?.code;
-    if (cId) {
-      setSelectedLearningCourseId(cId);
-      navigate(`/student/learn/${cId}`);
-    }
-  };
-
-  const handleBackFromLearning = () => {
-    setSelectedLearningCourseId(null);
-    navigate("/student/courses");
-  };
-
-  const handleResumeLesson = (course) => {
-    setActiveVideoCourse(course);
-  };
+  // Courses have no lessons yet, so opening one shows its details.
+  const openCourse = (course) => navigate(`/student/explore/${course.course_id}`);
 
   return (
     <div className={`student-dashboard-layout ${isFullscreenExamActive ? "fullscreen-exam-mode" : ""}`}>
@@ -116,20 +84,10 @@ export default function StudentDashboard() {
         </aside>
       )}
 
-      {activeVideoCourse && (
-        <VideoPlayer
-          course={activeVideoCourse}
-          onClose={() => setActiveVideoCourse(null)}
-          onProgressUpdate={(newPercent) => {
-            updateProgress(activeVideoCourse.id || activeVideoCourse.courseId, newPercent);
-          }}
-        />
-      )}
-
       {!isFullscreenExamActive && (
         <DashboardSidebar
           userProfile={userProfile}
-          activeTab={selectedLearningCourseId ? "My courses" : activeTab}
+          activeTab={activeTab}
           onTabClick={handleTabClick}
           enrollmentsCount={enrollments.length}
           mobileOpen={mobileMenuOpen}
@@ -141,7 +99,7 @@ export default function StudentDashboard() {
       <div className="dashboard-viewport">
         {!isFullscreenExamActive && (
           <DashboardHeader
-            activeTab={selectedLearningCourseId ? "Course Learning" : activeTab}
+            activeTab={activeTab}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onOpenMobile={() => setMobileMenuOpen(true)}
@@ -149,15 +107,6 @@ export default function StudentDashboard() {
         )}
 
         <main className="dashboard-content-scroll">
-          {selectedLearningCourseId ? (
-            <CourseLearningDetails
-              courseId={selectedLearningCourseId}
-              onBack={handleBackFromLearning}
-              onLaunchTopic={(topicCourse) => setActiveVideoCourse(topicCourse)}
-              showToast={showToast}
-            />
-          ) : (
-            <>
               {activeTab === "Explore courses" && (
                 <ExploreCourses
                   courseId={location.pathname.match(/\/explore\/([\w-]+)/)?.[1]}
@@ -167,13 +116,14 @@ export default function StudentDashboard() {
                 />
               )}
 
+              {activeTab === "Cart" && (
+                <CartView onBrowse={() => handleTabClick("Explore courses")} onCheckout={checkout} />
+              )}
+
               {activeTab === "Events" && <StudentEvents />}
 
               {activeTab === "My courses" && (
-                <MyCourses
-                  onResumeCourse={handleResumeLesson}
-                  onOpenCourseDetails={handleOpenLearningDetails}
-                />
+                <MyCourses onOpenCourseDetails={openCourse} />
               )}
 
               {(activeTab === "Chat Instructor" || activeTab === "AI assistant") && (
@@ -210,16 +160,10 @@ export default function StudentDashboard() {
                   streakDays={streakDays}
                   learningHours={learningHours}
                   activeCoursesCount={activeCoursesCount}
-                  enrollments={enrollments}
                   filteredEnrollments={filteredEnrollments}
-                  courseFilter={courseFilter}
-                  onCourseFilterChange={setCourseFilter}
-                  onResumeLesson={handleResumeLesson}
-                  onOpenLearningDetails={handleOpenLearningDetails}
+                  onOpenLearningDetails={openCourse}
                 />
               )}
-            </>
-          )}
         </main>
       </div>
     </div>

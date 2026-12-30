@@ -10,11 +10,7 @@ export default function DashboardOverviewTab({
   streakDays,
   learningHours,
   activeCoursesCount,
-  enrollments,
   filteredEnrollments,
-  courseFilter,
-  onCourseFilterChange,
-  onResumeLesson,
   onOpenLearningDetails,
 }) {
   return (
@@ -24,8 +20,6 @@ export default function DashboardOverviewTab({
         streakDays={streakDays}
         learningHours={learningHours}
         activeCoursesCount={activeCoursesCount}
-        lastCourse={enrollments[0]}
-        onResume={onResumeLesson}
       />
 
       <StatsCards
@@ -38,9 +32,6 @@ export default function DashboardOverviewTab({
         <div className="main-column">
           <ContinueLearning
             enrollments={filteredEnrollments}
-            courseFilter={courseFilter}
-            onFilterChange={onCourseFilterChange}
-            onResume={onResumeLesson}
             onOpenDetails={onOpenLearningDetails}
           />
         </div>

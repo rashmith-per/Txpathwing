@@ -1,13 +1,11 @@
 import React from "react";
-import { CheckCircle, Download, Eye, Share2 } from "lucide-react";
+import { CheckCircle, Download, Eye } from "lucide-react";
 import CertificateDocument from "./CertificateDocument";
 
 export default function CertificateFeaturedPreview({
   selectedCert,
-  copiedId,
   onDownload,
-  onOpenPreview,
-  onCopyLink
+  onOpenPreview
 }) {
   if (!selectedCert) return null;
 
@@ -42,19 +40,6 @@ export default function CertificateFeaturedPreview({
           >
             <Eye size={16} />
             <span>Full Screen Preview</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn-cert-secondary"
-            onClick={() => onCopyLink(selectedCert.id)}
-          >
-            <Share2 size={16} />
-            <span>
-              {copiedId === selectedCert.id
-                ? "✓ Verification Link Copied!"
-                : "Copy Credential Link"}
-            </span>
           </button>
         </div>
       </div>

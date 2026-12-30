@@ -1,9 +1,10 @@
 import React from "react";
 import { ArrowLeft } from "lucide-react";
 import { usePublicCourse } from "./publicCourses.js";
+import CourseActions from "../cart/CourseActions.jsx";
 import "./courses.css";
 
-export default function CourseDetailsView({ courseId, onBack }) {
+export default function CourseDetailsView({ courseId, onBack, onSignIn }) {
   const { data: course, error } = usePublicCourse(courseId);
 
   const back = (
@@ -37,6 +38,8 @@ export default function CourseDetailsView({ courseId, onBack }) {
         <h1>{course.title}</h1>
         {course.price && <strong className="course-view-price">{course.price}</strong>}
       </header>
+
+      <CourseActions course={course} onSignIn={onSignIn} />
 
       <dl className="course-view-facts">
         {facts.map(([label, value]) => (

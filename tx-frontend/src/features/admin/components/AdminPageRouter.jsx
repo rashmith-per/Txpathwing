@@ -1,5 +1,5 @@
 import React from "react";
-import { Bell, Briefcase, Layers, LockKeyhole, Settings, ShieldCheck, UserRound, Wallet } from "lucide-react";
+import { Bell, Layers, LockKeyhole, Settings, ShieldCheck, UserRound, Wallet } from "lucide-react";
 import { Overview } from "../Overview/Overview";
 import { Organizations } from "../Organizations/Organizations";
 import { Instructors } from "../Instructors/Instructors";
@@ -7,6 +7,9 @@ import { UsersModule } from "../Users/Users";
 import { Courses } from "../Courses/Courses";
 import { Approvals } from "../Approvals/Approvals";
 import { Events } from "../Events/Events";
+import { Enquiries } from "../Enquiries/Enquiries";
+import { InternshipApplications } from "../InternshipApplications/InternshipApplications";
+import { EventRegistrations } from "../EventRegistrations/EventRegistrations";
 import { Certificates } from "../Certificates/Certificates";
 import Coupons from "../Coupons/Coupons.jsx";
 import { Reports } from "../ReportsAnalytics/ReportsAnalytics";
@@ -14,7 +17,6 @@ import { EmptyModule } from "../common/EmptyModule";
 
 const EMPTY_PAGES = {
   Subscriptions: [Layers, "No subscriptions yet", "Organization plans will appear here."],
-  Internships: [Briefcase, "No internships yet", "Internship programs will appear here."],
   Payments: [Wallet, "No payments yet", "Transactions will appear here."],
   "Security & audit": [LockKeyhole, "No audit events yet", "Security and audit records will appear here."],
   "Roles & permissions": [ShieldCheck, "No roles configured", "Role permissions will appear here."],
@@ -52,6 +54,9 @@ export function AdminPageRouter(props) {
       <Approvals approvals={props.approvals} setApprovals={props.setApprovals} setNotice={setNotice} />
     ),
     Events: () => <Events events={events} setEvents={props.setEvents} setNotice={setNotice} />,
+    Internships: () => <InternshipApplications setNotice={setNotice} />,
+    Enquiries: () => <Enquiries setNotice={setNotice} />,
+    "Event Registrations": () => <EventRegistrations setNotice={setNotice} />,
     Certificates: () => (
       <Certificates
         certificates={props.certificates}

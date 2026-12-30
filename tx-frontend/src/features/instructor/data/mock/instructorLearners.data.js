@@ -140,46 +140,5 @@ export const initialPayoutHistory = [
 export const initialBatches = [];
 
 
-export const initialCertificates = [
-  {
-    id: "cert-1",
-    certCode: "CERT-PW-89211",
-    student: "Meera Krishnan",
-    course: "AWS DevOps Engineer Professional",
-    issuedDate: "22 Oct 2026",
-    grade: "Distinction (97%)",
-    status: "Verified",
-    verificationUrl: "https://pathwing.in/verify/CERT-PW-89211"
-  },
-  {
-    id: "cert-2",
-    certCode: "CERT-PW-89212",
-    student: "Rahul Verma",
-    course: "Java Full Stack Development",
-    issuedDate: "18 Oct 2026",
-    grade: "First Class (91%)",
-    status: "Verified",
-    verificationUrl: "https://pathwing.in/verify/CERT-PW-89212"
-  },
-  {
-    id: "cert-3",
-    certCode: "CERT-PW-89213",
-    student: "Ananya Deshmukh",
-    course: "React 19 & Next.js Full Stack Engineering",
-    issuedDate: "12 Oct 2026",
-    grade: "Distinction (98%)",
-    status: "Verified",
-    verificationUrl: "https://pathwing.in/verify/CERT-PW-89213"
-  },
-  {
-    id: "cert-4",
-    certCode: "CERT-PW-89214",
-    student: "Pooja Varma",
-    course: "Distributed Microservices & Kubernetes Architecture",
-    issuedDate: "05 Oct 2026",
-    grade: "First Class (94%)",
-    status: "Verified",
-    verificationUrl: "https://pathwing.in/verify/CERT-PW-89214"
-  }
-];
+export const initialCertificates = [];
 
