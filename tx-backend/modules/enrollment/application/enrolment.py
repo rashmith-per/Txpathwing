@@ -17,8 +17,9 @@ def _row(enrollment, course):
 
 
 class Enrolment:
-    def __init__(self, enrollments, courses, prices, payments):
+    def __init__(self, enrollments, courses, prices, payments, students):
         self.enrollments, self.courses, self.prices, self.payments = enrollments, courses, prices, payments
+        self.students = students
 
     def rows_for(self, user):
         self.payments.settle_unfinished(user)
@@ -26,6 +27,27 @@ class Enrolment:
         ids = [item.course_id for item in mine if item.course_id]
         courses = {course.id: course for course in self.courses.courses(ids)}
         return [_row(item, courses.get(item.course_id)) for item in mine]
+
+    def rows_for_instructor(self, user):
+        """Who is enrolled on the courses this instructor is assigned to now."""
+        courses = {course.id: course for course in self.courses.taught_by(user)}
+        rows = self.enrollments.on_courses(list(courses))
+        contacts = self.students.contacts([row.user_id for row in rows if row.user_id])
+        return [
+            {
+                "id": str(row.id),
+                "student_id": str(row.user_id or ""),
+                "student_name": row.student_name,
+                "student_email": row.student_email,
+                "phone": contacts.get(row.user_id, {}).get("phone", ""),
+                "college": contacts.get(row.user_id, {}).get("college", ""),
+                "course_title": courses[row.course_id].title,
+                "instructor_name": row.instructor_name,
+                "amount_paise": row.amount_paise,
+                "enrolled_at": row.created_at,
+            }
+            for row in rows
+        ]
 
     def join_free(self, user, course_id):
         course = self.courses.course(course_id)
@@ -70,7 +92,13 @@ class Enrolment:
             self._enroll(paid.user, course, item["amount_paise"], paid.payment_id, item["title"])
 
     def _enroll(self, user, course, amount_paise=0, payment_id=None, title=""):
+        details = self.students.known_details(user)
+        copies = {
+            "student_name": details["full_name"],
+            "student_email": details["email"],
+            "instructor_name": course.instructor if course else "",
+        }
         if course is None:  # deleted between ordering and paying: keep a record of what was bought
-            self.enrollments.add_record(user, title, amount_paise, payment_id)
+            self.enrollments.add_record(user, title, amount_paise, payment_id, copies)
         else:
-            self.enrollments.add_once(user, course.id, course.title, amount_paise, payment_id)
+            self.enrollments.add_once(user, course.id, course.title, amount_paise, payment_id, copies)

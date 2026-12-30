@@ -1,5 +1,6 @@
 """A signed-in person reads and edits their own profile row and its picture."""
 
+from django.db import transaction
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -31,8 +32,13 @@ class OwnProfileView(APIView):
     def patch(self, request):
         serializer = self.serializer_class(getattr(request.user, self.attribute), data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        with transaction.atomic():  # the copies kept elsewhere change with it, or not at all
+            serializer.save()
+            self.changed(request.user)
         return self.reply(request.user)
+
+    def changed(self, user):
+        """Subclasses tell whoever keeps a copy of these details."""
 
 
 class OwnPhotoView(OwnProfileView):

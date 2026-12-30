@@ -14,3 +14,8 @@ def college_of(user):
 
 def colleges():
     return students.colleges()
+
+
+def contacts(user_ids):
+    """Phone and college of these students, by account id."""
+    return students.contacts(user_ids)

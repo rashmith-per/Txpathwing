@@ -18,6 +18,10 @@ class Enrollment(models.Model):
         "courses_and_events.Course", null=True, on_delete=models.SET_NULL, related_name="+"
     )
     course_title = models.CharField(max_length=200)
+    # Readable copies, kept current when a profile or an assignment changes. `user` is the real link.
+    student_name = models.CharField(max_length=150, blank=True, default="")
+    student_email = models.EmailField(max_length=254, blank=True, default="")
+    instructor_name = models.CharField(max_length=150, blank=True, default="")
     amount_paise = models.PositiveIntegerField(default=0)  # 0 for free courses
     payment = models.ForeignKey("payment.Payment", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)

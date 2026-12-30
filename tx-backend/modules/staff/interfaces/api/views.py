@@ -4,9 +4,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from security import public as security
+from shared.application.event_bus import bus
 from shared.interfaces.errors import DomainErrorsMixin
 from shared.interfaces.own_profile import OwnPhotoView, OwnProfileView
 
+from ...events import InstructorRenamed
 from .serializers import InstructorCreateSerializer, OwnInstructorProfileSerializer
 
 
@@ -56,6 +58,9 @@ class InstructorDetailView(APIView):
 class MyProfile(OwnProfileView):
     permission_classes = [security.allow_roles("instructor")]
     attribute, serializer_class = "management_profile", OwnInstructorProfileSerializer
+
+    def changed(self, user):
+        bus.publish(InstructorRenamed(user, user.management_profile.full_name))
 
 
 class MyPhoto(OwnPhotoView):

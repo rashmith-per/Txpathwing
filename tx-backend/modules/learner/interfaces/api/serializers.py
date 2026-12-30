@@ -1,10 +1,12 @@
 from rest_framework import serializers
 
 from security import public as security
+from shared.application.event_bus import bus
 from shared.domain.contact import clean_name
 from shared.interfaces.fields import clean_phone
 
 from ...container import profiles, students
+from ...events import StudentDetailsChanged
 from ...models import StudentProfile
 
 
@@ -40,11 +42,17 @@ class MissingDetailsSerializer(serializers.Serializer):
         return clean_name(value)
 
 
+def announce_change(user):
+    profile = user.student_profile
+    bus.publish(StudentDetailsChanged(user, profile.full_name, user.email, profile.phone, profile.college))
+
+
 def complete_profile(user, data):
     profiles.ensure_college_missing(user)
     serializer = MissingDetailsSerializer(data=data)
     serializer.is_valid(raise_exception=True)
     profiles.fill_college(user, serializer.validated_data["college"])
+    announce_change(user)
 
 
 class OwnStudentProfileSerializer(serializers.ModelSerializer):

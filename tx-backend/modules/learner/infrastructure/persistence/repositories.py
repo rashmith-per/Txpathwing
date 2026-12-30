@@ -21,3 +21,7 @@ class DjangoStudents:
 
     def colleges(self):
         return list(StudentProfile.objects.exclude(college="").values_list("college", flat=True))
+
+    def contacts(self, user_ids):
+        rows = StudentProfile.objects.filter(user_id__in=user_ids).values("user_id", "phone", "college")
+        return {row.pop("user_id"): row for row in rows}

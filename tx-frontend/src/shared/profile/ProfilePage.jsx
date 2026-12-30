@@ -9,7 +9,7 @@ const joinedOn = (value) => new Date(value).toLocaleDateString("en-GB", { day: "
 
 /**
  * View and edit one's own details and picture.
- * `fields`: { name, label, input (attributes), multiline, number, fixedOnceSet }
+ * `fields`: { name, label, input (attributes), multiline, number, fixedOnceSet, locked }
  */
 export function ProfilePage({ role, fields }) {
   const { user, refreshProfile } = useAuth();
@@ -49,13 +49,14 @@ export function ProfilePage({ role, fields }) {
     if (file) run(async () => uploadPhoto(role, await shrinkImage(file)), "Profile picture saved.");
   };
 
+  const editable = fields.filter((field) => !field.locked);
   const startEditing = () =>
-    setDraft(Object.fromEntries(fields.map(({ name }) => [name, profile[name] ?? ""])));
+    setDraft(Object.fromEntries(editable.map(({ name }) => [name, profile[name] ?? ""])));
 
   const submit = async (event) => {
     event.preventDefault();
     const body = Object.fromEntries(
-      fields.map(({ name, number }) => [name, number && draft[name] === "" ? null : draft[name]]),
+      editable.map(({ name, number }) => [name, number && draft[name] === "" ? null : draft[name]]),
     );
     if (await run(() => saveProfile(role, body), "Your details are saved.")) {
       setDraft(null);
@@ -115,7 +116,7 @@ export function ProfilePage({ role, fields }) {
           {fields.map((field) => (
             <div key={field.name} className={field.multiline ? "wide" : undefined}>
               <label htmlFor={`profile-${field.name}`}>{field.label}</label>
-              {draft ? control(field) : <span>{shown(profile[field.name])}</span>}
+              {draft && !field.locked ? control(field) : <span>{shown(profile[field.name])}</span>}
             </div>
           ))}
         </div>

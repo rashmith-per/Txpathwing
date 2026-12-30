@@ -1,5 +1,5 @@
 import React from "react";
-import { Activity, Award, HelpCircle, Star, Users } from "lucide-react";
+import { Activity, Award, HelpCircle, Star } from "lucide-react";
 import { Overview } from "../Overview/Overview";
 import { MyCourses } from "../MyCourses/MyCourses";
 import { Batches } from "../Batches/Batches";
@@ -7,9 +7,9 @@ import { AssessmentEvaluationModule } from "../Evaluation/AssessmentEvaluationMo
 import { LiveSessions } from "../LiveSessions/LiveSessions";
 import { InstructorProfile } from "../Profile/InstructorProfile";
 import { EmptyModule } from "../common/EmptyModule";
+import { EnrolledLearners } from "../Learners/EnrolledLearners";
 
 const EMPTY_PAGES = {
-  Learners: [Users, "No learners yet"],
   Certificates: [Award, "No certificates issued yet"],
   "Q&A Forum": [HelpCircle, "No questions yet"],
   Reviews: [Star, "No reviews yet"],
@@ -60,6 +60,8 @@ export function InstructorContentDispatcher(props) {
       )}
 
       {page === "Profile" && <InstructorProfile />}
+
+      {page === "Learners" && <EnrolledLearners />}
     </main>
   );
 }

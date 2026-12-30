@@ -35,7 +35,6 @@ class InstructorCreateSerializer(security.AccountSerializer):
 
 class OwnInstructorProfileSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(min_length=2, max_length=150)
-    phone = serializers.CharField(max_length=20, allow_blank=True)
 
     class Meta:
         model = ManagementProfile
@@ -43,7 +42,5 @@ class OwnInstructorProfileSerializer(serializers.ModelSerializer):
             "full_name", "phone", "department", "designation",
             "organization", "specialization", "city", "bio",
         ]
-        extra_kwargs = {"bio": {"max_length": 2000}}
-
-    def validate_phone(self, value):
-        return clean_phone(value)
+        # The admin sets these when creating the account; the instructor changes only the name and picture.
+        read_only_fields = [name for name in fields if name != "full_name"]

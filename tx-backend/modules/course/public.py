@@ -31,3 +31,8 @@ def course(course_id):
 def courses(course_ids):
     """Those that exist, newest first."""
     return [_info(found) for found in Course.objects.filter(pk__in=course_ids)]
+
+
+def taught_by(user):
+    """The courses assigned to this instructor."""
+    return [_info(found) for found in Course.objects.filter(assigned_instructor=user)]

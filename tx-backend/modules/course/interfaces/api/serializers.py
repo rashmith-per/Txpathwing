@@ -3,8 +3,10 @@ from rest_framework import serializers
 
 from modules.catalog import public as catalog
 from modules.staff import public as staff
+from shared.application.event_bus import bus
 
 from ...domain.rules import assignment_error
+from ...events import CourseInstructorChanged
 from ...models import COURSE_CATEGORIES, Course
 
 SHARED = ["id", "title", "organization", "description", "status", "created_at"]
@@ -55,6 +57,8 @@ class CourseSerializer(PriceFromCatalog, serializers.ModelSerializer):
         price = validated_data.pop("price", None)
         with transaction.atomic():
             course = super().update(course, validated_data)
+            if "assigned_instructor" in validated_data:
+                bus.publish(CourseInstructorChanged(course.id, course.instructor))
             if price is not None:
                 catalog.set_price(course.id, price)
         return course

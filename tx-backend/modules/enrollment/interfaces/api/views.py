@@ -1,7 +1,7 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from security.public import IsStudent
+from security.public import IsStudent, allow_roles
 from shared.interfaces.errors import DomainErrorsMixin
 
 from ...container import enrolment
@@ -43,3 +43,12 @@ class ConfirmPayment(StudentView):
             request.user, data["razorpay_order_id"], data["razorpay_payment_id"], data["razorpay_signature"]
         )
         return Response({"enrolled": True})
+
+
+class InstructorEnrollments(APIView):
+    """The students on the signed-in instructor's own courses, and nobody else's."""
+
+    permission_classes = [allow_roles("instructor")]
+
+    def get(self, request):
+        return Response(enrolment.rows_for_instructor(request.user))

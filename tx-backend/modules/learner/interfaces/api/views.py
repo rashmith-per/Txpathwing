@@ -5,7 +5,7 @@ from rest_framework.views import APIView
 from security import public as security
 from shared.interfaces.own_profile import OwnPhotoView, OwnProfileView
 
-from .serializers import OwnStudentProfileSerializer, StudentRegisterSerializer
+from .serializers import OwnStudentProfileSerializer, StudentRegisterSerializer, announce_change
 
 
 class StudentRegisterView(security.RegisterView):
@@ -28,6 +28,9 @@ class StudentStatusView(APIView):
 class MyProfile(OwnProfileView):
     permission_classes = [security.IsStudent]
     attribute, serializer_class = "student_profile", OwnStudentProfileSerializer
+
+    def changed(self, user):
+        announce_change(user)
 
 
 class MyPhoto(OwnPhotoView):

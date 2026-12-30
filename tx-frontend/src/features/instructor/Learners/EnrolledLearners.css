@@ -1,0 +1,36 @@
+.enrolled-learners {
+  padding: 22px;
+}
+
+.enrolled-learners h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.enrolled-learners p {
+  margin: 4px 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.enrolled-learners-scroll {
+  overflow-x: auto;
+}
+
+.enrolled-learners table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.enrolled-learners th,
+.enrolled-learners td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.enrolled-learners td small {
+  display: block;
+  color: #64748b;
+}
