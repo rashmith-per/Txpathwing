@@ -2,7 +2,10 @@
 from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
-from ..models import ManagementProfile, StudentProfile, User
+from modules.learner.models import StudentProfile
+from modules.staff.models import ManagementProfile
+
+from ..models import User
 from ..interfaces.api.permissions import IsInstitution, IsInstructor, IsManagement, IsStudent
 
 PASSWORD = "Str0ng!Passw0rd"

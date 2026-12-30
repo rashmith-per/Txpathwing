@@ -1,8 +1,8 @@
 """Joins the use cases to their Django implementations."""
 
-from modules.courses_and_events import public as courses_and_events
+from modules.learner import public as learners
 
 from .application.applications import Applications
 from .infrastructure.persistence.repositories import DjangoApplications
 
-applications = Applications(DjangoApplications(), courses_and_events.known_details)
+applications = Applications(DjangoApplications(), learners.known_details)

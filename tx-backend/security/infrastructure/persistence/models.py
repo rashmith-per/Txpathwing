@@ -3,6 +3,8 @@ import uuid
 from django.contrib.auth.base_user import AbstractBaseUser
 from django.db import models
 
+from shared.infrastructure.models import Timestamped
+
 from .managers import UserManager
 
 
@@ -17,14 +19,6 @@ class Role(models.TextChoices):
     INSTITUTION = "institution", "Institution"
     INSTRUCTOR = "instructor", "Instructor"
     ADMIN = "admin", "Admin"
-
-
-class Timestamped(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        abstract = True
 
 
 class User(Timestamped, AbstractBaseUser):
@@ -52,55 +46,6 @@ class User(Timestamped, AbstractBaseUser):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         super().save(*args, **kwargs)
-
-
-def profile_key(name):
-    return models.OneToOneField(User, models.CASCADE, primary_key=True, related_name=name)
-
-
-class StudentProfile(Timestamped):
-    user = profile_key("student_profile")
-    full_name = models.CharField(max_length=150)
-    phone = models.CharField(max_length=15, blank=True, default="")
-    college = models.CharField(max_length=150, blank=True, default="")
-    graduation_year = models.PositiveSmallIntegerField(null=True, blank=True)
-
-    class Meta:
-        db_table = "student_profiles"
-
-
-class InstitutionProfile(Timestamped):
-    class Category(models.TextChoices):
-        INSTITUTION = "institution", "Institution"
-        ORGANIZATION = "organization", "Organization"
-        COMPANY = "company", "Company"
-
-    user = profile_key("institution_profile")
-    contact_name = models.CharField(max_length=150)
-    entity_name = models.CharField(max_length=150)
-    category = models.CharField(max_length=20, choices=Category.choices, default=Category.INSTITUTION)
-    logo_url = models.TextField(blank=True, default="")
-
-    class Meta:
-        db_table = "registered_organizations"
-
-
-class ManagementProfile(Timestamped):
-    user = profile_key("management_profile")
-    full_name = models.CharField(max_length=150)
-    phone = models.CharField(max_length=15, blank=True, default="")
-    department = models.CharField(max_length=100, blank=True, default="")
-    designation = models.CharField(max_length=100, blank=True, default="")
-    organization = models.CharField(max_length=150, blank=True, default="")
-    specialization = models.CharField(max_length=200, blank=True, default="")
-    city = models.CharField(max_length=100, blank=True, default="")
-    bio = models.TextField(blank=True, default="")
-    created_by = models.ForeignKey(
-        User, models.SET_NULL, null=True, blank=True, related_name="created_management_profiles"
-    )
-
-    class Meta:
-        db_table = "management_profiles"
 
 
 class RevokedSession(models.Model):

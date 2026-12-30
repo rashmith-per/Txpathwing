@@ -1,20 +1,13 @@
 """Creating and changing accounts."""
 
-from ..domain.rules import ensure_college_missing
-
 
 class AccountCommands:
     def __init__(self, accounts):
         self.accounts = accounts
 
-    def register(self, portal, role, profile_kind, email, password, profile_fields):
-        return self.accounts.create(portal, role, profile_kind, email, password, profile_fields)
-
-    def ensure_college_missing(self, user):
-        ensure_college_missing(getattr(user, "student_profile", None))
-
-    def fill_college(self, user, college):
-        self.accounts.save_college(user.student_profile, college)
+    def register(self, portal, role, email, password, add_profile):
+        """`add_profile(user)` saves the owning context's details; both are saved or neither."""
+        return self.accounts.create(portal, role, email, password, add_profile)
 
     def set_active(self, user, active):
         self.accounts.set_active(user, active)

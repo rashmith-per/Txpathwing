@@ -1,24 +1,16 @@
 from django.conf import settings
-from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from shared.domain.exceptions import Forbidden
 from shared.interfaces.errors import DomainErrorsMixin
 
-from ...container import account_commands, accounts, sessions
+from ...container import accounts, sessions
 from ...infrastructure.jwt_provider import create_refresh_token
 from .permissions import IsAdmin
-from .serializers import (
-    ActiveStateSerializer,
-    InstitutionRegisterSerializer,
-    InstructorCreateSerializer,
-    LoginSerializer,
-    NewPasswordSerializer,
-    MissingDetailsSerializer,
-    StudentRegisterSerializer,
-    session_payload,
-)
+from .profiles import PROFILES
+from .serializers import LoginSerializer, session_payload
 from .throttles import LoginLimit, SignUpLimit
 
 REFRESH_COOKIE = "tx_refresh_token"  # one per account: tx_refresh_token_<id>
@@ -64,14 +56,6 @@ class RegisterView(PublicView):
         return Response(session_payload(serializer.save()), status=status.HTTP_201_CREATED)
 
 
-class StudentRegisterView(RegisterView):
-    serializer_class = StudentRegisterSerializer
-
-
-class InstitutionRegisterView(RegisterView):
-    serializer_class = InstitutionRegisterSerializer
-
-
 class LoginView(PublicView):
     throttle_classes = [LoginLimit]
 
@@ -112,10 +96,10 @@ class MeView(DomainErrorsMixin, APIView):
 
     def patch(self, request):
         """Fills in a college that sign-up did not ask for at the time."""
-        account_commands.ensure_college_missing(request.user)
-        serializer = MissingDetailsSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        account_commands.fill_college(request.user, serializer.validated_data["college"])
+        profile = PROFILES[request.user.portal]
+        if not profile.complete:
+            raise Forbidden("Your college is already set.")  # only students have one to fill in
+        profile.complete(request.user, request.data)
         return Response(session_payload(request.user))
 
 
@@ -125,64 +109,7 @@ class ManagementUsersView(APIView):
     permission_classes = [IsAdmin]
 
     def get(self, request):
-        return Response([session_payload(user) for user in accounts.directory()])
-
-
-class OrganizationsView(APIView):
-    """Everyone who signed up through the Organization portal."""
-
-    permission_classes = [IsAdmin]
-
-    def get(self, request):
-        return Response([session_payload(user) for user in accounts.organizations()])
-
-
-class StudentStatusView(APIView):
-    """Deactivates or restores a student. A deactivated account is signed out and cannot sign in."""
-
-    permission_classes = [IsAdmin]
-
-    def patch(self, request, user_id):
-        serializer = ActiveStateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = get_object_or_404(accounts.students(), pk=user_id)
-        account_commands.set_active(user, serializer.validated_data["is_active"])
-        return Response(session_payload(user))
-
-
-class InstructorsView(APIView):
-    permission_classes = [IsAdmin]
-
-    def get(self, request):
-        return Response([session_payload(user) for user in accounts.instructors()])
-
-    def post(self, request):
-        serializer = InstructorCreateSerializer(data=request.data, context={"request": request})
-        serializer.is_valid(raise_exception=True)
-        return Response(session_payload(serializer.save()), status=status.HTTP_201_CREATED)
-
-
-class InstructorPasswordView(APIView):
-    permission_classes = [IsAdmin]
-
-    def post(self, request, user_id):
-        user = get_object_or_404(accounts.instructors(), pk=user_id)
-        serializer = NewPasswordSerializer(data=request.data, context={"user": user})
-        serializer.is_valid(raise_exception=True)
-        account_commands.set_password(user, serializer.validated_data["password"])
-        return Response({"detail": "Password updated."})
-
-
-class InstructorDetailView(APIView):
-    permission_classes = [IsAdmin]
-
-    def patch(self, request, user_id):
-        serializer = ActiveStateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = get_object_or_404(accounts.instructors(), pk=user_id)
-        account_commands.set_active(user, serializer.validated_data["is_active"])
-        return Response(session_payload(user))
-
-    def delete(self, request, user_id):
-        get_object_or_404(accounts.instructors(), pk=user_id).delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        users = accounts.users(portal__in=["management", "student"]).select_related(
+            PROFILES["management"].attribute, PROFILES["student"].attribute
+        )
+        return Response([session_payload(user) for user in users.order_by("-created_at")])

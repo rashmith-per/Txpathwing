@@ -1,58 +1,25 @@
-import re
-
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from shared.domain.contact import clean_name
-from shared.interfaces.fields import clean_phone
-
 from ...container import account_commands, accounts
 from ...domain.rules import DASHBOARDS, EMAIL_TAKEN
-from ...models import InstitutionProfile, ManagementProfile, Portal, Role, StudentProfile, User
+from ...models import Portal, User
+from .profiles import PROFILES
 
-LOGO_PATTERN = re.compile(r"(https?://|data:image/(png|jpe?g|svg\+xml|webp|gif);base64,)")
-MAX_LOGO_CHARS = 3_600_000  # a 2.5 MB image once base64 encoded
+
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "email", "portal", "role", "is_active", "created_at"]
 
 
-class StudentProfileSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = StudentProfile
-        fields = ["full_name", "phone", "college", "graduation_year"]
-
-
-class InstitutionProfileSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = InstitutionProfile
-        fields = ["contact_name", "entity_name", "category", "logo_url"]
-
-
-class ManagementProfileSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ManagementProfile
-        fields = [
-            "full_name", "phone", "department", "designation",
-            "organization", "specialization", "city", "bio", "created_by",
-        ]
-
-
-PROFILES = {
-    Portal.STUDENT: ("student_profile", StudentProfileSerializer),
-    Portal.INSTITUTION: ("institution_profile", InstitutionProfileSerializer),
-    Portal.MANAGEMENT: ("management_profile", ManagementProfileSerializer),
-}
-
-
 def session_payload(user):
-    attribute, serializer = PROFILES[user.portal]
-    profile = getattr(user, attribute, None)
+    registered = PROFILES[user.portal]
+    profile = getattr(user, registered.attribute, None)
     return {
         "user": UserSerializer(user).data,
-        "profile": serializer(profile).data if profile else None,
+        "profile": registered.serializer(profile).data if profile else None,
         "target_dashboard": DASHBOARDS[user.role],
     }
 
@@ -79,74 +46,15 @@ class AccountSerializer(serializers.Serializer):
             raise serializers.ValidationError({"password": error.messages}) from error
         return attrs
 
-    def profile_extras(self):
-        return {}
+    def create_profile(self, user, details):
+        raise NotImplementedError
 
     def create(self, validated_data):
         email = validated_data.pop("email")
         password = validated_data.pop("password")
         return account_commands.register(
-            self.portal, self.role, self.portal, email, password, {**validated_data, **self.profile_extras()}
+            self.portal, self.role, email, password, lambda user: self.create_profile(user, validated_data)
         )
-
-
-class StudentRegisterSerializer(AccountSerializer):
-    portal, role = Portal.STUDENT, Role.STUDENT
-
-    full_name = serializers.CharField(min_length=2, max_length=150)
-    phone = serializers.CharField(max_length=20)
-    college = serializers.CharField(min_length=2, max_length=150)
-    graduation_year = serializers.IntegerField(required=False, allow_null=True, min_value=1950, max_value=2100)
-
-    validate_phone = staticmethod(clean_phone)
-
-    def validate_college(self, value):
-        return clean_name(value)
-
-
-class MissingDetailsSerializer(serializers.Serializer):
-    """An older student account fills in what sign-up did not ask for at the time."""
-
-    college = serializers.CharField(min_length=2, max_length=150)
-
-    def validate_college(self, value):
-        return clean_name(value)
-
-
-class InstitutionRegisterSerializer(AccountSerializer):
-    portal, role = Portal.INSTITUTION, Role.INSTITUTION
-
-    contact_name = serializers.CharField(min_length=2, max_length=150)
-    entity_name = serializers.CharField(min_length=2, max_length=150)
-    # Only organizations can sign up for now; older accounts of other kinds still sign in.
-    category = serializers.ChoiceField(choices=[InstitutionProfile.Category.ORGANIZATION])
-    logo_url = serializers.CharField(required=False, allow_blank=True, default="", max_length=MAX_LOGO_CHARS)
-
-    def validate_entity_name(self, value):
-        return clean_name(value)
-
-    def validate_logo_url(self, value):
-        if value and not LOGO_PATTERN.match(value):
-            raise serializers.ValidationError("The logo must be an image or a web address.")
-        return value
-
-
-class InstructorCreateSerializer(AccountSerializer):
-    portal, role = Portal.MANAGEMENT, Role.INSTRUCTOR
-
-    full_name = serializers.CharField(min_length=2, max_length=150)
-    phone = serializers.CharField(required=False, allow_blank=True, default="", max_length=20)
-    department = serializers.CharField(required=False, allow_blank=True, default="", max_length=100)
-    designation = serializers.CharField(required=False, allow_blank=True, default="", max_length=100)
-    organization = serializers.CharField(required=False, allow_blank=True, default="", max_length=150)
-    specialization = serializers.CharField(required=False, allow_blank=True, default="", max_length=200)
-    city = serializers.CharField(required=False, allow_blank=True, default="", max_length=100)
-    bio = serializers.CharField(required=False, allow_blank=True, default="", max_length=2000)
-
-    validate_phone = staticmethod(clean_phone)
-
-    def profile_extras(self):
-        return {"created_by": self.context["request"].user}
 
 
 class NewPasswordSerializer(serializers.Serializer):

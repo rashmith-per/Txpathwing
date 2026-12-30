@@ -28,15 +28,19 @@ def ensure_database_exists(db):
 
 
 def rename_old_migration_history():
-    """The `catalog` app is now `courses_and_events`: keep its applied migrations under the new name,
-    or `migrate` would try to create the courses and events tables a second time."""
+    """Before there was a `courses_and_events` app it was called `catalog`: keep its applied migrations
+    under that name, or `migrate` would try to create the courses and events tables a second time.
+    Today's `catalog` (course prices) is a different app, so only a history with nothing under
+    `courses_and_events` is renamed."""
     import django
     from django.db import DatabaseError, connection
 
     django.setup()
     try:
         with connection.cursor() as cursor:
-            cursor.execute("UPDATE django_migrations SET app = 'courses_and_events' WHERE app = 'catalog'")
+            cursor.execute("SELECT COUNT(*) FROM django_migrations WHERE app = 'courses_and_events'")
+            if not cursor.fetchone()[0]:
+                cursor.execute("UPDATE django_migrations SET app = 'courses_and_events' WHERE app = 'catalog'")
     except DatabaseError:
         pass  # a new database has no history yet
 
