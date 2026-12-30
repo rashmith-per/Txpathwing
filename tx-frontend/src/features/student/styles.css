@@ -6,3 +6,18 @@
 @import "./styles/base/05-coming-up-events.css";
 @import "./styles/base/06-additional-student-dashboard-sub.css";
 @import "./styles/base/07-careers-sub-view.css";
+
+/* A message floating over the dashboard, so it never pushes the page aside. */
+.dashboard-toast-notification {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1100;
+  max-width: 360px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 14px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+}

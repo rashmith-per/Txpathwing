@@ -13,7 +13,8 @@ export const navConfig = [
       { name: "Organizations", icon: Building2 },
       { name: "Users", icon: Users },
       { name: "Enquiries", icon: Inbox },
-      { name: "Blogs & Stories", icon: PenLine }
+      { name: "Blogs & Stories", icon: PenLine },
+      { name: "Job Openings", icon: Briefcase }
     ]
   },
   {
@@ -72,6 +73,7 @@ export const pageDescriptions = {
   "Users": "Admin, instructor and student accounts, read live from the database.",
   "Enquiries": "Course, demo and contact requests sent from the website.",
   "Blogs & Stories": "Blogs and stories written by students and shown on the website.",
+  "Job Openings": "Post the jobs shown on the Careers page.",
   "Courses": "Add and manage the course catalogue and publication status.",
   "Internships": "Students who applied for an internship program.",
   "Events": "Manage hackathons, live coding workshops, bootcamps, and attendee rosters.",

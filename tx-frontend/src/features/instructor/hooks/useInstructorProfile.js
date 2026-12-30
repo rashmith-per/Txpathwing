@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useAuth } from "../../../shared/authContext.jsx";
 
 const initialsOf = (name) =>
@@ -13,8 +12,6 @@ const initialsOf = (name) =>
 
 export function useInstructorProfile() {
   const { user, profile: account } = useAuth();
-  // Edits made on the Settings screen; they are not saved to the server yet.
-  const [edits, setEdits] = useState({});
   const name = account?.full_name || user?.email.split("@")[0] || "";
   const profile = {
     name,
@@ -23,8 +20,7 @@ export function useInstructorProfile() {
     department: account?.department || "",
     organization: account?.organization || "",
     avatarInitials: initialsOf(name),
-    ...edits,
   };
 
-  return { profile, handleUpdateProfile: (fields) => setEdits((prev) => ({ ...prev, ...fields })) };
+  return { profile };
 }

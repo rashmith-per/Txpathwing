@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "modules.internship",
     "modules.lead",
     "modules.blog",
+    "modules.opening",
 ]
 AUTH_USER_MODEL = "accounts.User"
 

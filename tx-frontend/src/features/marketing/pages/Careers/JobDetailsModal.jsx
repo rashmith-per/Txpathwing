@@ -104,12 +104,13 @@ const JobDetailsModal = ({ isOpen, onClose, job, onApply }) => {
             </button>
             <button
               className="job-modal-apply-btn"
+              disabled={job.applied}
               onClick={() => {
                 onClose();
                 onApply(job);
               }}
             >
-              <span>Apply for this Role</span>
+              <span>{job.applied ? "Applied" : "Apply for this Role"}</span>
               <ArrowRight size={16} />
             </button>
           </footer>

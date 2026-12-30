@@ -45,3 +45,23 @@ def complete_profile(user, data):
     serializer = MissingDetailsSerializer(data=data)
     serializer.is_valid(raise_exception=True)
     profiles.fill_college(user, serializer.validated_data["college"])
+
+
+class OwnStudentProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.CharField(min_length=2, max_length=150)
+    phone = serializers.CharField(max_length=20, allow_blank=True)
+    college = serializers.CharField(min_length=2, max_length=150, allow_blank=True)
+    graduation_year = serializers.IntegerField(allow_null=True, min_value=1950, max_value=2100)
+
+    class Meta:
+        model = StudentProfile
+        fields = ["full_name", "phone", "college", "graduation_year"]
+
+    def validate_phone(self, value):
+        return clean_phone(value)
+
+    def validate_college(self, value):
+        college = clean_name(value)
+        if self.instance.college and college != self.instance.college:
+            raise serializers.ValidationError("Your college is already set.")
+        return college

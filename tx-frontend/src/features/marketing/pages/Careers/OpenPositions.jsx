@@ -2,23 +2,24 @@ import React, { useState, useMemo } from "react";
 import { Search, Filter, RotateCcw, Briefcase, MapPin, Check } from "lucide-react";
 import JobCard from "./JobCard";
 import JobDetailsModal from "./JobDetailsModal";
+import { DEPARTMENTS, EXPERIENCE_LEVELS } from "../../../../shared/openings/options.js";
+import "./Careers.css";
 import "./OpenPositions.css";
 
 const OpenPositions = ({
   jobs,
+  status,
   onApplyJob,
   selectedDepartment,
-  setSelectedDepartment,
-  onOpenResumeModal
+  setSelectedDepartment
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedExperience, setSelectedExperience] = useState("All");
   const [selectedLocation, setSelectedLocation] = useState("All");
   const [modalJob, setModalJob] = useState(null);
 
-  // Departments list derived or static
-  const departments = ["All", "Technology", "Training", "Sales & Marketing", "Student Success", "Design", "Operations"];
-  const experiences = ["All", "Fresher / Student", "1-3 Years", "2-4 Years", "2-5 Years"];
+  const departments = ["All", ...DEPARTMENTS];
+  const experiences = ["All", ...EXPERIENCE_LEVELS];
   const locations = ["All", "Hyderabad", "Remote", "Hybrid"];
 
   // Filtered jobs logic
@@ -200,9 +201,13 @@ const OpenPositions = ({
             <div className="no-jobs-icon-wrap">
               <Briefcase size={36} />
             </div>
-            <h3 className="no-jobs-title">No matching positions found</h3>
+            <h3 className="no-jobs-title">
+              {status || (jobs.length ? "No matching positions found" : "No open positions right now")}
+            </h3>
             <p className="no-jobs-text">
-              We couldn't find any openings matching your current search or filter criteria. Try adjusting your filters or send us an open resume.
+              {jobs.length
+                ? "We couldn't find any openings matching your current search or filter criteria. Try adjusting your filters."
+                : "New openings appear here as soon as they are posted."}
             </p>
             <div className="no-jobs-actions">
               <button
@@ -211,13 +216,6 @@ const OpenPositions = ({
                 onClick={handleResetFilters}
               >
                 Reset All Filters
-              </button>
-              <button
-                type="button"
-                className="btn-open-submit"
-                onClick={onOpenResumeModal}
-              >
-                Submit Open Resume
               </button>
             </div>
           </div>

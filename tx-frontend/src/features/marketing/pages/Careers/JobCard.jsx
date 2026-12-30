@@ -56,9 +56,10 @@ const JobCard = ({ job, onViewDetails, onApplyNow }) => {
           type="button"
           className="job-btn-apply"
           onClick={() => onApplyNow(job)}
+          disabled={job.applied}
           aria-label={`Apply now for ${job.title}`}
         >
-          <span>Apply</span>
+          <span>{job.applied ? "Applied" : "Apply"}</span>
           <ArrowRight size={14} />
         </button>
       </div>

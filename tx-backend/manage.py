@@ -46,7 +46,7 @@ def rename_old_migration_history():
 
 
 def auto_setup_database():
-    """Local development only: create the database and apply migrations."""
+    """Local development only: create the database, apply migrations and restore dropped tables."""
     import django
     from django.conf import settings
     from django.core.management import call_command
@@ -56,8 +56,17 @@ def auto_setup_database():
         return
 
     ensure_database_exists(settings.DATABASES["default"])
+    from config.missing_tables import create_missing_tables, history_was_dropped
+
+    if history_was_dropped():
+        # The tables are already there: complete them and record the migrations instead of re-running them.
+        create_missing_tables()
+        call_command("migrate", interactive=False, fake=True)
+
     rename_old_migration_history()
     call_command("migrate", interactive=False)
+    for table in create_missing_tables():
+        print(f"Recreated the missing table '{table}' (empty).")
 
 
 def main():

@@ -31,3 +31,19 @@ class InstructorCreateSerializer(security.AccountSerializer):
 
     def create_profile(self, user, details):
         ManagementProfile.objects.create(user=user, created_by=self.context["request"].user, **details)
+
+
+class OwnInstructorProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.CharField(min_length=2, max_length=150)
+    phone = serializers.CharField(max_length=20, allow_blank=True)
+
+    class Meta:
+        model = ManagementProfile
+        fields = [
+            "full_name", "phone", "department", "designation",
+            "organization", "specialization", "city", "bio",
+        ]
+        extra_kwargs = {"bio": {"max_length": 2000}}
+
+    def validate_phone(self, value):
+        return clean_phone(value)

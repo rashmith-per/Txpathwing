@@ -1,68 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
+import { useArticleReader } from "../Blog/components/useArticleReader";
 import "./StudentReviews.css";
 
-const reviews = [
-  {
-    id: 1,
-    name: "Sathyanarayana",
-    course: "Full Stack Development",
-    comment:
-      "The training was very practical and well-structured. I gained real-world skills and confidence to face interviews.",
-  },
-  {
-    id: 2,
-    name: "Ajay",
-    course: "MERN Stack Development",
-    comment:
-      "The projects helped me understand concepts deeply and build a strong portfolio. The learning experience was excellent.",
-  },
-  {
-    id: 3,
-    name: "Sowmya",
-    course: "DevOps & Cloud",
-    comment:
-      "The mentors were very supportive and the hands-on learning helped me understand real-world DevOps concepts.",
-  },
-  {
-    id: 5,
-    name: "Venkatesh",
-    course: "Data Science",
-    comment:
-      "The content was easy to follow and very practical. I gained confidence working with real datasets and projects.",
-  },
-  {
-    id: 4,
-    name: "Likesh",
-    course: "Python Development",
-    comment:
-      "The real-world projects and interview preparation sessions helped me build confidence and improve my technical skills.",
-  },
-  
-  {
-    id: 6,
-    name: "Vamshi",
-    course: "Java Full Stack",
-    comment:
-      "The practical assignments made learning much easier. I enjoyed working on real-world application projects.",
-  },
-  {
-    id: 7,
-    name: "Shashi",
-    course: "React Development",
-    comment:
-      "The project-based approach helped me understand React concepts clearly and gave me confidence to build applications.",
-  },
-  {
-    id: 8,
-    name: "Likhil",
-    course: "AWS & DevOps",
-    comment:
-      "A structured learning experience with useful projects, clear explanations and excellent career guidance.",
-  },
-];
-
+/** The stories students have written, read from the database. Hidden until there is one. */
 function StudentReviews() {
+  const { posts } = useLivePosts();
+  const stories = (posts ?? []).filter((post) => post.type === "Story");
+  const { open, reader } = useArticleReader(stories);
   const sliderRef = useRef(null);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -119,7 +65,13 @@ function StudentReviews() {
 
       window.removeEventListener("resize", updateButtons);
     };
-  }, []);
+  }, [stories.length]); // the slider appears, and grows, as stories arrive
+
+  if (!stories.length) return null;
+
+  const openWithKeyboard = (story) => (event) => {
+    if (event.key === "Enter") open(story);
+  };
 
   return (
     <section className="student-reviews-section">
@@ -137,17 +89,24 @@ function StudentReviews() {
       <div className="student-reviews-box">
         <div className="reviews-window" ref={sliderRef}>
           <div className="reviews-track">
-            {reviews.map((review) => (
-              <article className="student-review-card" key={review.id}>
+            {stories.map((story) => (
+              <article
+                className="student-review-card"
+                key={story.id}
+                tabIndex={0}
+                onClick={() => open(story)}
+                onKeyDown={openWithKeyboard(story)}
+                style={{ cursor: "pointer" }}
+              >
                 <Quote className="review-quote-icon" size={28} />
 
                 <div className="review-student-info">
-                  <h3>{review.name}</h3>
+                  <h3>{story.author}</h3>
 
-                  <span>{review.course}</span>
+                  <span>{story.title}</span>
                 </div>
 
-                <p className="review-comment">{review.comment}</p>
+                <p className="review-comment">{story.description}</p>
 
                 <Quote className="review-bottom-quote" size={30} />
               </article>
@@ -183,6 +142,7 @@ function StudentReviews() {
           </div>
         </div>
       </div>
+      {reader}
     </section>
   );
 }

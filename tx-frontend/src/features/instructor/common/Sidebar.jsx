@@ -2,6 +2,7 @@ import txIcon from "../../../../assets/logos/tx-icon.jpg";
 import { ChevronLeft, ChevronRight, LogOut, X } from "lucide-react";
 import { IconButton } from "./ActionButton.jsx";
 import { CountBadge } from "./CountBadge.jsx";
+import { useMyPhoto } from "../../../shared/profile/profileApi.js";
 
 function isNumericBadge(value) {
   if (typeof value === "number") return Number.isFinite(value);
@@ -20,6 +21,8 @@ export function Sidebar({
   instructorProfile,
   onLogout
 }) {
+  const photo = useMyPhoto("instructor");
+
   return (
     <>
       {/* Mobile Drawer Backdrop */}
@@ -121,7 +124,11 @@ export function Sidebar({
             className="avatar inst-avatar"
             title={`${instructorProfile.name} · ${instructorProfile.title}`}
           >
-            {instructorProfile.avatarInitials}
+            {photo ? (
+              <img src={photo} alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover" }} />
+            ) : (
+              instructorProfile.avatarInitials
+            )}
           </div>
 
           {!sidebarCollapsed && (

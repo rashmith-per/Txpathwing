@@ -5,8 +5,9 @@ from rest_framework.views import APIView
 
 from security import public as security
 from shared.interfaces.errors import DomainErrorsMixin
+from shared.interfaces.own_profile import OwnPhotoView, OwnProfileView
 
-from .serializers import InstructorCreateSerializer
+from .serializers import InstructorCreateSerializer, OwnInstructorProfileSerializer
 
 
 def instructor_accounts():
@@ -50,3 +51,13 @@ class InstructorDetailView(APIView):
     def delete(self, request, user_id):
         get_object_or_404(instructor_accounts(), pk=user_id).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class MyProfile(OwnProfileView):
+    permission_classes = [security.allow_roles("instructor")]
+    attribute, serializer_class = "management_profile", OwnInstructorProfileSerializer
+
+
+class MyPhoto(OwnPhotoView):
+    permission_classes = [security.allow_roles("instructor")]
+    attribute, serializer_class = "management_profile", OwnInstructorProfileSerializer

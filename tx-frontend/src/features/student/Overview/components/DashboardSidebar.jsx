@@ -17,7 +17,10 @@ import {
   Calendar,
   ShoppingCart,
   PenLine,
+  Building2,
+  UserRound,
 } from "lucide-react";
+import { useMyPhoto } from "../../../../shared/profile/profileApi.js";
 
 export default function DashboardSidebar({
   userProfile,
@@ -29,6 +32,7 @@ export default function DashboardSidebar({
   onLogout,
 }) {
   const cartCount = useCart().length;
+  const photo = useMyPhoto("student");
   const navigationGroups = [
     {
       section: "LEARN",
@@ -53,9 +57,14 @@ export default function DashboardSidebar({
     {
       section: "NEXT",
       items: [
+        { name: "Openings", icon: Building2 },
         { name: "Careers", icon: Briefcase },
         { name: "Leaderboard", icon: Trophy },
       ],
+    },
+    {
+      section: "ACCOUNT",
+      items: [{ name: "Profile", icon: UserRound }],
     },
   ];
 
@@ -122,9 +131,13 @@ export default function DashboardSidebar({
       {/* Profile & Logout Footer */}
       <div className="sidebar-profile">
         <div className="profile-info-group">
-          <div className="profile-avatar">
-            {(userProfile?.name || "Student").charAt(0).toUpperCase()}
-          </div>
+          <button type="button" className="profile-avatar" onClick={() => onTabClick("Profile")} aria-label="Open my profile" style={{ border: 0, padding: 0, overflow: "hidden", cursor: "pointer" }}>
+            {photo ? (
+              <img src={photo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              (userProfile?.name || "Student").charAt(0).toUpperCase()
+            )}
+          </button>
           <div className="profile-details">
             <h4 className="profile-name">{userProfile?.name || "Student"}</h4>
             <span className="profile-role">Learner</span>

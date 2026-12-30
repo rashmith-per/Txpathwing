@@ -188,3 +188,13 @@
 .job-btn-apply:hover svg {
   transform: translateX(3px);
 }
+
+.job-btn-apply:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: default;
+}
+
+.job-btn-apply:disabled svg {
+  display: none;
+}

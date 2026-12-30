@@ -5,7 +5,7 @@ import { MyCourses } from "../MyCourses/MyCourses";
 import { Batches } from "../Batches/Batches";
 import { AssessmentEvaluationModule } from "../Evaluation/AssessmentEvaluationModule";
 import { LiveSessions } from "../LiveSessions/LiveSessions";
-import { Settings } from "../Settings/Settings";
+import { InstructorProfile } from "../Profile/InstructorProfile";
 import { EmptyModule } from "../common/EmptyModule";
 
 const EMPTY_PAGES = {
@@ -59,9 +59,7 @@ export function InstructorContentDispatcher(props) {
         <EmptyModule icon={EMPTY_PAGES[page][0]} title={page} message={EMPTY_PAGES[page][1]} />
       )}
 
-      {page === "Settings" && (
-        <Settings instructorProfile={profile} onUpdateProfile={props.handleUpdateProfile} />
-      )}
+      {page === "Profile" && <InstructorProfile />}
     </main>
   );
 }

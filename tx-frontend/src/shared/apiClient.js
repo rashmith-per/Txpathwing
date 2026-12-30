@@ -39,8 +39,10 @@ function toApiError(status, data) {
 }
 
 async function send(path, { method = "GET", body } = {}) {
+  // A file upload goes as FormData: the browser then writes the Content-Type itself.
+  const isFile = body instanceof FormData;
   const headers = {
-    ...(body && { "Content-Type": "application/json" }),
+    ...(body && !isFile && { "Content-Type": "application/json" }),
     ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
   };
   try {
@@ -48,7 +50,7 @@ async function send(path, { method = "GET", body } = {}) {
       method,
       headers,
       credentials: "include",
-      body: body && JSON.stringify(body),
+      body: isFile ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new ApiError(UNREACHABLE, 0);

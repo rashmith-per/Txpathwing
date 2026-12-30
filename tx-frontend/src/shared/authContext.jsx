@@ -78,7 +78,13 @@ export function AuthProvider({ children }) {
     [reset],
   );
 
-  const value = useMemo(() => ({ ...session, login, logout }), [session, login, logout]);
+  // Re-reads the account after the person edits their own details, so the name shown stays right.
+  const refreshProfile = useCallback(() => apiRequest("/auth/me/").then(apply), [apply]);
+
+  const value = useMemo(
+    () => ({ ...session, login, logout, refreshProfile }),
+    [session, login, logout, refreshProfile],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

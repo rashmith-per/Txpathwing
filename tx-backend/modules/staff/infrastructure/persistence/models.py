@@ -16,6 +16,8 @@ class ManagementProfile(Timestamped):
     specialization = models.CharField(max_length=200, blank=True, default="")
     city = models.CharField(max_length=100, blank=True, default="")
     bio = models.TextField(blank=True, default="")
+    photo = models.BinaryField(null=True, blank=True)
+    photo_type = models.CharField(max_length=20, blank=True, default="")
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, models.SET_NULL, null=True, blank=True, related_name="created_management_profiles"
     )

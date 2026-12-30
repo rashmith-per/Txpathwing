@@ -8,8 +8,8 @@ import {
   Layers,
   LayoutDashboard,
   Radio,
-  Settings as SettingsIcon,
   Star,
+  UserRound,
   Users
 } from "lucide-react";
 import "./styles.css";
@@ -29,7 +29,7 @@ export function InstructorDashboard() {
   const [mobileNav, setMobileNav] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  const { profile, handleUpdateProfile } = useInstructorProfile();
+  const { profile } = useInstructorProfile();
 
   const batchesState = useInstructorBatches();
   const { batches, batchAssessments } = batchesState;
@@ -65,7 +65,7 @@ export function InstructorDashboard() {
         { name: "Q&A Forum", icon: HelpCircle },
         { name: "Reviews", icon: Star },
         { name: "Analytics", icon: Activity },
-        { name: "Settings", icon: SettingsIcon }
+        { name: "Profile", icon: UserRound }
       ]
     }
   ];
@@ -137,7 +137,6 @@ export function InstructorDashboard() {
           assessmentSubView={assessmentSubView}
           setAssessmentSubView={setAssessmentSubView}
           handleNavigate={handleNavigate}
-          handleUpdateProfile={handleUpdateProfile}
         />
       </div>
     </div>

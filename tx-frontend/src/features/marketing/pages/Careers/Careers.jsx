@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Login from "../../../auth/components/Login/Login";
 import SEO from "../SEO/SEO";
 import CareerHero from "./CareerHero";
 import WhyTXPathwing from "./WhyTXPathwing";
@@ -11,31 +12,18 @@ import BenefitsPerks from "./BenefitsPerks";
 import HiringProcess from "./HiringProcess";
 import InternshipSection from "./InternshipSection";
 import CareerCTA from "./CareerCTA";
-import ResumeModal from "./ResumeModal";
-import { initialJobs } from "./Career";
+import { useLiveOpenings } from "../../../../shared/openings/openingsApi.js";
 import "./Careers.css";
 
 const Careers = () => {
-  // Backend-ready jobs state (initially populated from careerData.js)
-  // Later: useEffect(() => { fetch('/api/careers/jobs/').then(...) }, []);
-  const [jobs] = useState(initialJobs);
+  const { jobs, error } = useLiveOpenings();
 
   // Department filter state used by OpenPositions
   const [selectedDepartment, setSelectedDepartment] = useState("All");
 
-  // Application / Resume Modal states
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-  const [selectedJobForModal, setSelectedJobForModal] = useState(null);
-
-  const handleApplyJob = (job) => {
-    setSelectedJobForModal(job);
-    setIsResumeModalOpen(true);
-  };
-
-  const handleOpenGeneralResume = () => {
-    setSelectedJobForModal(null);
-    setIsResumeModalOpen(true);
-  };
+  // Applying is done in the student portal, so visitors are asked to sign in first.
+  const [isSigningIn, setIsSigningIn] = useState(false);
+  const handleApplyJob = () => setIsSigningIn(true);
 
   const handleFilterInternships = () => {
     setSelectedDepartment("All");
@@ -70,11 +58,11 @@ const Careers = () => {
 
       {/* 7. OPEN POSITIONS */}
       <OpenPositions
-        jobs={jobs}
+        jobs={jobs ?? []}
+        status={jobs === null ? error || "Loading openings..." : ""}
         selectedDepartment={selectedDepartment}
         setSelectedDepartment={setSelectedDepartment}
         onApplyJob={handleApplyJob}
-        onOpenResumeModal={handleOpenGeneralResume}
       />
 
       {/* 8. CAREER GROWTH */}
@@ -104,12 +92,9 @@ const Careers = () => {
       {/* 15 & 16. RESUME SUBMISSION & FINAL CTA */}
       
 
-      {/* Shared Application / Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-        selectedJob={selectedJobForModal}
-      />
+      {isSigningIn && (
+        <Login initialView="login" selectedRole="student" redirectTo="/student/openings" onClose={() => setIsSigningIn(false)} />
+      )}
     </main>
   );
 };
