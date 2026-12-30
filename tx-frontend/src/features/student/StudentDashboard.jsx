@@ -16,6 +16,7 @@ import LeaderboardTab from "./Overview/components/LeaderboardTab";
 import MyCourses from "./MyCourses/MyCourses";
 import ExploreCourses from "./ExploreCourses/ExploreCourses";
 import StudentEvents from "./Events/StudentEvents";
+import StudentBlogs from "./Blogs/StudentBlogs";
 import Assessments from "./Assessments/Assessments";
 import Certificates from "./Certificates/Certificates";
 import CartView from "../../shared/cart/CartView.jsx";
@@ -40,6 +41,7 @@ export default function StudentDashboard() {
     if (path.includes("explore")) return "Explore courses";
     if (path.includes("cart")) return "Cart";
     if (path.includes("events")) return "Events";
+    if (path.includes("blogs")) return "Blogs";
     if (path.includes("courses")) return "My courses";
     if (path.includes("coding")) return "Coding lab";
     if (path.includes("chat-instructor") || path.includes("instructor") || path.includes("ai-assistant")) return "Chat Instructor";
@@ -121,6 +123,8 @@ export default function StudentDashboard() {
               )}
 
               {activeTab === "Events" && <StudentEvents />}
+
+              {activeTab === "Blogs" && <StudentBlogs />}
 
               {activeTab === "My courses" && (
                 <MyCourses onOpenCourseDetails={openCourse} />

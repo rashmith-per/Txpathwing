@@ -8,6 +8,7 @@ import { Courses } from "../Courses/Courses";
 import { Approvals } from "../Approvals/Approvals";
 import { Events } from "../Events/Events";
 import { Enquiries } from "../Enquiries/Enquiries";
+import { Blogs } from "../Blogs/Blogs";
 import { InternshipApplications } from "../InternshipApplications/InternshipApplications";
 import { EventRegistrations } from "../EventRegistrations/EventRegistrations";
 import { Certificates } from "../Certificates/Certificates";
@@ -56,6 +57,7 @@ export function AdminPageRouter(props) {
     Events: () => <Events events={events} setEvents={props.setEvents} setNotice={setNotice} />,
     Internships: () => <InternshipApplications setNotice={setNotice} />,
     Enquiries: () => <Enquiries setNotice={setNotice} />,
+    "Blogs & Stories": () => <Blogs setNotice={setNotice} />,
     "Event Registrations": () => <EventRegistrations setNotice={setNotice} />,
     Certificates: () => (
       <Certificates

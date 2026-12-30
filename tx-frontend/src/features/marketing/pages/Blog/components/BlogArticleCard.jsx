@@ -34,7 +34,7 @@ export function BlogArticleCard({
       <div className="blog-card-body">
         <div>
           <div className="blog-card-meta-header">
-            <span className="blog-card-category-badge">{post.category}</span>
+            <span className="blog-card-category-badge">{post.badge}</span>
             <span className="blog-card-readtime">
               <Clock size={12} />
               {post.readTime}

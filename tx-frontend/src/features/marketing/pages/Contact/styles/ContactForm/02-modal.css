@@ -298,3 +298,40 @@
     display: none;
   }
 }
+
+
+/* =================================
+   After sending
+================================= */
+
+.contact-sent {
+  padding: 36px 12px;
+  text-align: center;
+}
+
+.contact-sent h4 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #182433;
+}
+
+.contact-sent p {
+  margin: 0 0 20px;
+  color: #526273;
+}
+
+.contact-sent button {
+  padding: 10px 28px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d5f9e;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-form-error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #c62828;
+}

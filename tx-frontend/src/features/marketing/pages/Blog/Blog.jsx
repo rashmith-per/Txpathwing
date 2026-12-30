@@ -9,9 +9,9 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import SEO from "../SEO/SEO";
-import { categories, allBlogPosts } from "../SEO/BlogData";
-import { BlogArticleCard } from "./components/BlogArticleCard";
-import { BlogArticleDetailModal } from "./components/BlogArticleDetailModal";
+import { categories } from "../SEO/BlogData";
+import { BlogArticles } from "./components/BlogArticles";
+import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
 import BlogOverview from "./BlogOverview";
 import BlogStories from "./BlogStories";
 import BlogWriteForUs from "./BlogWriteForUs";
@@ -21,13 +21,12 @@ import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedArticle, setSelectedArticle] = useState(null);
-  const [bookmarkedIds, setBookmarkedIds] = useState([]);
-  const [copiedId, setCopiedId] = useState(null);
   const [showAllArticles, setShowAllArticles] = useState(false);
 
+  const { posts, error } = useLivePosts();
+
   const filteredPosts = useMemo(() => {
-    return allBlogPosts.filter((post) => {
+    return (posts ?? []).filter((post) => {
       const matchesCategory =
         activeCategory === "All" ||
         post.category.toLowerCase().includes(activeCategory.toLowerCase());
@@ -40,21 +39,7 @@ const Blog = () => {
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
-
-  const toggleBookmark = (id, e) => {
-    e?.stopPropagation();
-    setBookmarkedIds((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    );
-  };
-
-  const handleShare = (post, e) => {
-    e?.stopPropagation();
-    navigator.clipboard?.writeText(window.location.href);
-    setCopiedId(post.id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
+  }, [posts, activeCategory, searchQuery]);
 
   return (
     <div className="blog-page-container">
@@ -127,43 +112,30 @@ const Blog = () => {
             </button>
           </div>
 
-          <div className="blog-articles-grid">
-            <AnimatePresence mode="popLayout">
-              {(showAllArticles ? filteredPosts : filteredPosts.slice(0, 4)).map(
-                (post, index) => (
-                  <BlogArticleCard
-                    key={post.id}
-                    post={post}
-                    index={index}
-                    onSelect={setSelectedArticle}
-                    bookmarked={bookmarkedIds.includes(post.id)}
-                    onToggleBookmark={toggleBookmark}
-                    isCopied={copiedId === post.id}
-                    onShare={handleShare}
-                  />
-                )
-              )}
-            </AnimatePresence>
-          </div>
+          <BlogArticles posts={showAllArticles ? filteredPosts : filteredPosts.slice(0, 4)} />
 
           {filteredPosts.length === 0 && (
             <div className="blog-empty-state">
               <div className="blog-empty-state-icon">
                 <BookOpen size={24} />
               </div>
-              <h3 className="blog-empty-state-title">No articles found</h3>
+              <h3 className="blog-empty-state-title">
+                {posts === null ? (error ? "Could not load articles" : "Loading articles...") : "No articles found"}
+              </h3>
               <p className="blog-empty-state-desc">
-                Try searching with different keywords or reset your filters.
+                {posts?.length ? "Try searching with different keywords or reset your filters." : error || "Articles written by students appear here."}
               </p>
-              <button
-                onClick={() => {
-                  setActiveCategory("All");
-                  setSearchQuery("");
-                }}
-                className="blog-empty-state-btn"
-              >
-                Reset Filters
-              </button>
+              {posts?.length > 0 && (
+                <button
+                  onClick={() => {
+                    setActiveCategory("All");
+                    setSearchQuery("");
+                  }}
+                  className="blog-empty-state-btn"
+                >
+                  Reset Filters
+                </button>
+              )}
             </div>
           )}
 
@@ -194,15 +166,6 @@ const Blog = () => {
           </div>
         </div>
       </section>
-
-      <BlogArticleDetailModal
-        selectedArticle={selectedArticle}
-        onClose={() => setSelectedArticle(null)}
-        bookmarkedIds={bookmarkedIds}
-        onToggleBookmark={toggleBookmark}
-        copiedId={copiedId}
-        onShare={handleShare}
-      />
     </div>
   );
 };

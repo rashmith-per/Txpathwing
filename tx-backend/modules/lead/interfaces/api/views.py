@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from security.public import IsAdmin
 
 from ...models import Enquiry
-from .serializers import EnquirySerializer
+from .serializers import ContactEnquirySerializer, EnquirySerializer
 from .throttles import EnquiryLimit
 
 
@@ -19,6 +19,15 @@ class SendEnquiry(APIView):
         enquiry = EnquirySerializer(data=request.data)
         enquiry.is_valid(raise_exception=True)
         enquiry.save()
+        return Response({"detail": "Received."}, status=201)
+
+
+class SendContactEnquiry(SendEnquiry):
+    def post(self, request):
+        enquiry = ContactEnquirySerializer(data=request.data)
+        enquiry.is_valid(raise_exception=True)
+        # These forms have no consent box, so none is recorded.
+        Enquiry.objects.create(consent=False, source="contact page", **enquiry.validated_data)
         return Response({"detail": "Received."}, status=201)
 
 

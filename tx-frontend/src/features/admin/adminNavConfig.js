@@ -1,6 +1,6 @@
 import {
   Activity, Award, Bell, BookOpen, Briefcase, Building2,
-  Calendar, CheckCircle2, ClipboardList, GraduationCap, Inbox, Layers, LayoutDashboard,
+  Calendar, CheckCircle2, ClipboardList, GraduationCap, Inbox, PenLine, Layers, LayoutDashboard,
   LockKeyhole, ShieldCheck, Tag, Trophy, UserRound, Users, Wallet
 } from "lucide-react";
 
@@ -12,7 +12,8 @@ export const navConfig = [
       { name: "Instructors", icon: GraduationCap },
       { name: "Organizations", icon: Building2 },
       { name: "Users", icon: Users },
-      { name: "Enquiries", icon: Inbox }
+      { name: "Enquiries", icon: Inbox },
+      { name: "Blogs & Stories", icon: PenLine }
     ]
   },
   {
@@ -69,7 +70,8 @@ export const pageDescriptions = {
   "Instructor": "Oversee platform faculty, mentors, teaching credentials, and instructor allocations.",
   "Organizations": "Colleges and organizations registered through the Organization portal.",
   "Users": "Admin, instructor and student accounts, read live from the database.",
-  "Enquiries": "Course and demo requests sent from the website.",
+  "Enquiries": "Course, demo and contact requests sent from the website.",
+  "Blogs & Stories": "Blogs and stories written by students and shown on the website.",
   "Courses": "Add and manage the course catalogue and publication status.",
   "Internships": "Students who applied for an internship program.",
   "Events": "Manage hackathons, live coding workshops, bootcamps, and attendee rosters.",

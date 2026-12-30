@@ -8,6 +8,7 @@ import WhoWeAre from "../../components/WhoWeAre/WhoWeAre";
 import StudentReviews from "../StudentReviews/StudentReviews";
 import Programtraning from "../../components/ProgramTraning/programtraning";
 import InternshipSection from "../../components/Internship/Internship";
+import BlogStories from "../Blog/BlogStories";
  
 const Home = () => {
   return (
@@ -33,6 +34,8 @@ const Home = () => {
       <CTA />
  
  
+      <BlogStories />
+
       <StudentReviews/>
  
       {/* FAQ Section */}

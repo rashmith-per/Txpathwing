@@ -46,7 +46,7 @@ export function BlogArticleDetailModal({
               </button>
               <div className="blog-modal-header-badges">
                 <span className="blog-modal-category-badge">
-                  {selectedArticle.category}
+                  {selectedArticle.badge}
                 </span>
                 <span className="blog-modal-readtime-badge">
                   <Clock size={12} /> {selectedArticle.readTime}

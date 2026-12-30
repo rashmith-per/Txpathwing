@@ -1,74 +1,33 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
+import { useArticleReader } from "./components/useArticleReader";
 import "./BlogStories.css";
 
-const stories = [
-  {
-    id: 1,
-    name: "Nagaraju K.",
-    role: "Full Stack Developer",
-    initials: "NK",
-    quote:
-      "TX-Path-Wing helped me gain practical skills and confidence. The training and guidance were exactly what I needed.",
-  },
-  {
-    id: 2,
-    name: "Vishnu B.",
-    role: "Software Developer",
-    initials: "VB",
-    quote:
-      "The internship program gave me real industry exposure and helped me get placed in a great company.",
-  },
-  {
-    id: 3,
-    name: "Abhilash Reddy",
-    role: "Cloud Solutions Engineer",
-    initials: "AR",
-    quote:
-      "Hands-on practice in cloud virtual labs and mentor reviews gave me the exact skills tech recruiters were evaluating.",
-  },
-  {
-    id: 4,
-    name: "Vasavi",
-    role: "B.Tech Student",
-    initials: "VS",
-    quote:
-      "The mentors are very supportive and the learning experience is amazing. I highly recommend TX-Path-Wing to every student.",
-  },
-  {
-    id: 5,
-    name: "Hima Teja",
-    role: "Data Science Trainee",
-    initials: "HT",
-    quote:
-      "Working on live projects alongside industry mentors helped me bridge the gap between college theory and real tech jobs.",
-  },
-  {
-    id: 6,
-    name: "Srinu",
-    role: "Associate Software Engineer",
-    initials: "SR",
-    quote:
-      "Structured learning pathways and prompt code reviews made all the difference in cracking my tech placement.",
-  },
-];
+/** How many of the newest posts the slider goes through, and how many it shows at once. */
+const LATEST = 12;
+const SHOWN = 3;
 
+const initials = (name) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join("");
+
+/** Students' blogs and stories, read from the database. Hidden until there is one. */
 const BlogStories = () => {
   const [startIndex, setStartIndex] = useState(0);
+  const { posts } = useLivePosts();
+  const stories = (posts ?? []).slice(0, LATEST);
+  const { open, reader } = useArticleReader(stories);
 
-  const handlePrevious = () => {
-    setStartIndex((current) =>
-      current === 0 ? stories.length - 3 : current - 1
-    );
+  if (!stories.length) return null;
+
+  const lastStart = Math.max(0, stories.length - SHOWN);
+  const first = Math.min(startIndex, lastStart); // a post may have been removed since
+  const handlePrevious = () => setStartIndex(first === 0 ? lastStart : first - 1);
+  const handleNext = () => setStartIndex(first >= lastStart ? 0 : first + 1);
+  const visibleStories = stories.slice(first, first + SHOWN);
+  const openWithKeyboard = (story) => (event) => {
+    if (event.key === "Enter") open(story);
   };
-
-  const handleNext = () => {
-    setStartIndex((current) =>
-      current >= stories.length - 3 ? 0 : current + 1
-    );
-  };
-
-  const visibleStories = stories.slice(startIndex, startIndex + 3);
 
   return (
     <section className="stories-section">
@@ -88,8 +47,7 @@ const BlogStories = () => {
             </h2>
 
             <p>
-              Real experiences from students, educators, and technology
-              professionals growing with TX-Path-Wing.
+              Blogs and stories written by our students.
             </p>
           </div>
 
@@ -118,7 +76,14 @@ const BlogStories = () => {
         {/* Story cards */}
         <div className="stories-list">
           {visibleStories.map((story) => (
-            <article key={story.id} className="story-card">
+            <article
+              key={story.id}
+              className="story-card"
+              tabIndex={0}
+              onClick={() => open(story)}
+              onKeyDown={openWithKeyboard(story)}
+              style={{ cursor: "pointer" }}
+            >
 
               <div className="story-top">
                 <div className="quote-mark">
@@ -126,18 +91,18 @@ const BlogStories = () => {
                 </div>
 
                 <div className="story-avatar">
-                  {story.initials}
+                  {initials(story.author)}
                 </div>
               </div>
 
               <p className="story-message">
-                “{story.quote}”
+                “{story.description}”
               </p>
 
               <div className="story-footer">
                 <div className="story-person">
-                  <h3>{story.name}</h3>
-                  <span>{story.role}</span>
+                  <h3>{story.author}</h3>
+                  <span>{story.type} · {story.title}</span>
                 </div>
 
                 <div className="story-line" />
@@ -149,17 +114,18 @@ const BlogStories = () => {
 
         {/* Slider indicator */}
         <div className="stories-indicator">
-          {stories.slice(0, stories.length - 2).map((_, index) => (
+          {stories.slice(0, lastStart + 1).map((_, index) => (
             <span
               key={index}
               className={`indicator-dot ${
-                index === startIndex ? "active" : ""
+                index === first ? "active" : ""
               }`}
             />
           ))}
         </div>
 
       </div>
+      {reader}
     </section>
   );
 };

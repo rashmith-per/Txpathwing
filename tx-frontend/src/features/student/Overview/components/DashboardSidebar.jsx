@@ -16,6 +16,7 @@ import {
   Compass,
   Calendar,
   ShoppingCart,
+  PenLine,
 } from "lucide-react";
 
 export default function DashboardSidebar({
@@ -37,6 +38,7 @@ export default function DashboardSidebar({
         { name: "Explore courses", icon: Compass },
         { name: "Cart", icon: ShoppingCart, count: cartCount },
         { name: "Events", icon: Calendar },
+        { name: "Blogs", label: "Blogs & Stories", icon: PenLine },
         { name: "Chat Instructor", icon: MessageSquare },
         { name: "Coding lab", icon: Code2 },
       ],
@@ -104,7 +106,7 @@ export default function DashboardSidebar({
                   >
                     <div className="nav-item-left">
                       <IconComponent className="nav-item-icon" size={18} />
-                      <span className="nav-item-label">{item.name}</span>
+                      <span className="nav-item-label">{item.label ?? item.name}</span>
                     </div>
                     {item.count !== undefined && item.count > 0 && (
                       <span className="sidebar-count">{item.count}</span>

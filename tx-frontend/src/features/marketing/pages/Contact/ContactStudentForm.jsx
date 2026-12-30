@@ -1,20 +1,13 @@
 import React from "react";
 import "./ContactStudentForm.css";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
+import { useContactEnquiry } from "./contactEnquiry.js";
 
 const StudentForm = ({ onSuccess }) => {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    // Add your API submission here
-
-    if (onSuccess) {
-      onSuccess();
-    }
-  };
+  const { submit, sending, error } = useContactEnquiry("student", onSuccess);
 
   return (
-    <form className="student-form" onSubmit={handleSubmit}>
+    <form className="student-form" onSubmit={submit}>
 
       <div className="student-form-grid">
 
@@ -22,7 +15,8 @@ const StudentForm = ({ onSuccess }) => {
           <label>Full Name</label>
           <input
             type="text"
-            placeholder="Enter your full name"
+            name="full_name"
+              placeholder="Enter your full name"
             required {...FIELD_RULES.personName}
           />
         </div>
@@ -31,7 +25,8 @@ const StudentForm = ({ onSuccess }) => {
           <label>Email Address</label>
           <input
             type="email"
-            placeholder="Enter your email"
+            name="email"
+              placeholder="Enter your email"
             required {...FIELD_RULES.email}
           />
         </div>
@@ -40,7 +35,8 @@ const StudentForm = ({ onSuccess }) => {
           <label>Phone Number</label>
           <input
             type="tel"
-            placeholder="Enter your phone number"
+            name="mobile_number"
+              placeholder="Enter your phone number"
             required {...FIELD_RULES.phone}
           />
         </div>
@@ -48,7 +44,7 @@ const StudentForm = ({ onSuccess }) => {
         <div className="student-field">
           <label>Course</label>
 
-          <select defaultValue="" required>
+          <select name="interested_course" defaultValue="" required>
             <option value="" disabled>
               Select your course
             </option>
@@ -78,6 +74,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Instution Name</label>
             <input
               type="text"
+              name="college_name"
               placeholder="Instution Name" {...FIELD_RULES.orgName}
             />
           </div>
@@ -86,6 +83,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Streem</label>
             <input
               type="text"
+              name="stream"
               placeholder="Enter Your Streem" {...FIELD_RULES.orgName}
             />
           </div>
@@ -94,6 +92,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>Pass Out Year</label>
             <input
               type="text"
+              name="graduation_year"
               placeholder="Pass Out year" {...FIELD_RULES.passOutYear}
             />
           </div>
@@ -102,6 +101,7 @@ const StudentForm = ({ onSuccess }) => {
             <label>CGPA/Parsentage</label>
             <input
               type="text"
+              name="score"
               placeholder="CGPA/Parsentage" {...FIELD_RULES.score}
             />
           </div>
@@ -111,13 +111,18 @@ const StudentForm = ({ onSuccess }) => {
       </div>
 
 
+      {error && (
+        <p className="contact-form-error" role="alert">{error}</p>
+      )}
+
       <div className="student-form-footer">
 
         <button
           type="submit"
           className="student-submit"
+          disabled={sending}
         >
-          Submit
+          {sending ? "Sending..." : "Submit"}
         </button>
 
       </div>

@@ -1,19 +1,13 @@
 import React from "react";
 import "./ContactOrganization.css";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
+import { useContactEnquiry } from "./contactEnquiry.js";
 
 const OrganizationForm = ({ onSuccess }) => {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    // Add API submission here later
-    if (onSuccess) {
-      onSuccess();
-    }
-  };
+  const { submit, sending, error } = useContactEnquiry("organization", onSuccess);
 
   return (
-    <form className="organization-form" onSubmit={handleSubmit}>
+    <form className="organization-form" onSubmit={submit}>
       <div className="organization-form-grid">
 
         {/* Organization Name */}
@@ -213,9 +207,13 @@ const OrganizationForm = ({ onSuccess }) => {
 
       </div>
 
+      {error && (
+        <p className="contact-form-error" role="alert">{error}</p>
+      )}
+
       <div className="organization-form-footer">
-        <button type="submit" className="organization-submit">
-          Submit
+        <button type="submit" className="organization-submit" disabled={sending}>
+          {sending ? "Sending..." : "Submit"}
         </button>
       </div>
     </form>

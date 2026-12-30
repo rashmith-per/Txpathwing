@@ -16,6 +16,7 @@ const PUBLIC_ENTRY_POINTS = [
   "features/auth/components/Login/Login",
   "features/auth/components/PortalAuth/PortalAuthFlow",
   "features/auth/services/portalAuth/portalStorage",
+  "features/marketing/pages/Blog/components/BlogArticles",
   "features/student/services/courseCatalogue.data",
   "features/student/services/studentStorage",
 ];

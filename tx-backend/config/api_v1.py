@@ -13,4 +13,5 @@ urlpatterns = [
     path("", include("modules.enrollment.interfaces.api.urls")),
     path("", include("modules.internship.interfaces.api.urls")),
     path("", include("modules.lead.interfaces.api.urls")),
+    path("", include("modules.blog.interfaces.api.urls")),
 ]

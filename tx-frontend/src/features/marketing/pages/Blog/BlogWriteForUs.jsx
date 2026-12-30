@@ -1,34 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight, PenTool, Users, Star } from "lucide-react";
 import { BlogContributorAnimation } from "./components/BlogContributorAnimation";
-import { BlogContributorModal } from "./components/BlogContributorModal";
 import "./BlogWriteForUs.css";
 
-const initialForm = {
-  name: "",
-  email: "",
-  role: "Student",
-  category: "Career Guidance & Roadmaps",
-  pitch: "",
-};
-
 const BlogWriteForUs = () => {
-  const [showContributorModal, setShowContributorModal] = useState(false);
-  const [formData, setFormData] = useState(initialForm);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (formData.name.trim() && formData.email.trim()) {
-      setIsSubmitted(true);
-    }
-  };
-
-  const closeModal = () => {
-    setShowContributorModal(false);
-    setIsSubmitted(false);
-    setFormData(initialForm);
-  };
+  const navigate = useNavigate();
 
   return (
     <section className="write-section">
@@ -91,7 +68,7 @@ const BlogWriteForUs = () => {
             <button
               type="button"
               className="write-button"
-              onClick={() => setShowContributorModal(true)}
+              onClick={() => navigate("/login?portal=student")}
             >
               <span>Become a Contributor</span>
               <ArrowRight size={17} />
@@ -101,16 +78,6 @@ const BlogWriteForUs = () => {
           <BlogContributorAnimation />
         </div>
       </div>
-
-      {showContributorModal && (
-        <BlogContributorModal
-          formData={formData}
-          setFormData={setFormData}
-          isSubmitted={isSubmitted}
-          handleSubmit={handleSubmit}
-          closeModal={closeModal}
-        />
-      )}
     </section>
   );
 };

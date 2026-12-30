@@ -27,3 +27,20 @@ class EnquiryTests(APITestCase):
         ).data["access"]
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
         self.assertEqual([e["full_name"] for e in self.client.get("/api/v1/enquiries/all/").data], ["Ravi Kumar"])
+
+
+class ContactEnquiryTests(APITestCase):
+    def test_a_contact_form_is_saved_and_listed_for_administrators(self):
+        body = {"kind": "company", "full_name": "Asha Rao", "email": "asha@example.com",
+                "mobile_number": "+91 98765 43210", "college_name": "Acme", "interested_course": "Hiring",
+                "details": {"Industry": "IT / Software"}}
+        self.assertEqual(self.client.post("/api/v1/enquiries/contact/", body, format="json").status_code, 201)
+        self.client.force_authenticate(User.objects.create_superuser("boss@example.com", "Str0ng!Passw0rd"))
+        row = self.client.get("/api/v1/enquiries/all/").data[0]
+        self.assertEqual((row["kind"], row["mobile_number"], row["details"]),
+                         ("company", "+919876543210", {"Industry": "IT / Software"}))
+
+    def test_a_contact_form_needs_a_way_to_reply(self):
+        response = self.client.post("/api/v1/enquiries/contact/", {"kind": "quote"}, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertTrue({"kind", "full_name", "email", "mobile_number"} <= set(response.data))

@@ -8,10 +8,14 @@ import OrganizationForm from "./ContactOrganization";
 
 const ContactForm = () => {
   const [selectedType, setSelectedType] = useState(null);
+  const [sent, setSent] = useState(false);
 
   const openForm = (type) => {
+    setSent(false);
     setSelectedType(type);
   };
+
+  const showSent = () => setSent(true);
 
   const closeForm = () => {
     setSelectedType(null);
@@ -185,16 +189,26 @@ const ContactForm = () => {
 
             <div className="contact-modal-body">
 
-              {selectedType === "student" && (
-                <StudentForm onSuccess={closeForm} />
-              )}
+              {sent ? (
+                <div className="contact-sent" role="status">
+                  <h4>Your enquiry has been submitted.</h4>
+                  <p>Our team will get in contact with you shortly.</p>
+                  <button type="button" onClick={closeForm}>Close</button>
+                </div>
+              ) : (
+                <>
+                  {selectedType === "student" && (
+                    <StudentForm onSuccess={showSent} />
+                  )}
 
-              {selectedType === "company" && (
-                <CompanyForm onSuccess={closeForm} />
-              )}
+                  {selectedType === "company" && (
+                    <CompanyForm onSuccess={showSent} />
+                  )}
 
-              {selectedType === "organization" && (
-                <OrganizationForm onSuccess={closeForm} />
+                  {selectedType === "organization" && (
+                    <OrganizationForm onSuccess={showSent} />
+                  )}
+                </>
               )}
 
             </div>

@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "modules.payment",
     "modules.internship",
     "modules.lead",
+    "modules.blog",
 ]
 AUTH_USER_MODEL = "accounts.User"
 
@@ -95,7 +96,7 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "UNAUTHENTICATED_USER": None,
     # Per visitor address. Roomy enough for a college lab signing up together.
-    "DEFAULT_THROTTLE_RATES": {"login": "20/min", "signup": "100/hour", "enquiry": "30/hour"},
+    "DEFAULT_THROTTLE_RATES": {"login": "20/min", "signup": "100/hour", "enquiry": "30/hour", "blog": "10/hour"},
     # How many proxies sit in front of Django. Without this a visitor could fake their address.
     "NUM_PROXIES": int(os.getenv("TRUSTED_PROXIES", "0")),
 }
