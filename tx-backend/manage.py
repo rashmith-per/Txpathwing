@@ -57,7 +57,8 @@ def auto_setup_database():
 
 
 def main():
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+    environment = "test" if sys.argv[1:2] == ["test"] else "local"
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"config.settings.{environment}")
     from django.core.management import execute_from_command_line
 
     # RUN_MAIN is set in the auto-reloader's child process, so this runs once.
