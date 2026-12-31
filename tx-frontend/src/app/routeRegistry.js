@@ -12,23 +12,33 @@ import {
   FAQ,
   Cart,
   GetQuot,
+  InstitutionDashboard,
+  StudentDashboard,
+  AdminDashboard,
+  InstructorDashboard,
+  HackathonDashboard,
+  LoginPage,
+  Partner,
 } from "./lazyPages.js";
 import {
-  LoginPage,
   GetQuoteFormPage,
-  InstitutionSigninRedirect,
-  InstitutionDashboardRoute,
   OrganizationDashboardRoute,
   CompanyDashboardRoute,
   HomeRedirect,
-  StudentRoute,
-  AdminRoute,
-  InstructorRoute,
-  HackathonRoute,
 } from "./routeGuards.jsx";
+import { guarded } from "./RequireRole.jsx";
 import RegistrationRoute from "./RegistrationRoute.jsx";
 import EventRegistrationRoute from "./EventRegistrationRoute.jsx";
 import InternshipApplicationRoute from "./InternshipApplicationRoute.jsx";
+
+const AdminRoute = guarded("admin", AdminDashboard);
+const HackathonRoute = guarded("admin", HackathonDashboard);
+const InstitutionRoute = guarded("admin", InstitutionDashboard);
+const InstructorRoute = guarded("instructor", InstructorDashboard);
+const StudentRoute = guarded("student", StudentDashboard);
+const HackathonSignUp = guarded("student", RegistrationRoute);
+const EventSignUp = guarded("student", EventRegistrationRoute);
+const InternshipSignUp = guarded("student", InternshipApplicationRoute);
 
 /** [path, page] pairs, in match order. The wildcard must stay last. */
 export const ROUTES = [
@@ -65,15 +75,14 @@ export const ROUTES = [
   ["/terms", About],
   ["/cart", Cart],
   ["/login", LoginPage],
-  ["/signin", LoginPage],
-  ["/registration", RegistrationRoute],
-  ["/event-registration/:eventId", EventRegistrationRoute],
-  ["/internship-application/:program", InternshipApplicationRoute],
+  ["/partner", Partner],
+  ["/registration", HackathonSignUp],
+  ["/event-registration/:eventId", EventSignUp],
+  ["/internship-application/:program", InternshipSignUp],
   ["/get-quote", GetQuot],
   ["/get-quote-form", GetQuoteFormPage],
-  ["/institution-signin", InstitutionSigninRedirect],
-  ["/institution/*", InstitutionDashboardRoute],
-  ["/institution-dashboard/*", InstitutionDashboardRoute],
+  ["/institution/*", InstitutionRoute],
+  ["/institution-dashboard/*", InstitutionRoute],
   ["/organization/*", OrganizationDashboardRoute],
   ["/organization-dashboard/*", OrganizationDashboardRoute],
   ["/company/*", CompanyDashboardRoute],

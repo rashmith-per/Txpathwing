@@ -2,25 +2,15 @@ import { useState, useEffect } from "react";
 import txIcon from "../../../../../assets/logos/tx-icon.jpg";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
-import PortalAuthFlow from "../../../auth/components/PortalAuth/PortalAuthFlow";
 import { NAV_LINKS } from "./navLinks";
-import { useHeaderAuth } from "./useHeaderAuth";
+import { useHeaderState } from "./useHeaderState";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 import "./Header.css";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [authFlowOpen, setAuthFlowOpen] = useState(false);
 
-  const {
-    location,
-    scrolled,
-    cartCount,
-    isInstitutionLoggedIn,
-    isLoggedIn,
-    getDashboardDestination,
-    getDashboardText,
-  } = useHeaderAuth();
+  const { location, scrolled, cartCount } = useHeaderState();
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -31,15 +21,6 @@ export default function Header() {
 
   const isActive = (path) => location.pathname === path;
   const closeMenu = () => setMenuOpen(false);
-
-  const openSelectionPopup = () => {
-    closeMenu();
-    setAuthFlowOpen(true);
-  };
-
-  const closeAllPopups = () => {
-    setAuthFlowOpen(false);
-  };
 
   return (
     <>
@@ -84,23 +65,10 @@ export default function Header() {
               Get Quote
             </Link>
 
-            {isInstitutionLoggedIn ? (
-              <Link to="/institution-dashboard" className="btn-signin">
-                Organization dashboard
-              </Link>
-            ) : isLoggedIn ? (
-              <Link to={getDashboardDestination()} className="btn-signin">
-                {getDashboardText()}
-              </Link>
-            ) : (
-              <button
-                type="button"
-                className="btn-signin"
-                onClick={openSelectionPopup}
-              >
-                Sign in
-              </button>
-            )}
+
+            <Link to="/login" className="btn-signin">
+              Login
+            </Link>
           </div>
 
           <div className="mobile-header-actions">
@@ -140,17 +108,8 @@ export default function Header() {
         closeMenu={closeMenu}
         cartCount={cartCount}
         isActive={isActive}
-        isInstitutionLoggedIn={isInstitutionLoggedIn}
-        isLoggedIn={isLoggedIn}
-        getDashboardDestination={getDashboardDestination}
-        getDashboardText={getDashboardText}
-        openSelectionPopup={openSelectionPopup}
       />
 
-      <PortalAuthFlow
-        isOpen={authFlowOpen}
-        onClose={closeAllPopups}
-      />
     </>
   );
 }

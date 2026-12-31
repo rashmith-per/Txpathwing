@@ -4,7 +4,7 @@ import {
   getRound1Teams,
   getRound2Teams,
   getRound3Teams
-} from "../hackathonApi";
+} from "../hackathonData";
 import {
   getRegistrationId,
   getTeamLead,

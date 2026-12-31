@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Search } from "lucide-react";
-import { useEnrollments } from "../../../shared/cart/enrollments.js";
+import { NONE } from "../../../shared/offline.js";
 import "./MyCourses.css";
 
 /** The courses the student has joined or bought. */
 export default function MyCourses({ onOpenCourseDetails }) {
-  const { data, error } = useEnrollments();
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
 
-  const enrollments = data ?? [];
+  const enrollments = NONE;
   const categories = ["All", ...new Set(enrollments.map((course) => course.category).filter(Boolean))];
   const filtered = enrollments.filter(
     (course) =>
@@ -58,12 +57,11 @@ export default function MyCourses({ onOpenCourseDetails }) {
       {filtered.length === 0 ? (
         <div className="my-courses-empty-card">
           <BookOpen size={48} className="my-courses-empty-icon" />
-          <h3 className="my-courses-empty-title">{data === null ? "Loading your courses..." : "No courses found"}</h3>
+          <h3 className="my-courses-empty-title">No courses found</h3>
           <p className="my-courses-empty-desc">
-            {error ||
-              (enrollments.length === 0
-                ? "You haven't enrolled in any courses yet. Browse the available courses."
-                : "No courses matched your search criteria.")}
+            {enrollments.length === 0
+              ? "You haven't enrolled in any courses yet. Browse the available courses."
+              : "No courses matched your search criteria."}
           </p>
           <Link to="/student/explore" className="my-courses-browse-link">
             Browse Courses

@@ -1,14 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Calendar } from "lucide-react";
-import { apiRequest } from "../../../../shared/apiClient.js";
+import { NONE } from "../../../../shared/offline.js";
 
-/** The server returns only courses an admin has marked "Upcoming". */
 export default function ComingUpSection() {
-  const [courses, setCourses] = useState([]);
-
-  useEffect(() => {
-    apiRequest("/courses/").then(setCourses).catch(() => {});
-  }, []);
+  const courses = NONE;
 
   return (
     <section className="dash-card-section">

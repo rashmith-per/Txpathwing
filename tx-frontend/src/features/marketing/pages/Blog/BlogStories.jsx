@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
+import { NONE } from "../../../../shared/offline.js";
 import { useArticleReader } from "./components/useArticleReader";
 import "./BlogStories.css";
 
@@ -14,8 +14,7 @@ const initials = (name) =>
 /** Students' blogs and stories, read from the database. Hidden until there is one. */
 const BlogStories = () => {
   const [startIndex, setStartIndex] = useState(0);
-  const { posts } = useLivePosts();
-  const stories = (posts ?? []).slice(0, LATEST);
+  const stories = NONE.slice(0, LATEST);
   const { open, reader } = useArticleReader(stories);
 
   if (!stories.length) return null;

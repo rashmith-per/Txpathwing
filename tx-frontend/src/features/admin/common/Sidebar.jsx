@@ -7,9 +7,10 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   X,
-  LogOut
+  LogOut,
 } from "lucide-react";
-import { useAuth } from "../../../shared/authContext.jsx";
+import { getUser, signOut } from "../../../shared/session.js";
+import { useBrand } from "../../../shared/brand.js";
 
 export function Sidebar({
   navConfig,
@@ -19,11 +20,10 @@ export function Sidebar({
   setMobileNav,
   sidebarCollapsed,
   setSidebarCollapsed,
-  counts,
-  onLogout
+  counts
 }) {
-  const { user, profile } = useAuth();
-  const adminName = profile?.full_name || user?.email || "Admin";
+  const brand = useBrand("TX-Pathwing");
+  const adminName = getUser()?.full_name || "Admin";
   // Collapsible nested navigation groups
   const [collapsedGroups, setCollapsedGroups] = useState({});
 
@@ -60,9 +60,9 @@ export function Sidebar({
         <div className="mobile-drawer-header">
           <div className="drawer-brand">
             <div className="brand-mark small">
-              <img src="/logo.png" alt="TX Logo" className="brand-logo-img" />
+              <img src={brand.logo} alt="" className="brand-logo-img" />
             </div>
-            <span className="drawer-title">TX-Pathwing Admin</span>
+            <span className="drawer-title">{brand.name} Admin</span>
           </div>
           <button
             className="icon-button close-drawer-btn"
@@ -167,19 +167,20 @@ export function Sidebar({
           {!sidebarCollapsed && (
             <div className="user-info">
               <strong>{adminName}</strong>
-              <small>Super admin · all data boundaries</small>
+              <small>{getUser()?.organization}</small>
             </div>
           )}
 
           <button
             type="button"
             className="sidebar-logout-btn"
-            onClick={onLogout}
-            title="Sign out & Exit"
-            aria-label="Sign out & Exit"
+            onClick={signOut}
+            title="Sign out"
+            aria-label="Sign out"
           >
             <LogOut size={16} />
           </button>
+
         </div>
       </aside>
     </>

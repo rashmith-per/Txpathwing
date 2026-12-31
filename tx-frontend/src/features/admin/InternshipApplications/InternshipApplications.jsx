@@ -6,17 +6,15 @@ const COLUMNS = [
   ["Applied", (row) => onDay(row.applied_at)],
 ];
 
-export function InternshipApplications({ setNotice }) {
+export function InternshipApplications() {
   return (
     <ApplicantsTable
-      path="/internships/applications/"
       title="Applications"
       columns={COLUMNS}
       filterBy="program"
       filterLabel="Program"
       options={INTERNSHIP_PROGRAMS.map(([, title]) => title)}
       searchHint="Search by student, college or program..."
-      setNotice={setNotice}
     />
   );
 }

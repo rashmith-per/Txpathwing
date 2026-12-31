@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Applications } from "./Applications";
-import { postOpening, removeOpening, useLiveOpenings } from "../../../shared/openings/openingsApi.js";
+import { NONE, NOT_CONNECTED } from "../../../shared/offline.js";
 import { DEPARTMENTS, EMPLOYMENT_TYPES, EXPERIENCE_LEVELS } from "../../../shared/openings/options.js";
 import { Badge } from "../common/Badge";
 import "./Openings.css";
@@ -17,13 +17,11 @@ const EMPTY = {
   responsibilities: "",
   requirements: "",
 };
-const list = (text, separator) => text.split(separator).map((item) => item.trim()).filter(Boolean);
 
 /** Post a job on the Careers page, and take it down once it is filled. */
 export function Openings({ setNotice }) {
-  const { jobs, error, reload } = useLiveOpenings();
+  const jobs = NONE;
   const [form, setForm] = useState(EMPTY);
-  const [sending, setSending] = useState(false);
 
   const field = (name) => ({
     id: `opening-${name}`,
@@ -41,35 +39,12 @@ export function Openings({ setNotice }) {
     </label>
   );
 
-  const submit = async (event) => {
+  const submit = (event) => {
     event.preventDefault();
-    setSending(true);
-    try {
-      await postOpening({
-        ...form,
-        skills: list(form.skills, ","),
-        responsibilities: list(form.responsibilities, "\n"),
-        requirements: list(form.requirements, "\n"),
-      });
-      setForm(EMPTY);
-      await reload();
-      setNotice("Opening posted on the Careers page.");
-    } catch (failure) {
-      setNotice(`Could not post the opening. ${failure.message}`);
-    }
-    setSending(false);
+    setNotice(NOT_CONNECTED);
   };
 
-  const remove = async (job) => {
-    if (!window.confirm(`Remove "${job.title}" from the Careers page?`)) return;
-    try {
-      await removeOpening(job.id);
-      await reload();
-      setNotice("Opening removed.");
-    } catch (failure) {
-      setNotice(`Could not remove the opening. ${failure.message}`);
-    }
-  };
+  const remove = () => setNotice(NOT_CONNECTED);
 
   return (
     <>
@@ -106,14 +81,14 @@ export function Openings({ setNotice }) {
           Qualifications (optional, one per line)
           <textarea {...field("requirements")} rows={4} />
         </label>
-        <button type="submit" disabled={sending}>{sending ? "Posting..." : "Post opening"}</button>
+        <button type="submit">Post opening</button>
       </form>
 
       <section className="card">
         <div className="table-heading">
           <div className="heading-left">
             <h2>Openings</h2>
-            <Badge>{jobs?.length ?? 0} live</Badge>
+            <Badge>{jobs.length} live</Badge>
           </div>
         </div>
 
@@ -129,7 +104,7 @@ export function Openings({ setNotice }) {
               </tr>
             </thead>
             <tbody>
-              {(jobs ?? []).map((job) => (
+              {jobs.map((job) => (
                 <tr key={job.id}>
                   <td>
                     <strong>{job.title}</strong>
@@ -147,9 +122,9 @@ export function Openings({ setNotice }) {
           </table>
         </div>
 
-        {!jobs?.length && (
+        {!jobs.length && (
           <div className="empty">
-            <p>{jobs ? "No openings posted yet." : error || "Loading openings..."}</p>
+            <p>No openings posted yet.</p>
           </div>
         )}
       </section>

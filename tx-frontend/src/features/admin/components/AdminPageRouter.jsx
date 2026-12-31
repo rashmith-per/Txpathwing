@@ -16,6 +16,7 @@ import { Certificates } from "../Certificates/Certificates";
 import Coupons from "../Coupons/Coupons.jsx";
 import { Reports } from "../ReportsAnalytics/ReportsAnalytics";
 import { EmptyModule } from "../common/EmptyModule";
+import { AdminProfile } from "../Profile/AdminProfile";
 
 const EMPTY_PAGES = {
   Subscriptions: [Layers, "No subscriptions yet", "Organization plans will appear here."],
@@ -41,6 +42,7 @@ export function AdminPageRouter(props) {
         setPage={setPage}
       />
     ),
+    "My Profile": () => <AdminProfile />,
     Users: () => <UsersModule setNotice={setNotice} />,
     Courses: () => (
       <Courses

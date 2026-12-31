@@ -11,7 +11,7 @@ import {
 import SEO from "../SEO/SEO";
 import { categories } from "../SEO/BlogData";
 import { BlogArticles } from "./components/BlogArticles";
-import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
+import { NONE } from "../../../../shared/offline.js";
 import BlogOverview from "./BlogOverview";
 import BlogStories from "./BlogStories";
 import BlogWriteForUs from "./BlogWriteForUs";
@@ -20,13 +20,11 @@ import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const [showAllArticles, setShowAllArticles] = useState(false);
 
-  const { posts, error } = useLivePosts();
-
   const filteredPosts = useMemo(() => {
-    return (posts ?? []).filter((post) => {
+    return NONE.filter((post) => {
       const matchesCategory =
         activeCategory === "All" ||
         post.category.toLowerCase().includes(activeCategory.toLowerCase());
@@ -39,7 +37,7 @@ const Blog = () => {
 
       return matchesCategory && matchesSearch;
     });
-  }, [posts, activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery]);
 
   return (
     <div className="blog-page-container">
@@ -119,23 +117,8 @@ const Blog = () => {
               <div className="blog-empty-state-icon">
                 <BookOpen size={24} />
               </div>
-              <h3 className="blog-empty-state-title">
-                {posts === null ? (error ? "Could not load articles" : "Loading articles...") : "No articles found"}
-              </h3>
-              <p className="blog-empty-state-desc">
-                {posts?.length ? "Try searching with different keywords or reset your filters." : error || "Articles written by students appear here."}
-              </p>
-              {posts?.length > 0 && (
-                <button
-                  onClick={() => {
-                    setActiveCategory("All");
-                    setSearchQuery("");
-                  }}
-                  className="blog-empty-state-btn"
-                >
-                  Reset Filters
-                </button>
-              )}
+              <h3 className="blog-empty-state-title">No articles found</h3>
+              <p className="blog-empty-state-desc">Articles written by students appear here.</p>
             </div>
           )}
 

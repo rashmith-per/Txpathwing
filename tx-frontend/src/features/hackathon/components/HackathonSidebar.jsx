@@ -1,27 +1,25 @@
 import React from "react";
-import { ArrowLeft, LogOut, X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
-import { useAuth } from "../../../shared/authContext.jsx";
+import { useBrand } from "../../../shared/brand.js";
 
 export function HackathonSidebar({
   mobileOpen,
   setMobileOpen,
   navItems,
   active,
-  setActive,
-  onLogout
+  setActive
 }) {
-  const { user, profile } = useAuth();
   const navigate = useNavigate();
-  const judgeName = profile?.full_name || "Admin";
+  const judgeName = "Admin";
+  const brand = useBrand();
   return (
     <aside className={`hd-sidebar ${mobileOpen ? "hd-sidebar-open" : ""}`}>
       <div className="hd-sidebar-header">
         <div className="hd-logo">
           <img
-            src={txIcon}
-            alt="TX Logo"
+            src={brand.logo}
+            alt={`${brand.name} logo`}
             style={{ width: "28px", height: "28px", objectFit: "contain", borderRadius: "4px" }}
           />
         </div>
@@ -74,17 +72,8 @@ export function HackathonSidebar({
         <div className="hd-user-card">
           <div className="hd-user-avatar">{judgeName.slice(0, 1).toUpperCase()}</div>
           <div className="hd-user-info">
-            <div className="hd-user-email">{user?.email}</div>
             <div className="hd-user-role">{judgeName}</div>
           </div>
-          <button
-            className="hd-logout-btn"
-            onClick={onLogout}
-            title="Log out"
-            aria-label="Log out"
-          >
-            <LogOut size={16} />
-          </button>
         </div>
       </div>
     </aside>

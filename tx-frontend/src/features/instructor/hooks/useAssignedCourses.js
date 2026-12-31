@@ -1,19 +1,6 @@
-import { useEffect, useState } from "react";
-import { apiRequest } from "../../../shared/apiClient.js";
+import { NONE } from "../../../shared/offline.js";
 
-const REFRESH_MS = 15000;
-
-/** The server returns only the courses assigned to the signed-in instructor. */
+/** Courses assigned to this instructor. There is nowhere to read them from yet. */
 export function useAssignedCourses() {
-  const [courses, setCourses] = useState([]);
-
-  useEffect(() => {
-    // A failed refresh keeps what is already on screen; the next one retries.
-    const load = () => apiRequest("/courses/").then(setCourses).catch(() => {});
-    load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, []);
-
-  return courses;
+  return NONE;
 }

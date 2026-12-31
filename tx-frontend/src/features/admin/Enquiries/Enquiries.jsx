@@ -1,31 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Search } from "lucide-react";
-import { apiRequest } from "../../../shared/apiClient.js";
+import { NONE } from "../../../shared/offline.js";
 import { Badge } from "../common/Badge";
 import { onDay } from "../common/ApplicantsTable";
 
-const REFRESH_MS = 10000;
 const COLUMNS = ["Name", "Type", "Mobile", "College / Company", "Passout", "Course / Purpose", "Mode", "Demo date", "Source", "Received"];
 const TYPES = { quote: "Get Quote", student: "Student", organization: "Organization", company: "Company" };
 const describe = (details) => Object.entries(details ?? {}).map(([label, value]) => `${label}: ${value}`).join(" · ");
 
 /** Requests sent from the website: the Get Quote form and the Contact page forms. */
-export function Enquiries({ setNotice }) {
-  const [rows, setRows] = useState(null);
+export function Enquiries() {
   const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    const load = () =>
-      apiRequest("/enquiries/all/")
-        .then(setRows)
-        .catch((error) => setNotice(`Could not load enquiries. ${error.message}`));
-    load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [setNotice]);
-
   const query = search.trim().toLowerCase();
-  const shown = (rows ?? []).filter((row) =>
+  const shown = NONE.filter((row) =>
     `${row.full_name} ${row.email} ${row.mobile_number} ${row.college_name} ${row.interested_course}`
       .toLowerCase()
       .includes(query),
@@ -83,7 +71,7 @@ export function Enquiries({ setNotice }) {
 
       {shown.length === 0 && (
         <div className="empty">
-          <p>{rows === null ? "Loading enquiries..." : "No enquiries yet."}</p>
+          <p>{"No enquiries yet."}</p>
         </div>
       )}
     </section>

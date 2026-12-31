@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AlertTriangle, Trash2, X } from "lucide-react";
-import { learnerApi } from "../services/learnerApi.js";
+import { learnerApi } from "../services/learnerData.js";
 
 export default function LearnerDeleteModal({ isOpen, learner, onClose, onSuccess, showMessage }) {
   const [isDeleting, setIsDeleting] = useState(false);

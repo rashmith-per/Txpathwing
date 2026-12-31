@@ -1,27 +1,17 @@
-import { removePost, useLivePosts } from "../../../shared/blogs/blogsApi.js";
+import { NONE, NOT_CONNECTED } from "../../../shared/offline.js";
 import { Badge } from "../common/Badge";
 
 /** Every post on the website, so an unsuitable one can be taken down. */
 export function Blogs({ setNotice }) {
-  const { posts, error, reload } = useLivePosts();
-
-  const remove = async (post) => {
-    if (!window.confirm(`Remove "${post.title}" by ${post.author} from the website?`)) return;
-    try {
-      await removePost(post.id);
-      await reload();
-      setNotice(`${post.type} removed.`);
-    } catch (failure) {
-      setNotice(`Could not remove it. ${failure.message}`);
-    }
-  };
+  const posts = NONE;
+  const remove = () => setNotice(NOT_CONNECTED);
 
   return (
     <section className="card">
       <div className="table-heading">
         <div className="heading-left">
           <h2>Blogs &amp; Stories</h2>
-          <Badge>{posts?.length ?? 0} published</Badge>
+          <Badge>{posts.length} published</Badge>
         </div>
       </div>
 
@@ -38,7 +28,7 @@ export function Blogs({ setNotice }) {
             </tr>
           </thead>
           <tbody>
-            {(posts ?? []).map((post) => (
+            {posts.map((post) => (
               <tr key={post.id}>
                 <td>
                   <strong>{post.title}</strong>
@@ -57,9 +47,9 @@ export function Blogs({ setNotice }) {
         </table>
       </div>
 
-      {!posts?.length && (
+      {!posts.length && (
         <div className="empty">
-          <p>{posts ? "Nothing published yet." : error || "Loading..."}</p>
+          <p>Nothing published yet.</p>
         </div>
       )}
     </section>

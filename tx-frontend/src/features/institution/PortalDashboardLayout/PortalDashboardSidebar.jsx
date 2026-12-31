@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { X, LogOut, Shield, Building2 } from "lucide-react";
+import { X, Shield, Building2 } from "lucide-react";
 import txIcon from "../../../../assets/logos/tx-icon.jpg";
 import "./PortalDashboardSidebar.css";
 
@@ -12,7 +12,6 @@ export default function PortalDashboardSidebar({
   onSelectModule,
   isOpen,
   onClose,
-  onLogout,
   onOpenProfile,
 }) {
   const [logoLoadError, setLogoLoadError] = useState(false);
@@ -127,15 +126,6 @@ export default function PortalDashboardSidebar({
           </div>
         </div>
 
-        <button
-          type="button"
-          className="pdb-sidebar-logout-btn"
-          onClick={onLogout}
-          title="Sign out from dashboard"
-        >
-          <LogOut size={16} />
-          <span>Sign Out</span>
-        </button>
       </div>
     </aside>
   );

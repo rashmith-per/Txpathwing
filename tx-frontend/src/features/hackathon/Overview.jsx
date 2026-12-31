@@ -3,7 +3,7 @@ import { RefreshCw, XCircle } from "lucide-react";
 import {
   getTeams,
   saveAttendance
-} from "./hackathonApi";
+} from "./hackathonData";
 import {
   getRegistrationId,
   isPresent,

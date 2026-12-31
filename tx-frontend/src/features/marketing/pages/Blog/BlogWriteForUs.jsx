@@ -68,7 +68,7 @@ const BlogWriteForUs = () => {
             <button
               type="button"
               className="write-button"
-              onClick={() => navigate("/login?portal=student")}
+              onClick={() => navigate("/student/blogs")}
             >
               <span>Become a Contributor</span>
               <ArrowRight size={17} />

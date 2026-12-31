@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Download, Filter } from "lucide-react";
-import { getTeams, saveAttendance, saveVerified } from "./hackathonApi";
+import { getTeams, saveAttendance, saveVerified } from "./hackathonData";
 import {
   getRegistrationId,
   getTeamName,

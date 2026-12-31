@@ -1,29 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Search } from "lucide-react";
-import { apiRequest } from "../../../shared/apiClient.js";
+import { NONE } from "../../../shared/offline.js";
 import { Badge } from "./Badge";
-
-const REFRESH_MS = 10000;
 
 /**
  * Students who filled in a sign-up form. `columns` are [label, row => text] pairs added after
  * the student's details; `filterBy` names the field offered in the drop-down.
  */
-export function ApplicantsTable({ path, title, columns, filterBy, filterLabel, options, searchHint, setNotice }) {
-  const [rows, setRows] = useState(null);
+export function ApplicantsTable({ title, columns, filterBy, filterLabel, options, searchHint }) {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
-
-  // Re-read while the page is open, so new sign-ups show up.
-  useEffect(() => {
-    const load = () =>
-      apiRequest(path)
-        .then(setRows)
-        .catch((error) => setNotice(`Could not load ${title.toLowerCase()}. ${error.message}`));
-    load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [path, title, setNotice]);
 
   const all = [
     ["Mobile", (row) => row.phone],
@@ -33,7 +19,7 @@ export function ApplicantsTable({ path, title, columns, filterBy, filterLabel, o
     ...columns,
   ];
   const query = search.trim().toLowerCase();
-  const shown = (rows ?? []).filter(
+  const shown = NONE.filter(
     (row) =>
       (filter === "All" || row[filterBy] === filter) &&
       `${row.full_name} ${row.email} ${row.college} ${row.event_title ?? row.program}`.toLowerCase().includes(query),
@@ -91,7 +77,7 @@ export function ApplicantsTable({ path, title, columns, filterBy, filterLabel, o
 
       {shown.length === 0 && (
         <div className="empty">
-          <p>{rows === null ? "Loading..." : "Nothing found."}</p>
+          <p>Nothing found.</p>
         </div>
       )}
     </section>

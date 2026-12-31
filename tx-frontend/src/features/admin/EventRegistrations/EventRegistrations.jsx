@@ -7,17 +7,15 @@ const COLUMNS = [
 ];
 
 /** Students who signed up for workshops, bootcamps, webinars and industrial training. */
-export function EventRegistrations({ setNotice }) {
+export function EventRegistrations() {
   return (
     <ApplicantsTable
-      path="/events/registrations/"
       title="Registrations"
       columns={COLUMNS}
       filterBy="type"
       filterLabel="Type"
       options={["Workshop", "Bootcamp", "Webinar", "Industrial Training"]}
       searchHint="Search by student, college or event..."
-      setNotice={setNotice}
     />
   );
 }

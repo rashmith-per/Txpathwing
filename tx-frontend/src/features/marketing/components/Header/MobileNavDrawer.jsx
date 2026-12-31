@@ -7,11 +7,6 @@ export function MobileNavDrawer({
   closeMenu,
   cartCount,
   isActive,
-  isInstitutionLoggedIn,
-  isLoggedIn,
-  getDashboardDestination,
-  getDashboardText,
-  openSelectionPopup,
 }) {
   return (
     <>
@@ -75,31 +70,10 @@ export function MobileNavDrawer({
             Get Quote
           </Link>
 
-          {isInstitutionLoggedIn ? (
-            <Link
-              to="/institution-dashboard"
-              className="btn-signin"
-              onClick={closeMenu}
-            >
-              Institution dashboard
-            </Link>
-          ) : isLoggedIn ? (
-            <Link
-              to={getDashboardDestination()}
-              className="btn-signin"
-              onClick={closeMenu}
-            >
-              {getDashboardText()}
-            </Link>
-          ) : (
-            <button
-              type="button"
-              className="btn-signin"
-              onClick={openSelectionPopup}
-            >
-              Sign in
-            </button>
-          )}
+
+          <Link to="/login" className="btn-signin" onClick={closeMenu}>
+            Login
+          </Link>
         </div>
       </div>
     </>

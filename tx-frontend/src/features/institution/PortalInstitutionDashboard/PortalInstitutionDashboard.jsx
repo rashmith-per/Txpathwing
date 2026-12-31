@@ -18,7 +18,6 @@ import InstStudentsFacultyModule from "./InstStudentsFacultyModule";
 import InstCoursesBatchesModule from "./InstCoursesBatchesModule";
 import InstAttendanceProgramsModule from "./InstAttendanceProgramsModule";
 import InstPlacementsReportsSettingsModule from "./InstPlacementsReportsSettingsModule";
-import { getActivePortalUser } from "../../auth/services/portalAuth/portalStorage";
 import "./PortalInstitutionDashboard.css";
 
 const INSTITUTION_NAV_MODULES = [
@@ -37,7 +36,7 @@ const INSTITUTION_NAV_MODULES = [
 export default function PortalInstitutionDashboard() {
   const [activeModule, setActiveModule] = useState("Overview");
   const [search, setSearch] = useState("");
-  const user = getActivePortalUser() ?? {};
+  const user = {};
 
   const moduleViews = {
     Overview: () => <InstOverviewModule user={user} onNavigate={setActiveModule} />,

@@ -1,39 +1,23 @@
 import React, { useMemo, useState } from "react";
-import { useAuth } from "../../../../shared/authContext.jsx";
 import { useNavigate } from "react-router-dom";
 import { Clock, Calendar, Users } from "lucide-react";
 
 import "./MarketPlace.css";
 import MarketHeroSec from "./MarketHeroSec";
-import { usePublicCourses } from "../../../../shared/courses/publicCourses.js";
+import { NONE } from "../../../../shared/offline.js";
 import { COURSE_CATEGORIES } from "../../../../shared/courses/courseCategories.js";
-import Login from "../../../auth/components/Login/Login";
 
 
 export default function Marketplace() {
-  const { user } = useAuth();
   const navigate = useNavigate();
-
-  const { data, error } = usePublicCourses();
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const [loginOpen, setLoginOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState(null);
-
   const filtered = useMemo(
-    () => (data ?? []).filter((course) => activeCategory === "All" || course.category === activeCategory),
-    [data, activeCategory],
+    () => NONE.filter((course) => activeCategory === "All" || course.category === activeCategory),
+    [activeCategory],
   );
 
-  const handleCourseClick = (course) => {
-    const coursePath = `/course/${course.id}`;
-    if (user) {
-      navigate(coursePath);
-    } else {
-      setSelectedCourse(coursePath);
-      setLoginOpen(true);
-    }
-  };
+  const handleCourseClick = (course) => navigate(`/course/${course.id}`);
 
   const handleAddToCart = (event, course) => {
     event.stopPropagation();
@@ -80,19 +64,6 @@ export default function Marketplace() {
 
   return (
     <div className="mp-page">
-      <Login
-        isOpen={loginOpen}
-        initialView="signup"
-        onClose={() => setLoginOpen(false)}
-        onLoginSuccess={() => {
-          setLoginOpen(false);
-
-          if (selectedCourse) {
-            navigate(selectedCourse);
-          }
-        }}
-      />
-
       <div className="mp-container">
         <MarketHeroSec />
 
@@ -245,7 +216,7 @@ export default function Marketplace() {
                 </h3>
 
                 <p>
-                  {error || (data === null ? "Loading courses..." : "No courses have been published here yet.")}
+                  No courses have been published here yet.
                 </p>
               </div>
             )}

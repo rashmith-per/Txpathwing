@@ -1,14 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../../../shared/cart/cartStore.js";
-import txIcon from "../../../../../assets/logos/tx-icon.jpg";
+import { useBrand } from "../../../../shared/brand.js";
 import {
   LayoutDashboard,
   BookOpen,
   MessageSquare,
   Code2,
   Briefcase,
-  LogOut,
   X,
   ClipboardCheck,
   Award,
@@ -19,8 +18,9 @@ import {
   PenLine,
   Building2,
   UserRound,
+  LogOut,
 } from "lucide-react";
-import { useMyPhoto } from "../../../../shared/profile/profileApi.js";
+import { signOut } from "../../../../shared/session.js";
 
 export default function DashboardSidebar({
   userProfile,
@@ -29,10 +29,9 @@ export default function DashboardSidebar({
   enrollmentsCount = 0,
   mobileOpen = false,
   onCloseMobile,
-  onLogout,
 }) {
   const cartCount = useCart().length;
-  const photo = useMyPhoto("student");
+  const brand = useBrand("Pathwing");
   const navigationGroups = [
     {
       section: "LEARN",
@@ -73,8 +72,8 @@ export default function DashboardSidebar({
       {/* Brand */}
       <div className="sidebar-brand">
         <Link to="/student/dashboard" className="brand-link" title="Dashboard">
-          <img src={txIcon} alt="TX Pathwing" className="brand-logo-img" />
-          <span className="brand-name">Pathwing</span>
+          <img src={brand.logo} alt="" className="brand-logo-img" style={{ objectFit: "contain" }} />
+          <span className="brand-name">{brand.name}</span>
         </Link>
         <button
           type="button"
@@ -84,17 +83,6 @@ export default function DashboardSidebar({
         >
           <X size={18} />
         </button>
-      </div>
-
-      {/* Signed In Student Indicator */}
-      <div className="sidebar-student-selector">
-        <label>SIGNED IN ACCOUNT</label>
-        <div className="sidebar-student-badge">
-          <span className="sidebar-student-dot" />
-          <span className="sidebar-student-email">
-            {userProfile?.email}
-          </span>
-        </div>
       </div>
 
       {/* Navigation */}
@@ -128,15 +116,11 @@ export default function DashboardSidebar({
         ))}
       </nav>
 
-      {/* Profile & Logout Footer */}
+      {/* Profile Footer */}
       <div className="sidebar-profile">
         <div className="profile-info-group">
           <button type="button" className="profile-avatar" onClick={() => onTabClick("Profile")} aria-label="Open my profile" style={{ border: 0, padding: 0, overflow: "hidden", cursor: "pointer" }}>
-            {photo ? (
-              <img src={photo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            ) : (
-              (userProfile?.name || "Student").charAt(0).toUpperCase()
-            )}
+            {(userProfile?.name || "Student").charAt(0).toUpperCase()}
           </button>
           <div className="profile-details">
             <h4 className="profile-name">{userProfile?.name || "Student"}</h4>
@@ -144,14 +128,14 @@ export default function DashboardSidebar({
           </div>
         </div>
         <button
-          type="button"
-          className="sidebar-logout-btn"
-          onClick={onLogout}
-          title="Sign out of student account"
-          aria-label="Logout"
-        >
-          <LogOut size={16} />
-        </button>
+            type="button"
+            className="sidebar-logout-btn"
+            onClick={signOut}
+            title="Sign out"
+            aria-label="Sign out"
+          >
+            <LogOut size={16} />
+          </button>
       </div>
     </aside>
   );

@@ -1,15 +1,18 @@
 import React from "react";
 import { Menu } from "lucide-react";
 import { Badge } from "../common/Badge";
+import { useBrand } from "../../../shared/brand.js";
 
 export function AdminTopbar({ mobileNav, setMobileNav }) {
+  const brand = useBrand("TX-Pathwing");
+
   return (
     <header className="topbar">
       <div className="brand-mark">
-        <img src="/logo.png" alt="TX Logo" className="brand-logo-img" />
+        <img src={brand.logo} alt={`${brand.name} logo`} className="brand-logo-img" />
       </div>
       <div className="brand-name">
-        TX-Pathwing <span>PLATFORM CONSOLE</span>
+        {brand.name} <span>ADMIN CONSOLE</span>
       </div>
 
       <div className="topbar-right">

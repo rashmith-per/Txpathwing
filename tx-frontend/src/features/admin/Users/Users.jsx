@@ -1,31 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./Users.css";
 import { Search, Shield, UserCheck, Users } from "lucide-react";
 import { Badge, getStatusTone } from "../common/Badge";
 import { DetailField, InlineDetailView } from "../common/DetailSection";
 import { Metric } from "../common/Metric";
-import { listManagementUsers, setStudentActive } from "./usersApi";
-
-const REFRESH_MS = 10000;
+import { NONE, NOT_CONNECTED } from "../../../shared/offline.js";
 
 export function UsersModule({ setNotice }) {
-  const [users, setUsers] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("All");
 
-  // Re-read while the page is open, so new and suspended accounts show up.
-  useEffect(() => {
-    const load = () =>
-      listManagementUsers()
-        .then(setUsers)
-        .catch((error) => setNotice(`Could not load users. ${error.message}`));
-    load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [setNotice]);
-
-  const rows = users ?? [];
+  const rows = NONE;
   const count = (test) => String(rows.filter(test).length);
   const query = search.trim().toLowerCase();
   const filtered = rows.filter(
@@ -33,16 +19,7 @@ export function UsersModule({ setNotice }) {
   );
   const selected = rows.find((u) => u.id === selectedId);
 
-  const toggleStudent = async (student) => {
-    const activate = student.status !== "Active";
-    try {
-      const updated = await setStudentActive(student.id, activate);
-      setUsers((current) => current.map((u) => (u.id === updated.id ? updated : u)));
-      setNotice(`${student.name} is now ${activate ? "active" : "deactivated"}.`);
-    } catch (error) {
-      setNotice(`Could not update the account. ${error.message}`);
-    }
-  };
+  const toggleStudent = () => setNotice(NOT_CONNECTED);
 
   if (selected) {
     return (
@@ -142,7 +119,7 @@ export function UsersModule({ setNotice }) {
 
         {filtered.length === 0 && (
           <div className="empty">
-            <p>{users === null ? "Loading users..." : "No accounts found."}</p>
+            <p>{"No accounts found."}</p>
           </div>
         )}
       </section>

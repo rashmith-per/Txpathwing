@@ -1,19 +1,16 @@
 
-import { Building2, X, LogOut, Shield } from "lucide-react";
+import { Building2, X, Shield } from "lucide-react";
 import txIcon from "../../../assets/logos/tx-icon.jpg";
 import { navigation } from "./sidebarData.js";
 import "./Sidebar.css";
-import { useAuth } from "../../shared/authContext.jsx";
 
 export default function Sidebar({
   activeNav,
   onNavigate,
   open,
   onClose,
-  onLogout,
 }) {
-  const { profile } = useAuth();
-  const organization = profile?.entity_name || "Organization";
+  const organization = "Organization";
 
   return (
     <aside
@@ -87,19 +84,10 @@ export default function Sidebar({
         </div>
 
         <div className="profile-details">
-          <strong>{profile?.contact_name || organization}</strong>
+          <strong>{organization}</strong>
           <span>Admin · {organization}</span>
         </div>
 
-        <button
-          type="button"
-          className="sidebar-logout-btn"
-          onClick={onLogout}
-          title="Sign out & Exit"
-          aria-label="Sign out & Exit"
-        >
-          <LogOut size={16} />
-        </button>
       </div>
     </aside>
   );

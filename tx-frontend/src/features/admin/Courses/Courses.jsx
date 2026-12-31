@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import "./Courses.css";
 import { BookOpen, Plus, Search } from "lucide-react";
 import { INITIAL_FORM } from "./coursesData";
-import { coursesApi } from "../catalogApi";
+import { coursesApi } from "../catalogData";
 import { CourseCardGrid } from "./components/CourseCardGrid";
 import { CourseTableView } from "./components/CourseTableView";
 import { CourseDetailView } from "./components/CourseDetailView";

@@ -1,0 +1,13 @@
+.my-students { padding: 24px; }
+.my-students h2 { margin: 0 0 4px; }
+.my-students form { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.my-students input { flex: 1 1 200px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+.my-students button { padding: 8px 14px; border: 1px solid #2563eb; border-radius: 9px; background: #fff; color: #2563eb; font-weight: 700; cursor: pointer; }
+.my-students form button { background: #2563eb; color: #fff; }
+.my-students td button { margin-right: 8px; }
+.my-students .failed { color: #b91c1c; }
+.my-students .done { color: #15803d; }
+.my-students-scroll { overflow-x: auto; }
+.my-students table { width: 100%; border-collapse: collapse; }
+.my-students th, .my-students td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+.my-students td small { display: block; color: #64748b; }

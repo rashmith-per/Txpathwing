@@ -1,4 +1,3 @@
-import { apiRequest } from "../../../../../shared/apiClient.js";
 import { REQUIRED, LABELS } from "./getQuoteConfig.js";
 
 
@@ -32,16 +31,4 @@ export function getFormErrors(form) {
     : { ...fieldErrors, consent: "Please accept to continue." };
 }
 
-const TRIMMED = ["full_name", "email", "college_name"];
-const SENT_FIELDS = [
-  "full_name", "mobile_number", "email", "college_name", "graduation_year",
-  "interested_course", "training_mode", "preferred_demo_date", "consent",
-  "source", "campaign", "medium", "ad_id", "adset_id",
-];
-
-const toPayload = (form) =>
-  Object.fromEntries(
-    SENT_FIELDS.map((key) => [key, TRIMMED.includes(key) ? form[key].trim() : form[key]]),
-  );
-
-export const submitEnquiry = (form) => apiRequest("/enquiries/", { method: "POST", body: toPayload(form) });
+export { notConnected as submitEnquiry } from "../../../../../shared/offline.js";

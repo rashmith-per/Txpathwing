@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { BLOG_CATEGORIES } from "../../../shared/blogs/categories.js";
-import { deleteOwnPost, publishPost, useLivePosts } from "../../../shared/blogs/blogsApi.js";
-import { BlogArticles } from "../../marketing/pages/Blog/components/BlogArticles";
+import { NOT_CONNECTED } from "../../../shared/offline.js";
 import "./StudentBlogs.css";
 
 /** What a student can add, and the words the form uses for it. */
@@ -11,13 +10,10 @@ const KINDS = {
 };
 const EMPTY = { kind: "blog", title: "", category: BLOG_CATEGORIES[0], summary: "", content: "" };
 
-/** Students write blogs and stories here; everything published by students is listed underneath. */
+/** Students write blogs and stories here. */
 export default function StudentBlogs() {
-  const mine = useLivePosts("/student/blogs/");
-  const everyone = useLivePosts();
   const [form, setForm] = useState(EMPTY);
-  const [sending, setSending] = useState(false);
-  const [message, setMessage] = useState({ text: "", failed: false });
+  const [message, setMessage] = useState("");
 
   const field = (name) => ({
     id: `blog-${name}`,
@@ -25,31 +21,10 @@ export default function StudentBlogs() {
     required: true,
     onChange: (event) => setForm((previous) => ({ ...previous, [name]: event.target.value })),
   });
-  const refresh = () => Promise.all([mine.reload(), everyone.reload()]);
 
-  const submit = async (event) => {
+  const submit = (event) => {
     event.preventDefault();
-    setSending(true);
-    setMessage({ text: "", failed: false });
-    try {
-      await publishPost(form);
-      setForm({ ...EMPTY, kind: form.kind });
-      setMessage({ text: `${KINDS[form.kind].body} is published and visible on the website.`, failed: false });
-      await refresh();
-    } catch (error) {
-      setMessage({ text: error.message, failed: true });
-    }
-    setSending(false);
-  };
-
-  const remove = async (post) => {
-    if (!window.confirm(`Delete "${post.title}"?`)) return;
-    try {
-      await deleteOwnPost(post.id);
-      await refresh();
-    } catch (error) {
-      setMessage({ text: error.message, failed: true });
-    }
+    setMessage(NOT_CONNECTED);
   };
 
   return (
@@ -86,37 +61,14 @@ export default function StudentBlogs() {
         <label htmlFor="blog-content">{KINDS[form.kind].body} (at least 50 characters)</label>
         <textarea {...field("content")} rows={10} minLength={50} maxLength={20000} />
 
-        {message.text && (
-          <p className={message.failed ? "student-blogs-error" : "student-blogs-done"} role="status">
-            {message.text}
-          </p>
+        {message && (
+          <p className="student-blogs-error" role="status">{message}</p>
         )}
-        <button type="submit" disabled={sending}>{sending ? "Publishing..." : "Publish"}</button>
+        <button type="submit">Publish</button>
       </form>
 
-      {mine.posts?.length > 0 && (
-        <section className="student-blogs-card">
-          <h2>My blogs and stories</h2>
-          <ul>
-            {mine.posts.map((post) => (
-              <li key={post.id}>
-                <div>
-                  <strong>{post.title}</strong>
-                  <small>{post.type} · {post.category} · {post.date}</small>
-                </div>
-                <button type="button" onClick={() => remove(post)}>Delete</button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       <h2>Student blogs and stories</h2>
-      {everyone.posts?.length ? (
-        <BlogArticles posts={everyone.posts} />
-      ) : (
-        <p>{everyone.posts ? "Nothing here yet. Add the first one." : everyone.error || "Loading..."}</p>
-      )}
+      <p>Nothing here yet.</p>
     </div>
   );
 }

@@ -15,12 +15,10 @@ import Round2 from "./Round2";
 import Round3 from "./Round3";
 import Reports from "./Reports";
 import { HackathonSidebar } from "./components/HackathonSidebar";
-import { getRound1Teams, getRound2Teams, getRound3Teams } from "./hackathonApi";
+import { getRound1Teams, getRound2Teams, getRound3Teams } from "./hackathonData";
 import "./HackathonDashboard.css";
-import { useAuth } from "../../shared/authContext.jsx";
 
 const HackathonDashboard = () => {
-  const { logout } = useAuth();
   const [active, setActive] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [badges, setBadges] = useState({ round1: 0, round2: 0, round3: 0 });
@@ -107,7 +105,6 @@ const HackathonDashboard = () => {
         navItems={navItems}
         active={active}
         setActive={setActive}
-        onLogout={() => logout("/")}
       />
 
       <div className="hd-main">

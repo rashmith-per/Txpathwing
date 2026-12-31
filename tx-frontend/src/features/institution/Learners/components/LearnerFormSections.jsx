@@ -4,7 +4,7 @@ import {
   GENDERS,
   LEARNER_STATUSES,
   ACCOUNT_STATUSES
-} from "../backend/models/LearnerModel.js";
+} from "../LearnerModel.js";
 
 export function PersonalSection({ formData, errors, onChange }) {
   return (

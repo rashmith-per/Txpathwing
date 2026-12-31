@@ -1,17 +1,16 @@
 import React, { useState } from "react";
-import { usePublicCourses } from "../../../shared/courses/publicCourses.js";
+import { NONE } from "../../../shared/offline.js";
 import { COURSE_CATEGORIES } from "../../../shared/courses/courseCategories.js";
 import CourseDetailsView from "../../../shared/courses/CourseDetailsView.jsx";
 import "./ExploreCourses.css";
 
 export default function ExploreCourses({ courseId, searchQuery = "", onOpen, onBack }) {
-  const { data, error } = usePublicCourses();
   const [category, setCategory] = useState("All");
 
-  if (courseId) return <CourseDetailsView courseId={courseId} onBack={onBack} />;
+  if (courseId) return <CourseDetailsView onBack={onBack} />;
 
   const query = searchQuery.trim().toLowerCase();
-  const shown = (data ?? []).filter(
+  const shown = NONE.filter(
     (c) => (category === "All" || c.category === category) && c.title.toLowerCase().includes(query),
   );
 
@@ -27,7 +26,7 @@ export default function ExploreCourses({ courseId, searchQuery = "", onOpen, onB
       </div>
 
       {shown.length === 0 && (
-        <p className="explore-note">{error || (data === null ? "Loading courses..." : "No courses found.")}</p>
+        <p className="explore-note">No courses found.</p>
       )}
 
       <div className="explore-grid">

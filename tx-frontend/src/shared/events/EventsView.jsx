@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Events.css";
-import { useCatalog } from "../courses/publicCourses.js";
+import { NONE } from "../offline.js";
 import { TYPE_FILTERS, toCards } from "./eventCards.js";
 
 
-export default function EventsView({ path }) {
+export default function EventsView({ events = NONE }) {
   const [typeFilter, setTypeFilter] = useState("all");
   const [modeFilter, setModeFilter] = useState(null);
   const [flippedEvent, setFlippedEvent] = useState(null);
   const naavigate = useNavigate();
-  const { data, error } = useCatalog(path, toCards);
 
-  const filteredEvents = (data ?? []).filter((event) => {
+  const filteredEvents = toCards(events).filter((event) => {
     const matchesType =
       typeFilter === "all" || event.type === typeFilter;
 
@@ -247,10 +246,10 @@ export default function EventsView({ path }) {
         ) : (
           <div className="event-box">
             <div className="no-events">
-              <h3>{data === null && !error ? "Loading events..." : "No events found"}</h3>
+              <h3>No events found</h3>
 
               <p>
-                {error || "There are currently no events available in this category."}
+                There are currently no events available in this category.
               </p>
             </div>
           </div>

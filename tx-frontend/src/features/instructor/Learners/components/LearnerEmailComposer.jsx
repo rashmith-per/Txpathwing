@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { initials, TEMPLATES, Icon, useLockScroll } from "../learnersConstants.jsx";
 import { FIELD_RULES, fieldsAreValid } from "../../../../shared/fieldRules";
-import { useAuth } from "../../../../shared/authContext.jsx";
 
 export function LearnerEmailComposer({ learner, batch, mode = "email", onClose }) {
-  const { user } = useAuth();
   const isMsg = mode === "message";
   const [subject, setSubject] = useState(`Update on your ${batch?.tag === "Py" ? "Python" : batch?.tag || ""} course`);
   const [body, setBody] = useState("");
@@ -49,7 +47,7 @@ export function LearnerEmailComposer({ learner, batch, mode = "email", onClose }
         ) : (
           <>
             <div className="lx-form">
-              {!isMsg && <div className="lx-row"><label>From</label><span className="lx-muted">{user?.email}</span></div>}
+              {!isMsg && <div className="lx-row"><label>From</label><span className="lx-muted">Your email</span></div>}
               <div className="lx-row"><label>To</label>
                 <span className="lx-chip"><b>{initials(learner.name)}</b>{learner.name}<small>{learner.email}</small></span>
               </div>

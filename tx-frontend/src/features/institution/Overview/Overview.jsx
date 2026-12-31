@@ -6,13 +6,11 @@ import { departments } from "./overviewData.js";
 import { initialEvents } from "../Events/eventsData.js";
 import { navigation } from "../sidebarData.js";
 import { matchesSearch } from "../utils.js";
-import { learnerApi } from "../Learners/services/learnerApi.js";
+import { learnerApi } from "../Learners/services/learnerData.js";
 import { learningApi } from "../Learnings/services/learningApi.js";
-import { useAuth } from "../../../shared/authContext.jsx";
 import "./Overview.css";
 
 export default function Overview({ search, onNavigate, onSelectEvent }) {
-  const { profile } = useAuth();
   const [learnerStats, setLearnerStats] = useState({});
   const [learningStats, setLearningStats] = useState({});
 
@@ -53,7 +51,7 @@ export default function Overview({ search, onNavigate, onSelectEvent }) {
     <>
       <PageHeading
         eyebrow="ORGANIZATION OVERVIEW"
-        title={profile?.entity_name || "Your organization"}
+        title="Your organization"
         description={`${totalLearners.toLocaleString()} enrolled ${totalLearners === 1 ? "learner" : "learners"}`}
       >
         <button className="primary-action" type="button" onClick={() => onNavigate("Learners")}>

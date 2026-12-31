@@ -5,11 +5,9 @@ import { FIELD_RULES } from "../../../../shared/fieldRules";
 export function AddInstructorForm({ onAdd, onClose }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [role, setRole] = useState("Lead Instructor");
-  const [organization, setOrganization] = useState("");
   const [domain, setDomain] = useState("Software Development");
   const [specialization, setSpecialization] = useState("");
   const [phone, setPhone] = useState("");
@@ -23,15 +21,15 @@ export function AddInstructorForm({ onAdd, onClose }) {
     try {
       await onAdd({
         email: email.trim(),
-        password,
         full_name: name.trim(),
         phone: phone.trim(),
-        department: domain,
-        designation: role,
-        organization: organization.trim(),
-        specialization: specialization.trim(),
-        city: city.trim(),
-        bio: bio.trim(),
+        details: {
+          department: domain,
+          designation: role,
+          specialization: specialization.trim(),
+          city: city.trim(),
+          bio: bio.trim(),
+        },
       });
     } catch (saveError) {
       setError(saveError.message);
@@ -44,7 +42,7 @@ export function AddInstructorForm({ onAdd, onClose }) {
       <div className="form-head">
         <div>
           <h2>Register New Instructor</h2>
-          <p>Onboard a certified teaching instructor, faculty mentor, or enterprise coach.</p>
+          <p>Their ID and password are generated and emailed to them.</p>
         </div>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close form">
           <X size={18} />
@@ -72,18 +70,6 @@ export function AddInstructorForm({ onAdd, onClose }) {
           />
         </label>
         <label>
-          Temporary Password *
-          <input
-            type="password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            required
-            minLength={8}
-            autoComplete="new-password"
-            placeholder="Minimum 8 characters"
-          />
-        </label>
-        <label>
           Faculty Role / Title
           <select value={role} onChange={e => setRole(e.target.value)}>
             <option>Lead Instructor</option>
@@ -94,15 +80,6 @@ export function AddInstructorForm({ onAdd, onClose }) {
             <option>Security Lead</option>
             <option>Design Lead</option>
           </select>
-        </label>
-        <label>
-          Organization / Academy *
-          <input
-            value={organization}
-            onChange={e => setOrganization(e.target.value)}
-            required
-            placeholder="e.g. Tech Academy or KITS Warangal" {...FIELD_RULES.orgName}
-          />
         </label>
         <label>
           Subject Domain

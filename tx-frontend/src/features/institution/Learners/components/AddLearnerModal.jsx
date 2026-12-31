@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X, AlertCircle, CheckCircle2, UserPlus } from "lucide-react";
-import { LearnerModel } from "../backend/models/LearnerModel.js";
-import { learnerApi } from "../services/learnerApi.js";
+import { LearnerModel } from "../LearnerModel.js";
+import { learnerApi } from "../services/learnerData.js";
 import { PersonalSection, AcademicSection, AccountSection } from "./LearnerFormSections.jsx";
 
 const SECTION_BY_TAB = {
@@ -9,10 +9,8 @@ const SECTION_BY_TAB = {
   academic: AcademicSection,
   account: AccountSection,
 };
-import { useAuth } from "../../../../shared/authContext.jsx";
 
 export default function AddLearnerModal({ isOpen, onClose, onSuccess, showMessage }) {
-  const { profile } = useAuth();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -21,7 +19,7 @@ export default function AddLearnerModal({ isOpen, onClose, onSuccess, showMessag
     gender: "Male",
     address: "",
     learnerId: LearnerModel.generateLearnerId(),
-    institution: profile?.entity_name ?? "",
+    institution: "",
     department: "CSE",
     course: "",
     batch: "2026–27",

@@ -1,5 +1,5 @@
 import {
-  Activity, Award, Bell, BookOpen, Briefcase, Building2,
+  Activity, Award, Bell, BookOpen, Briefcase, 
   Calendar, CheckCircle2, ClipboardList, GraduationCap, Inbox, PenLine, Layers, LayoutDashboard,
   LockKeyhole, ShieldCheck, Tag, Trophy, UserRound, Users, Wallet
 } from "lucide-react";
@@ -9,8 +9,8 @@ export const navConfig = [
     group: "PLATFORM",
     items: [
       { name: "Overview", icon: LayoutDashboard },
+      { name: "My Profile", icon: UserRound },
       { name: "Instructors", icon: GraduationCap },
-      { name: "Organizations", icon: Building2 },
       { name: "Users", icon: Users },
       { name: "Enquiries", icon: Inbox },
       { name: "Blogs & Stories", icon: PenLine },
@@ -67,6 +67,7 @@ export const navConfig = [
 
 export const pageDescriptions = {
   "Overview": "A platform-wide governance view of learning operations, revenue, approvals, and system health.",
+  "My Profile": "Your account details and password.",
   "Instructors": "Oversee platform faculty, mentors, teaching credentials, and instructor allocations.",
   "Instructor": "Oversee platform faculty, mentors, teaching credentials, and instructor allocations.",
   "Organizations": "Colleges and organizations registered through the Organization portal.",

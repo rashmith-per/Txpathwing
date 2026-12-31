@@ -1,5 +1,5 @@
 import React from "react";
-import { saveRound2Evaluation } from "./hackathonApi";
+import { saveRound2Evaluation } from "./hackathonData";
 import { useRoundData } from "./dashboardHelpers";
 import RoundView from "./RoundView";
 import "./Round2.css";

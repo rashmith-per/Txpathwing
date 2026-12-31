@@ -69,3 +69,9 @@ export const GetQuot = lazy(() =>
 export const GetQuotForm = lazy(() =>
   import("../features/marketing/pages/get-quote/GetQuotForm/GetQuotForm.jsx")
 );
+export const LoginPage = lazy(() =>
+  import("../features/auth/LoginPage")
+);
+export const Partner = lazy(() =>
+  import("../features/marketing/pages/Partner/Partner")
+);

@@ -12,7 +12,7 @@ import { EventModal } from "./components/EventModal";
 import { EventEditForm } from "./components/EventEditForm";
 import { AddAttendeesForm } from "./components/AddAttendeesForm";
 import { EventDetailView } from "./components/EventDetailView";
-import { eventsApi } from "../catalogApi";
+import { eventsApi } from "../catalogData";
 
 const BLANK_EVENT = {
   title: "",

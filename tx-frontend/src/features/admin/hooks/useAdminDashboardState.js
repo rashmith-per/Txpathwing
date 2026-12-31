@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { initialCertificates } from "../data/mockData";
-import { coursesApi, eventsApi } from "../catalogApi";
-import { listInstructors } from "../Instructors/instructorsApi";
+import { coursesApi, eventsApi } from "../catalogData";
+import { listInstructors } from "../Instructors/instructorsData";
 
 export function useAdminDashboardState() {
   const [page, setPage] = useState("Overview");
@@ -11,17 +11,17 @@ export function useAdminDashboardState() {
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
 
-  // No backend yet: these hold only what is added in this session.
+  // No server yet: these hold only what is added in this session.
   const [coupons, setCoupons] = useState([]);
-  // Instructors come only from the backend; reloaded on every page change.
   const [instructors, setInstructors] = useState([]);
+
   useEffect(() => {
     listInstructors()
       .then(setInstructors)
       .catch((error) => setNotice(`Could not load instructor accounts. ${error.message}`));
   }, [page]);
 
-  // Courses and events come from the backend, refreshed on every page change.
+  // Courses and events are re-read on every page change.
   const [courses, setCourses] = useState([]);
   const [events, setEvents] = useState([]);
 

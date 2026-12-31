@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getTeams } from "../hackathonApi";
+import { getTeams } from "../hackathonData";
 import { getRegistrationId } from "./teamFieldHelpers";
 import { buildMergedRoundList } from "./roundMergeHelper";
 

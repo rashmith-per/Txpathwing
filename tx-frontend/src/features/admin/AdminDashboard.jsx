@@ -8,10 +8,8 @@ import { AdminPageRouter } from "./components/AdminPageRouter";
 import { Sidebar } from "./common/Sidebar";
 import { useAdminDashboardState } from "./hooks/useAdminDashboardState";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../shared/authContext.jsx";
 
 function AdminDashboard() {
-  const { logout } = useAuth();
   const navigate = useNavigate();
   const state = useAdminDashboardState();
 
@@ -78,8 +76,6 @@ function AdminDashboard() {
     setMobileNav(false);
   }
 
-  const handleLogout = () => logout("/");
-
   const activeRecordName = useMemo(() => {
     if (page === "Courses" && selectedCourse) return selectedCourse.title;
     return null;
@@ -98,7 +94,6 @@ function AdminDashboard() {
           setMobileNav={setMobileNav}
           sidebarCollapsed={sidebarCollapsed}
           setSidebarCollapsed={setSidebarCollapsed}
-          onLogout={handleLogout}
           counts={{
             instructors: instructors.length,
             approvals: approvalsCount

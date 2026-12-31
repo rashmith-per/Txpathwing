@@ -7,8 +7,8 @@ import {
   GENDERS,
   LEARNER_STATUSES,
   ACCOUNT_STATUSES
-} from "../backend/models/LearnerModel.js";
-import { learnerApi } from "../services/learnerApi.js";
+} from "../LearnerModel.js";
+import { learnerApi } from "../services/learnerData.js";
 
 export default function EditLearnerModal({ isOpen, learner, onClose, onSuccess, showMessage }) {
   const [formData, setFormData] = useState(() => ({

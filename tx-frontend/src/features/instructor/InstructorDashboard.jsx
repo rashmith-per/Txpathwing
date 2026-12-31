@@ -20,10 +20,8 @@ import { InstructorContentDispatcher } from "./components/InstructorContentDispa
 import { useInstructorProfile } from "./hooks/useInstructorProfile";
 import { useInstructorBatches } from "./hooks/useInstructorBatches";
 import { useAssignedCourses } from "./hooks/useAssignedCourses";
-import { useAuth } from "../../shared/authContext.jsx";
 
 export function InstructorDashboard() {
-  const { logout } = useAuth();
   const [page, setPage] = useState("Dashboard");
   const [assessmentSubView, setAssessmentSubView] = useState("hub");
   const [mobileNav, setMobileNav] = useState(false);
@@ -93,8 +91,6 @@ export function InstructorDashboard() {
     };
   }, [mobileNav]);
 
-  const handleLogout = () => logout("/");
-
   const handleNavigate = (targetPage) => {
     if (targetPage === "Assessment") {
       setPage("Assessment & Evaluation");
@@ -126,7 +122,6 @@ export function InstructorDashboard() {
           sidebarCollapsed={sidebarCollapsed}
           setSidebarCollapsed={setSidebarCollapsed}
           instructorProfile={profile}
-          onLogout={handleLogout}
         />
 
         <InstructorContentDispatcher

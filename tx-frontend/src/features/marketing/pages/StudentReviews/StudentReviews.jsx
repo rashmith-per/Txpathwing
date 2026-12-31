@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useLivePosts } from "../../../../shared/blogs/blogsApi.js";
+import { NONE } from "../../../../shared/offline.js";
 import { useArticleReader } from "../Blog/components/useArticleReader";
 import "./StudentReviews.css";
 
 /** The stories students have written, read from the database. Hidden until there is one. */
 function StudentReviews() {
-  const { posts } = useLivePosts();
-  const stories = (posts ?? []).filter((post) => post.type === "Story");
+  const stories = NONE.filter((post) => post.type === "Story");
   const { open, reader } = useArticleReader(stories);
   const sliderRef = useRef(null);
 

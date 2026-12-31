@@ -7,7 +7,7 @@ import { InstructorDetailView } from "./components/InstructorDetailView";
 import { InstructorToolbar } from "./components/InstructorToolbar";
 import { InstructorGridView } from "./components/InstructorGridView";
 import { InstructorTableView } from "./components/InstructorTableView";
-import { createInstructor, deleteInstructor, setInstructorActive } from "./instructorsApi";
+import { createInstructor, deleteInstructor, setInstructorActive } from "./instructorsData";
 
 export function Instructors({
   instructors,

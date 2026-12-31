@@ -1,8 +1,8 @@
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
-import { ChevronLeft, ChevronRight, LogOut, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { signOut } from "../../../shared/session.js";
 import { IconButton } from "./ActionButton.jsx";
 import { CountBadge } from "./CountBadge.jsx";
-import { useMyPhoto } from "../../../shared/profile/profileApi.js";
 
 function isNumericBadge(value) {
   if (typeof value === "number") return Number.isFinite(value);
@@ -18,11 +18,8 @@ export function Sidebar({
   setMobileNav,
   sidebarCollapsed,
   setSidebarCollapsed,
-  instructorProfile,
-  onLogout
+  instructorProfile
 }) {
-  const photo = useMyPhoto("instructor");
-
   return (
     <>
       {/* Mobile Drawer Backdrop */}
@@ -124,11 +121,7 @@ export function Sidebar({
             className="avatar inst-avatar"
             title={`${instructorProfile.name} · ${instructorProfile.title}`}
           >
-            {photo ? (
-              <img src={photo} alt="" style={{ width: "100%", height: "100%", borderRadius: "inherit", objectFit: "cover" }} />
-            ) : (
-              instructorProfile.avatarInitials
-            )}
+            {instructorProfile.avatarInitials}
           </div>
 
           {!sidebarCollapsed && (
@@ -138,12 +131,13 @@ export function Sidebar({
             </div>
           )}
 
+
           <button
             type="button"
             className="sidebar-logout-btn inst-sidebar-logout-btn"
-            onClick={onLogout}
-            title="Sign out & Exit"
-            aria-label="Sign out & Exit"
+            onClick={signOut}
+            title="Sign out"
+            aria-label="Sign out"
           >
             <LogOut size={16} />
           </button>

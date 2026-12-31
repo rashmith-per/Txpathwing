@@ -7,13 +7,12 @@ import {
   Calendar,
   ShieldCheck,
   CheckCircle2,
-  LogOut,
   Hash,
   Tag,
 } from "lucide-react";
 import "./PortalUserProfileModal.css";
 
-export default function PortalUserProfileModal({ isOpen, user, onClose, onLogout }) {
+export default function PortalUserProfileModal({ isOpen, user, onClose }) {
   if (!isOpen || !user) return null;
 
   const avatarLogo =
@@ -101,14 +100,6 @@ export default function PortalUserProfileModal({ isOpen, user, onClose, onLogout
 
         {/* Footer Actions */}
         <div className="portal-profile-footer">
-          <button
-            type="button"
-            className="portal-profile-logout-btn"
-            onClick={onLogout}
-          >
-            <LogOut size={16} />
-            <span>Sign Out & Terminate Session</span>
-          </button>
         </div>
       </div>
     </div>

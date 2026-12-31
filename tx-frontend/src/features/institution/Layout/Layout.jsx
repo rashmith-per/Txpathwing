@@ -18,7 +18,6 @@ export default function Layout({
   onOpenMobileNav,
   onCloseMobileNav,
   onNavigate,
-  onLogout,
   message,
   children,
 }) {
@@ -36,7 +35,6 @@ export default function Layout({
           onNavigate={onNavigate}
           open={mobileNavOpen}
           onClose={onCloseMobileNav}
-          onLogout={onLogout}
         />
 
         {/* Main Content */}

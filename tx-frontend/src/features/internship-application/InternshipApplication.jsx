@@ -1,19 +1,13 @@
 import SignUpForm from "../../shared/signup/SignUpForm.jsx";
-
-const describe = ({ title, applied }) => ({
-  heading: "Internship Application",
-  title,
-  notice: applied ? "You have already applied for this internship." : "",
-});
+import { INTERNSHIP_PROGRAMS } from "../../shared/internships/programs.js";
 
 export default function InternshipApplication({ program }) {
   return (
     <SignUpForm
-      path={`/student/internships/${encodeURIComponent(program)}/`}
-      describe={describe}
+      heading="Internship Application"
+      title={INTERNSHIP_PROGRAMS.find(([id]) => id === program)?.[1]}
       backTo="/student/careers"
       backLabel="Back to careers"
-      doneMessage={({ title }) => `Your application for the ${title} has been sent.`}
       submitLabel="Submit application"
     />
   );

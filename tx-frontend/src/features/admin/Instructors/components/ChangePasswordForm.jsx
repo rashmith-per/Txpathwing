@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { setInstructorPassword } from "../instructorsApi";
+import { setInstructorPassword } from "../instructorsData";
 
 export function ChangePasswordForm({ instructor, onDone, onCancel }) {
   const [password, setPassword] = useState("");

@@ -13,7 +13,6 @@ import Reports from "./Reports/Reports.jsx";
 import ErrorBoundary from "./Layout/ErrorBoundary.jsx";
 
 import "./InstitutionDashboard.css";
-import { useAuth } from "../../shared/authContext.jsx";
 
 function getNavFromPath(pathname) {
   const p = (pathname || "").toLowerCase();
@@ -28,7 +27,6 @@ function getNavFromPath(pathname) {
 }
 
 export default function InstitutionDashboard() {
-  const { logout } = useAuth();
   const navigateTo = useNavigate();
   const location = useLocation();
 
@@ -43,9 +41,6 @@ export default function InstitutionDashboard() {
   const [selectedEvent, setSelectedEvent] = useState(null);
 
   const toastTimer = useRef(null);
-
-  // Logout: Clear authentication credentials and return to Home
-  const handleLogout = useCallback(() => logout("/"), [logout]);
 
   // Toast helper
   const showMessage = useCallback((text) => {
@@ -166,7 +161,6 @@ export default function InstitutionDashboard() {
       onOpenMobileNav={() => setMobileNavOpen(true)}
       onCloseMobileNav={() => setMobileNavOpen(false)}
       onNavigate={navigate}
-      onLogout={handleLogout}
       message={message}
     >
       <ErrorBoundary key={activeNav} onNavigateOverview={() => navigate("Overview")}>

@@ -1,12 +1,9 @@
 import React from "react";
 import { ArrowLeft } from "lucide-react";
-import { usePublicCourse } from "./publicCourses.js";
 import CourseActions from "../cart/CourseActions.jsx";
 import "./courses.css";
 
-export default function CourseDetailsView({ courseId, onBack, onSignIn }) {
-  const { data: course, error } = usePublicCourse(courseId);
-
+export default function CourseDetailsView({ course, onBack }) {
   const back = (
     <button type="button" className="course-view-back" onClick={onBack}>
       <ArrowLeft size={15} /> All courses
@@ -17,7 +14,7 @@ export default function CourseDetailsView({ courseId, onBack, onSignIn }) {
     return (
       <div className="course-view">
         {back}
-        <p className="course-view-note">{error ? "This course could not be found." : "Loading course..."}</p>
+        <p className="course-view-note">This course could not be found.</p>
       </div>
     );
   }
@@ -39,7 +36,7 @@ export default function CourseDetailsView({ courseId, onBack, onSignIn }) {
         {course.price && <strong className="course-view-price">{course.price}</strong>}
       </header>
 
-      <CourseActions course={course} onSignIn={onSignIn} />
+      <CourseActions course={course} />
 
       <dl className="course-view-facts">
         {facts.map(([label, value]) => (

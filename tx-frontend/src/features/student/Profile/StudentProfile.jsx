@@ -1,4 +1,5 @@
 import { ProfilePage } from "../../../shared/profile/ProfilePage.jsx";
+import { getUser } from "../../../shared/session.js";
 import { FIELD_RULES } from "../../../shared/fieldRules";
 
 const FIELDS = [
@@ -10,5 +11,6 @@ const FIELDS = [
 ];
 
 export default function StudentProfile() {
-  return <ProfilePage role="student" fields={FIELDS} />;
+  const user = getUser();
+  return <ProfilePage fields={FIELDS} values={{ ...user, college: user?.organization }} />;
 }

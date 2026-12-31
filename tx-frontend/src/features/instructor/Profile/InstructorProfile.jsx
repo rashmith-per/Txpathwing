@@ -1,4 +1,5 @@
 import { ProfilePage } from "../../../shared/profile/ProfilePage.jsx";
+import { getUser } from "../../../shared/session.js";
 import { FIELD_RULES } from "../../../shared/fieldRules";
 
 // The admin sets the rest when creating the account: only the name and picture can be changed here.
@@ -14,5 +15,6 @@ const FIELDS = [
 ];
 
 export function InstructorProfile() {
-  return <ProfilePage role="instructor" fields={FIELDS} />;
+  const user = getUser();
+  return <ProfilePage fields={FIELDS} values={{ ...user?.details, ...user }} />;
 }

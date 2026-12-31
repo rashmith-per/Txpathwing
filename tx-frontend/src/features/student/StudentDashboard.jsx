@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import { useStudentAuth } from "./hooks/useStudentAuth";
+import { studentStorage } from "./services/studentStorage";
 import { useStudentCourses } from "./hooks/useStudentCourses";
 import { useStudentStats } from "./hooks/useStudentStats";
 
@@ -22,14 +22,17 @@ import StudentProfile from "./Profile/StudentProfile";
 import Assessments from "./Assessments/Assessments";
 import Certificates from "./Certificates/Certificates";
 import CartView from "../../shared/cart/CartView.jsx";
-import { checkout } from "../../shared/cart/checkout.js";
+import { getUser } from "../../shared/session.js";
 import "./styles.css";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { userProfile, logout } = useStudentAuth();
+  const [userProfile] = useState(() => {
+    const user = getUser();
+    return { ...studentStorage.getSession(), name: user?.full_name, email: user?.email };
+  });
   const {
     enrollments,
     filteredEnrollments,
@@ -98,7 +101,6 @@ export default function StudentDashboard() {
           enrollmentsCount={enrollments.length}
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
-          onLogout={logout}
         />
       )}
 
@@ -123,7 +125,7 @@ export default function StudentDashboard() {
               )}
 
               {activeTab === "Cart" && (
-                <CartView onBrowse={() => handleTabClick("Explore courses")} onCheckout={checkout} />
+                <CartView onBrowse={() => handleTabClick("Explore courses")} />
               )}
 
               {activeTab === "Events" && <StudentEvents />}
@@ -132,7 +134,7 @@ export default function StudentDashboard() {
 
               {activeTab === "Profile" && <StudentProfile />}
 
-              {activeTab === "Openings" && <StudentOpenings onNotice={showToast} />}
+              {activeTab === "Openings" && <StudentOpenings />}
 
               {activeTab === "My courses" && (
                 <MyCourses onOpenCourseDetails={openCourse} />

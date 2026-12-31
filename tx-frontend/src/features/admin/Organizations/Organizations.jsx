@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Building2, CheckCircle2, Search } from "lucide-react";
 import { Badge, getStatusTone } from "../common/Badge";
 import { DetailField, InlineDetailView } from "../common/DetailSection";
 import { Metric } from "../common/Metric";
-import { listOrganizations } from "./organizationsApi";
-
-const REFRESH_MS = 10000;
+import { NONE } from "../../../shared/offline.js";
 
 const Logo = ({ row, size = 36 }) =>
   row.logo ? (
@@ -14,23 +12,11 @@ const Logo = ({ row, size = 36 }) =>
     <Building2 size={size * 0.6} />
   );
 
-export function Organizations({ setNotice }) {
-  const [rows, setRows] = useState(null);
+export function Organizations() {
   const [selectedId, setSelectedId] = useState(null);
   const [search, setSearch] = useState("");
 
-  // Re-read while the page is open, so new registrations show up.
-  useEffect(() => {
-    const load = () =>
-      listOrganizations()
-        .then(setRows)
-        .catch((error) => setNotice(`Could not load organizations. ${error.message}`));
-    load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [setNotice]);
-
-  const all = rows ?? [];
+  const all = NONE;
   const query = search.trim().toLowerCase();
   const filtered = all.filter((o) => `${o.name} ${o.contact} ${o.email}`.toLowerCase().includes(query));
   const selected = all.find((o) => o.id === selectedId);
@@ -111,7 +97,7 @@ export function Organizations({ setNotice }) {
 
         {filtered.length === 0 && (
           <div className="empty">
-            <p>{rows === null ? "Loading organizations..." : "No organizations found."}</p>
+            <p>{"No organizations found."}</p>
           </div>
         )}
       </section>

@@ -7,7 +7,7 @@ import { AssessmentEvaluationModule } from "../Evaluation/AssessmentEvaluationMo
 import { LiveSessions } from "../LiveSessions/LiveSessions";
 import { InstructorProfile } from "../Profile/InstructorProfile";
 import { EmptyModule } from "../common/EmptyModule";
-import { EnrolledLearners } from "../Learners/EnrolledLearners";
+import { MyStudents } from "../Learners/MyStudents";
 
 const EMPTY_PAGES = {
   Certificates: [Award, "No certificates issued yet"],
@@ -61,7 +61,7 @@ export function InstructorContentDispatcher(props) {
 
       {page === "Profile" && <InstructorProfile />}
 
-      {page === "Learners" && <EnrolledLearners />}
+      {page === "Learners" && <MyStudents />}
     </main>
   );
 }

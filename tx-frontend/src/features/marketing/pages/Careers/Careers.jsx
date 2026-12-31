@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Login from "../../../auth/components/Login/Login";
 import SEO from "../SEO/SEO";
 import CareerHero from "./CareerHero";
 import WhyTXPathwing from "./WhyTXPathwing";
@@ -12,18 +11,17 @@ import BenefitsPerks from "./BenefitsPerks";
 import HiringProcess from "./HiringProcess";
 import InternshipSection from "./InternshipSection";
 import CareerCTA from "./CareerCTA";
-import { useLiveOpenings } from "../../../../shared/openings/openingsApi.js";
+import { useNavigate } from "react-router-dom";
+import { NONE } from "../../../../shared/offline.js";
 import "./Careers.css";
 
 const Careers = () => {
-  const { jobs, error } = useLiveOpenings();
-
   // Department filter state used by OpenPositions
   const [selectedDepartment, setSelectedDepartment] = useState("All");
 
-  // Applying is done in the student portal, so visitors are asked to sign in first.
-  const [isSigningIn, setIsSigningIn] = useState(false);
-  const handleApplyJob = () => setIsSigningIn(true);
+  // Applying is done in the student portal.
+  const navigate = useNavigate();
+  const handleApplyJob = () => navigate("/student/openings");
 
   const handleFilterInternships = () => {
     setSelectedDepartment("All");
@@ -58,8 +56,8 @@ const Careers = () => {
 
       {/* 7. OPEN POSITIONS */}
       <OpenPositions
-        jobs={jobs ?? []}
-        status={jobs === null ? error || "Loading openings..." : ""}
+        jobs={NONE}
+        status=""
         selectedDepartment={selectedDepartment}
         setSelectedDepartment={setSelectedDepartment}
         onApplyJob={handleApplyJob}
@@ -92,9 +90,6 @@ const Careers = () => {
       {/* 15 & 16. RESUME SUBMISSION & FINAL CTA */}
       
 
-      {isSigningIn && (
-        <Login initialView="login" selectedRole="student" redirectTo="/student/openings" onClose={() => setIsSigningIn(false)} />
-      )}
     </main>
   );
 };

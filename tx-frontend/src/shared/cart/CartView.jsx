@@ -1,34 +1,15 @@
 import { useState } from "react";
-import { usePublicCourses } from "../courses/publicCourses.js";
+import { NONE, NOT_CONNECTED } from "../offline.js";
 import { formatPaise, priceInPaise, removeFromCart, useCart } from "./cartStore.js";
 import "./Cart.css";
 
-/** The cart, on the website and in the student portal. `onCheckout` receives the course ids. */
-export default function CartView({ onBrowse, onCheckout, checkoutLabel = "Proceed to Checkout" }) {
+/** The cart, on the website and in the student portal. */
+export default function CartView({ courses: catalog = NONE, onBrowse }) {
   const ids = useCart();
-  const { data, error } = usePublicCourses();
-  const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  const [bought, setBought] = useState(false);
 
-  const courses = (data ?? []).filter((course) => ids.includes(course.id));
+  const courses = catalog.filter((course) => ids.includes(course.id));
   const total = courses.reduce((sum, course) => sum + (priceInPaise(course.price) ?? 0), 0);
-
-  const pay = async () => {
-    setBusy(true);
-    setProblem("");
-    try {
-      const chosen = courses.map((course) => course.id);
-      if (await onCheckout(chosen)) {
-        removeFromCart(...chosen);
-        setBought(true);
-      }
-    } catch (failure) {
-      setProblem(failure.message);
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const browse = (
     <button type="button" className="continue-shopping-button" onClick={onBrowse}>
@@ -37,13 +18,12 @@ export default function CartView({ onBrowse, onCheckout, checkoutLabel = "Procee
   );
 
   if (!courses.length) {
-    const loading = data === null && !error && ids.length > 0;
     return (
       <div className="cart-page">
         <div className="cart-empty">
-          <div className="cart-empty-icon">{bought ? "\u2705" : "\ud83d\uded2"}</div>
-          <h1>{bought ? "You are enrolled" : loading ? "Loading your cart..." : "Your cart is empty"}</h1>
-          <p>{error || (bought ? "Your new courses are in My Courses." : "Add a course to continue.")}</p>
+          <div className="cart-empty-icon">{"\ud83d\uded2"}</div>
+          <h1>Your cart is empty</h1>
+          <p>Add a course to continue.</p>
           {browse}
         </div>
       </div>
@@ -97,8 +77,8 @@ export default function CartView({ onBrowse, onCheckout, checkoutLabel = "Procee
               <strong>{formatPaise(total)}</strong>
             </div>
             {problem && <p className="cart-problem" role="alert">{problem}</p>}
-            <button type="button" className="checkout-button" onClick={pay} disabled={busy}>
-              {busy ? "Please wait..." : checkoutLabel}
+            <button type="button" className="checkout-button" onClick={() => setProblem(NOT_CONNECTED)}>
+              Proceed to Checkout
             </button>
             {browse}
           </aside>

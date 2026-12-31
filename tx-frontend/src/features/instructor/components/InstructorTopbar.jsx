@@ -1,9 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import txIcon from "../../../../assets/logos/tx-icon.jpg";
+import { useBrand } from "../../../shared/brand.js";
 
 export function InstructorTopbar({ mobileNav, setMobileNav }) {
+  const brand = useBrand();
+
   return (
     <header className="instructor-topbar">
       {/* Brand Cluster */}
@@ -15,14 +17,14 @@ export function InstructorTopbar({ mobileNav, setMobileNav }) {
         >
           <div className="topbar-brand-mark">
             <img
-              src={txIcon}
-              alt="TX Pathwing Logo"
+              src={brand.logo}
+              alt={`${brand.name} logo`}
               className="brand-logo-img"
             />
           </div>
           <div className="topbar-brand-name">
             <span className="brand-title-gradient">
-              TX Pathwing
+              {brand.name}
             </span>
           </div>
         </Link>

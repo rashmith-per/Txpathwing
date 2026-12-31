@@ -1,27 +1,11 @@
-import { useEffect, useState } from "react";
-import { applicationResume, jobApplications } from "../../../shared/openings/openingsApi.js";
+import { NONE, NOT_CONNECTED } from "../../../shared/offline.js";
 import { Badge } from "../common/Badge";
 
 /** Students who applied for an opening, newest first. */
 export function Applications() {
-  const [rows, setRows] = useState(null);
-  const [error, setError] = useState("");
-
-  const download = async (row) => {
-    try {
-      const file = await applicationResume(row.id);
-      const link = document.createElement("a");
-      link.href = file.data;
-      link.download = file.name;
-      link.click();
-    } catch (failure) {
-      setError(failure.message);
-    }
-  };
-
-  useEffect(() => {
-    jobApplications().then(setRows).catch((failure) => setError(failure.message));
-  }, []);
+  const rows = NONE;
+  const error = "";
+  const download = () => window.alert(NOT_CONNECTED);
 
   return (
     <section className="card applications-card">

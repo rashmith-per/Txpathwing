@@ -3,8 +3,8 @@ import "./ContactStudentForm.css";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
 import { useContactEnquiry } from "./contactEnquiry.js";
 
-const StudentForm = ({ onSuccess }) => {
-  const { submit, sending, error } = useContactEnquiry("student", onSuccess);
+const StudentForm = () => {
+  const { submit, sending, error } = useContactEnquiry();
 
   return (
     <form className="student-form" onSubmit={submit}>

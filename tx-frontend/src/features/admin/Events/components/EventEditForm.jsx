@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { apiRequest } from "../../../../shared/apiClient.js";
+import React, { useState } from "react";
+import { NONE } from "../../../../shared/offline.js";
 import { FIELD_RULES } from "../../../../shared/fieldRules";
 
 const MODE_OPTIONS = ["Online", "Onsite", "Hybrid"];
@@ -14,13 +14,8 @@ export function EventEditForm({ event, initial, onSave, onCancel }) {
     description: base.description || "",
   });
   const [error, setError] = useState("");
-  const [audiences, setAudiences] = useState([]);
-
-  useEffect(() => {
-    apiRequest("/events/audiences/").then(setAudiences).catch(() => setAudiences([]));
-  }, []);
   // A saved choice stays selectable even if it is no longer in the list.
-  const audienceOptions = [...new Set([...audiences, form.audience].filter(Boolean))];
+  const audienceOptions = [...new Set([...NONE, form.audience].filter(Boolean))];
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
